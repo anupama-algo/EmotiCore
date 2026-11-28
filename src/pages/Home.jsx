@@ -94,7 +94,7 @@ function Navbar() {
 
       <nav className="nav-links" aria-label="Main navigation">
         <a className="active" href="#home">Home</a>
-        <a href="#features">Dashboard</a>
+        <Link to="/dashboard">Dashboard</Link>.             
         <a href="#engine">Emotion Engine</a>
         <a href="#arena">Game Arena</a>
         <a href="#stats">Analytics</a>
@@ -336,7 +336,7 @@ function Footer() {
       <div className="footer-column">
         <h4>Quick Links</h4>
         <a href="#home">Home</a>
-        <a href="#features">Dashboard</a>
+        <Link to="/dashboard">Dashboard</Link>
         <a href="#engine">Emotion Engine</a>
         <a href="#arena">Game Arena</a>
       </div>
