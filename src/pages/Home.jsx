@@ -1,6 +1,8 @@
 
 import "./Home.css";
 import { Link } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
+
 const features = [
   {
     icon: "☻",
@@ -80,6 +82,7 @@ const stats = [
 ];
 
 function Navbar() {
+  const { theme, toggleTheme } = useTheme();
   return (
     <header className="navbar">
       <a className="brand" href="#home" aria-label="EmotiCore Home">
@@ -94,24 +97,33 @@ function Navbar() {
 
       <nav className="nav-links" aria-label="Main navigation">
         <a className="active" href="#home">Home</a>
-        <Link to="/dashboard">Dashboard</Link>.             
-        <a href="#engine">Emotion Engine</a>
-        <a href="#arena">Game Arena</a>
-        <a href="#stats">Analytics</a>
-        <a href="#footer">Settings</a>
+        <a href="#features">Features</a>
+        <a href="#engine">How It Works</a>
+        <a href="#about">About</a>
       </nav>
 
-     
-<div className="nav-actions">
-  <Link to="/auth" className="login-btn">
-    Login/Sign Up
+      <div className="nav-actions">
+  <Link to="/auth?mode=login" className="login-btn">
+    Login
   </Link>
 
-  <a className="button gradient-button nav-cta" href="#arena">
-    🎮 Launch Arena
-  </a>
-</div>
+  
+<button
+  className={`theme-toggle ${theme}`}
+  onClick={toggleTheme}
+  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+  title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+>
+  <span className="toggle-icon sun">☀️</span>
+  <span className="toggle-icon moon">🌙</span>
+  <span className="toggle-thumb" />
+</button>
 
+
+  <Link to="/auth?mode=signup" className="button gradient-button nav-cta">
+    Get Started
+  </Link>
+</div>
     </header>
   );
 }

@@ -4,9 +4,11 @@ import Home from './pages/Home.jsx';
 import Auth from './pages/Auth.jsx';
 import Calibration from './pages/Calibration.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import { ThemeProvider } from './context/ThemeContext';
 
 function App() {
   return (
+    <ThemeProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -16,6 +18,7 @@ function App() {
         
       </Routes>
     </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

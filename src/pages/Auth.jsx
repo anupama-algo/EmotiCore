@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import './Auth.css';
 
 const features = [
@@ -76,9 +76,9 @@ function handleSubmit(event) {
   event.preventDefault();
 
   if (activeTab === 'login') {
-    navigate('/calibration');
+    navigate('/dashboard');
   } else {
-    setMessage('Sign-up UI ready. Authentication service is not connected yet.');
+    navigate('/calibration');
   }
 }
 
@@ -341,7 +341,9 @@ function AuthFooter({ onBackHome }) {
 }
 
 export default function Auth({ onBackHome }) {
-  const [activeTab, setActiveTab] = useState('login');
+  const [searchParams] = useSearchParams();
+  const initialMode = searchParams.get('mode') === 'signup' ? 'signup' : 'login';
+  const [activeTab, setActiveTab] = useState(initialMode);
 
   function handleBackHome(event) {
     if (onBackHome) {

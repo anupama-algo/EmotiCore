@@ -1,47 +1,68 @@
 
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Calibration.css';
 
 const steps = [
   { title: 'Welcome', icon: '①' },
-  { title: 'Camera Check', icon: '▣' },
-  { title: 'Microphone Check', icon: '♬' },
-  { title: 'Facial & Voice Scan', icon: '◎' },
-  { title: 'Calibration Complete', icon: '✦' },
+  { title: 'Camera Setup', icon: '▣' },
+  { title: 'Microphone Setup', icon: '♬' },
+  { title: 'Adaptive Gaming Preview', icon: '◎' },
+  { title: 'Ready to Play', icon: '✦' },
 ];
 
 const captures = [
   {
-    icon: '◎',
-    title: 'Facial Expressions',
+    icon: '▣',
+    title: 'Camera Setup',
     description:
-      'A future emotion model can analyze facial expressions and subtle movements to estimate emotional cues.',
+      'Check your camera before starting a game. With your permission, visual signals can be used during gameplay.',
     color: 'pink',
   },
   {
     icon: '♬',
-    title: 'Voice & Tone',
+    title: 'Microphone Setup',
     description:
-      'A future audio model can study voice patterns and tone to estimate energy and emotional cues.',
+      'Test your microphone. Optional voice signals can help EmotiCore understand changes during your gaming session.',
     color: 'purple',
   },
   {
     icon: '🎮',
-    title: 'Gameplay Behavior',
+    title: 'Gameplay Monitoring',
     description:
-      'Gameplay interactions can help understand response patterns and adapt the gaming experience.',
+      'Your gameplay patterns help EmotiCore understand your experience and adapt challenges in real time.',
     color: 'blue',
   },
 ];
 
 function Calibration() {
   const navigate = useNavigate();
+
   const [step, setStep] = useState(0);
   const [cameraReady, setCameraReady] = useState(false);
   const [micReady, setMicReady] = useState(false);
+  const [cameraStream, setCameraStream] = useState(null);
   const [consent, setConsent] = useState(false);
   const [message, setMessage] = useState('');
+
+  const videoRef = useRef(null);
+  const calibrationSectionRef = useRef(null);
+
+  // Connect camera stream to the video element
+  useEffect(() => {
+    if (videoRef.current && cameraStream) {
+      videoRef.current.srcObject = cameraStream;
+    }
+  }, [cameraStream]);
+
+  // Stop the camera when leaving the Camera Setup step
+  useEffect(() => {
+    if (step !== 1 && cameraStream) {
+      cameraStream.getTracks().forEach((track => track.stop()));
+      setCameraStream(null);
+      setCameraReady(false);
+    }
+  }, [step, cameraStream]);
 
   async function checkCamera() {
     setMessage('');
@@ -52,16 +73,28 @@ function Calibration() {
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: true,
-        audio: false,
-      });
+      // Stop any previously running camera stream
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+      }
 
-      stream.getTracks().forEach((track) => track.stop());
+      const stream = await navigator.mediaDevices.getUserMedia({
+  video: {
+    width: { ideal: 640 },
+    height: { ideal: 480 },
+    frameRate: { ideal: 24, max: 24 },
+  },
+  audio: false,
+});
+
+      setCameraStream(stream);
       setCameraReady(true);
-      setMessage('Camera check completed for this demo.');
-    } catch {
-      setMessage('Camera unavailable or permission denied. You can still continue the demo.');
+      setMessage('Camera is live! Preview is active.');
+    } catch (error) {
+      setCameraReady(false);
+      setMessage(
+        'Camera unavailable or permission denied. You can still continue the demo.'
+      );
     }
   }
 
@@ -80,18 +113,38 @@ function Calibration() {
       });
 
       stream.getTracks().forEach((track) => track.stop());
+
       setMicReady(true);
       setMessage('Microphone permission check completed for this demo.');
-    } catch {
-      setMessage('Microphone unavailable or permission denied. You can still continue the demo.');
+    } catch (error) {
+      setMicReady(false);
+      setMessage(
+        'Microphone unavailable or permission denied. You can still continue the demo.'
+      );
     }
   }
 
-  function continueStep() {
-    setMessage('');
-    setStep((current) => Math.min(current + 1, steps.length - 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+ function continueStep() {
+  setMessage('');
+
+  setStep((current) => Math.min(current + 1, steps.length - 1));
+
+  calibrationSectionRef.current?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
+  });
+}
+
+  function goBack() {
+  setMessage('');
+
+  setStep((current) => Math.max(current - 1, 0));
+
+  calibrationSectionRef.current?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
+  });
+}
 
   function finishCalibration() {
     navigate('/dashboard');
@@ -102,9 +155,11 @@ function Calibration() {
       <div className="calibration-orb calibration-orb-left" />
       <div className="calibration-orb calibration-orb-right" />
 
+      {/* Navbar */}
       <header className="calibration-navbar">
         <a className="calibration-brand" href="/">
           <span className="calibration-brand-icon">♡</span>
+
           <span className="calibration-brand-copy">
             <strong>EmotiCore</strong>
             <small>
@@ -127,76 +182,74 @@ function Calibration() {
         </a>
       </header>
 
+      {/* Hero */}
       <section className="calibration-hero">
         <span className="calibration-eyebrow">
           <span>◎</span> AI Calibration
         </span>
 
         <h1>
-          Let’s understand your
+          Let’s prepare your
           <br />
-          <span>gaming state.</span>
+          <span>gaming experience.</span>
         </h1>
 
         <p className="calibration-hero-description">
-          EmotiCore will help prepare your personalized gaming experience.
-          Camera and microphone checks are optional in this demo.
+          EmotiCore adapts your gaming experience based on your gameplay.
+          Set up your devices now, and real-time monitoring can begin
+          when you start playing.
         </p>
 
-       
-<div className="calibration-hero-art">
-  <img
-    className="calibration-hero"
-    src="/calibration-hero.png"
-    alt="Emotion-aware gaming experience illustration"
-  />
-</div>
-
+        <div className="calibration-hero-art">
+          <img
+            className="calibration-hero"
+            src="/calibration-hero.png"
+            alt="Emotion-aware gaming experience illustration"
+          />
+        </div>
       </section>
 
+      {/* Stepper */}
       <section className="calibration-stepper" aria-label="Calibration steps">
         {steps.map((item, index) => (
           <button
             type="button"
             key={item.title}
-            className={`calibration-step ${index === step ? 'active' : ''} ${
-              index < step ? 'completed' : ''
-            }`}
+            className={`calibration-step ${
+              index === step ? 'active' : ''
+            } ${index < step ? 'completed' : ''}`}
             onClick={() => {
-              setStep(index);
-              setMessage('');
-            }}
+  setStep(index);
+  setMessage('');
+
+  calibrationSectionRef.current?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
+  });
+}}
           >
             <span className="calibration-step-icon">
               {index < step ? '✓' : item.icon}
             </span>
+
             <span className="calibration-step-number">{index + 1}</span>
+
             <span className="calibration-step-title">{item.title}</span>
           </button>
         ))}
       </section>
 
-      <section className="calibration-capture-section">
+      {/* Calibration Content */}
+      <section
+  className="calibration-capture-section"
+  ref={calibrationSectionRef}
+>
         <span className="calibration-section-icon">〰</span>
+
         <h2>{step === 0 ? 'What We’ll Capture' : steps[step].title}</h2>
 
-<section className="why-calibration">
-  <div className="why-calibration-content">
-    <h2>Why Calibration?</h2>
-    <ul>
-      <li>Personalized game recommendations</li>
-      <li>Adaptive difficulty for your current state</li>
-      <li>A smoother, smarter and more enjoyable experience</li>
-      <li>Games that respond to how you feel</li>
-    </ul>
-  </div>
-
-  <img
-    className="why-calibration-image"
-    src="/why-calibration.png"
-    alt="Why AI calibration improves the gaming experience"
-  />
-</section>
+        {/* Why Calibration */}
+        
 
         <p className="calibration-section-description">
           {step === 0
@@ -204,6 +257,7 @@ function Calibration() {
             : 'Follow the steps below. You can continue without enabling your devices.'}
         </p>
 
+        {/* Welcome Cards */}
         {step === 0 ? (
           <div className="calibration-capture-grid">
             {captures.map((item) => (
@@ -215,6 +269,7 @@ function Calibration() {
                   <span className="capture-icon">{item.icon}</span>
                   <span className="capture-check">✓</span>
                 </div>
+
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -223,21 +278,29 @@ function Calibration() {
         ) : (
           <div className="calibration-action-panel">
             <div className="calibration-action-symbol">
-              {step === 1 ? '▣' : step === 2 ? '♬' : step === 3 ? '◎' : '✦'}
+              {step === 1
+                ? '▣'
+                : step === 2
+                  ? '♬'
+                  : step === 3
+                    ? '◎'
+                    : '✦'}
             </div>
+
             <div className="calibration-action-copy">
               <h3>
                 {step === 1
-                  ? 'Camera permission check'
+                  ? 'Camera Setup'
                   : step === 2
-                    ? 'Microphone permission check'
+                    ? 'Microphone Setup'
                     : step === 3
-                      ? 'Facial & voice scan preview'
+                      ? 'Adaptive Gaming Preview'
                       : 'Your setup is ready'}
               </h3>
+
               <p>
                 {step === 1
-                  ? 'Choose whether to allow temporary camera access for this demo.'
+                  ? 'Choose whether to allow camera access. Your live camera preview will appear below.'
                   : step === 2
                     ? 'Choose whether to allow temporary microphone access for this demo.'
                     : step === 3
@@ -245,14 +308,48 @@ function Calibration() {
                       : 'You have completed the demo calibration steps.'}
               </p>
 
+              {/* Camera Preview */}
+              {step === 1 && cameraStream && (
+                <div className="camera-preview-container">
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    playsInline
+                    muted
+                    style={{
+                      width: '100%',
+                      maxWidth: '360px',
+                      aspectRatio: '4 / 3',
+                      objectFit: 'cover',
+                      borderRadius: '12px',
+                      transform: 'scaleX(-1)',
+}}
+                  />
+
+                  <p className="camera-live-status">
+                    ● Camera is live
+                  </p>
+                </div>
+              )}
+
+              {/* Camera Button */}
               {step === 1 && (
-                <button className="calibration-device-button" type="button" onClick={checkCamera}>
-                  {cameraReady ? 'Camera Checked ✓' : 'Check Camera'}
+                <button
+                  className="calibration-device-button"
+                  type="button"
+                  onClick={checkCamera}
+                >
+                  {cameraReady ? 'Camera Live ✓' : 'Start Camera'}
                 </button>
               )}
 
+              {/* Microphone Button */}
               {step === 2 && (
-                <button className="calibration-device-button" type="button" onClick={checkMicrophone}>
+                <button
+                  className="calibration-device-button"
+                  type="button"
+                  onClick={checkMicrophone}
+                >
                   {micReady ? 'Microphone Checked ✓' : 'Check Microphone'}
                 </button>
               )}
@@ -260,33 +357,34 @@ function Calibration() {
           </div>
         )}
 
+        {/* Consent */}
         <label className="calibration-consent">
           <input
             type="checkbox"
             checked={consent}
             onChange={(event) => setConsent(event.target.checked)}
           />
+
           <span>
-            I consent to temporary camera or microphone access when I choose to test them.
-            Device access is optional.
+            I consent to temporary camera or microphone access when I choose
+            to test them. Device access is optional.
           </span>
         </label>
 
+        {/* Status Message */}
         {message && (
           <p className="calibration-message" role="status">
             {message}
           </p>
         )}
 
+        {/* Navigation Buttons */}
         <div className="calibration-actions">
           {step > 0 && (
             <button
               className="calibration-previous-button"
               type="button"
-              onClick={() => {
-                setStep((current) => Math.max(current - 1, 0));
-                setMessage('');
-              }}
+              onClick={goBack}
             >
               ← Back
             </button>
@@ -313,10 +411,31 @@ function Calibration() {
         </div>
 
         <p className="calibration-security-note">
-          <span>♙</span> Your privacy matters. Device access is requested only when you choose a check.
+          <span>♙</span> Your privacy matters. Device access is requested only
+          when you choose a check.
         </p>
+
+        <section className="why-calibration">
+          <div className="why-calibration-content">
+            <h2>Why Calibration?</h2>
+
+            <ul>
+              <li>Personalized game recommendations</li>
+              <li>Adaptive difficulty for your current state</li>
+              <li>A smoother, smarter and more enjoyable experience</li>
+              <li>Games that respond to how you feel</li>
+            </ul>
+          </div>
+
+          <img
+            className="why-calibration-image"
+            src="/why-calibration.png"
+            alt="Why AI calibration improves the gaming experience"
+          />
+        </section>
       </section>
 
+      {/* Footer */}
       <footer className="calibration-page-footer">
         <span>© 2026 EmotiCore</span>
         <span>POWERED BY EMOTION. DRIVEN BY AI.</span>

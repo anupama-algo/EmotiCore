@@ -30,7 +30,7 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
+[data-theme="dark"] {
   :root {
     --text: #9ca3af;
     --text-h: #f3f4f6;
@@ -43,6 +43,8 @@
     --social-bg: rgba(47, 48, 58, 0.5);
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --surface: rgba(30, 32, 43, 0.85);
+    --border: rgba(255, 255, 255, 0.12);
   }
 
   #social .button-icon {
@@ -52,6 +54,9 @@
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {
@@ -159,4 +164,80 @@ code {
   .gamer-image {
     max-width: 100%;
   }
+}
+
+/* ==========================================
+   EMOTICORE - PREMIUM DARK THEME
+========================================== */
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --text: #b8c2dc;
+  --text-h: #f4f6ff;
+
+  --border: rgba(148, 163, 255, 0.16);
+  --code-bg: #171e32;
+
+  --accent: #c45aff;
+  --accent-bg: rgba(196, 90, 255, 0.14);
+  --accent-border: rgba(196, 90, 255, 0.45);
+
+  --social-bg: rgba(255, 255, 255, 0.04);
+
+  --surface: rgba(24, 31, 52, 0.72);
+  --surface-hover: rgba(34, 43, 68, 0.82);
+
+  --shadow:
+    0 10px 35px rgba(0, 0, 0, 0.28),
+    0 0 30px rgba(100, 120, 255, 0.05);
+
+  color-scheme: dark;
+}
+
+/* Dark background glow */
+[data-theme="dark"] body {
+  background:
+    radial-gradient(
+      ellipse at 10% 10%,
+      rgba(105, 169, 255, 0.10),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 90% 20%,
+      rgba(177, 140, 255, 0.10),
+      transparent 40%
+    ),
+    #0b1020;
+
+  color: var(--text);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Main application container */
+[data-theme="dark"] #root {
+  background: transparent;
+  border-color: rgba(148, 163, 255, 0.08);
+}
+
+/* Headings */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4 {
+  color: var(--text-h);
+}
+
+/* Text */
+[data-theme="dark"] p {
+  color: var(--text);
+}
+
+/* Smooth theme transitions */
+[data-theme="dark"] *,
+[data-theme="light"] * {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
