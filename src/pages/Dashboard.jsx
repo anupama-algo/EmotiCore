@@ -1,6 +1,16 @@
 
 import { Link,  useNavigate } from 'react-router-dom';
 import './Dashboard.css';
+import { useTheme } from '../context/ThemeContext';
+import './Dashboard.css';
+
+const currentEmotion = {
+  name: 'Balanced Flow',
+  emoji: '😊',
+  description:
+    "You're in the zone! A calm and focused state for the best gaming experience.",
+  status: 'Demo Data',
+};
 
 const metrics = [
   { icon: '🧠', label: 'Focus', value: 78, color: 'pink' },
@@ -36,6 +46,7 @@ const activities = [
 
 function Dashboard() {
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <main className="em-dashboard">
@@ -54,15 +65,20 @@ function Dashboard() {
           <a href="/calibration">Emotion Engine</a>
           <a href="/dashboard">Game Arena</a>
           <a href="/dashboard">Analytics</a>
-          <a href="/dashboard">Settings</a>
+          
         </nav>
 
-        <button
-          className="em-back-button"
-          onClick={() => navigate('/')}
-        >
-          ← <span>Back to Home</span>
-        </button>
+<button
+  className={`theme-toggle ${theme}`}
+  onClick={toggleTheme}
+  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+  title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+>
+  <span className="toggle-icon sun">☀️</span>
+  <span className="toggle-icon moon">🌙</span>
+  <span className="toggle-thumb" />
+</button>
+       
       </header>
 
       <section className="em-intro">
@@ -82,13 +98,18 @@ function Dashboard() {
         <div className="em-state-heading">
           <span className="em-round-icon pink-icon">♥</span>
           <h2>Current Emotion</h2>
-          <span className="em-live"><i /> Demo Data</span>
+          <span className="em-live">
+  <i />
+  {currentEmotion.status}
+</span>
         </div>
 
         <div className="em-state-body">
           <div className="em-character-art">
             <div className="em-character-orbit" />
-            <div className="em-character-face">😊</div>
+            <div className="em-character-face">
+  {currentEmotion.emoji}
+</div>
             <span className="em-art-spark spark-one">✦</span>
             <span className="em-art-spark spark-two">〰</span>
           </div>
@@ -96,11 +117,8 @@ function Dashboard() {
           <div className="em-state-copy">
             <span className="em-mood-symbol">☻</span>
             <div>
-              <h3>Balanced Flow</h3>
-              <p>
-                You’re in the zone! A calm and focused state for
-                the best gaming experience.
-              </p>
+              <h3>{currentEmotion.name}</h3>
+              <p>{currentEmotion.description}</p>
             </div>
           </div>
         </div>

@@ -1076,3 +1076,456 @@
     font-size: 9px;
   }
 }
+
+/* ===== Dashboard Dark Mode Base ===== */
+
+[data-theme="dark"] .em-dashboard {
+  color: #e4e8ff;
+  background:
+    radial-gradient(ellipse at 4% 15%, rgba(103, 111, 255, 0.13), transparent 27%),
+    radial-gradient(ellipse at 96% 32%, rgba(190, 90, 255, 0.12), transparent 27%),
+    linear-gradient(145deg, #0b1020, #11172a 55%, #0b1020);
+}
+
+[data-theme="dark"] .em-intro h1 {
+  color: #f3f4ff;
+}
+
+[data-theme="dark"] .em-intro p {
+  color: #aeb9d8;
+}
+
+[data-theme="dark"] .em-intro h1 span {
+  background: linear-gradient(90deg, #8b85ff, #df72ff, #72a9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Current Emotion - Dark Mode ===== */
+
+[data-theme="dark"] .em-current-state {
+  border-color: rgba(167, 139, 250, 0.28);
+  background:
+    radial-gradient(circle at 15% 50%, rgba(183, 108, 255, 0.12), transparent 35%),
+    linear-gradient(
+      110deg,
+      rgba(28, 24, 49, 0.96),
+      rgba(30, 29, 58, 0.96) 50%,
+      rgba(21, 34, 58, 0.96)
+    );
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.18),
+    0 0 30px rgba(139, 92, 246, 0.05);
+}
+
+/* Card heading */
+[data-theme="dark"] .em-state-heading h2 {
+  color: #f0edff;
+}
+
+/* Demo badge */
+[data-theme="dark"] .em-live {
+  color: #72e6bd;
+  background: rgba(43, 190, 145, 0.12);
+  border: 1px solid rgba(69, 221, 175, 0.18);
+}
+
+/* Emotion character orbit */
+[data-theme="dark"] .em-character-orbit {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: radial-gradient(
+    circle,
+    rgba(168, 139, 250, 0.16),
+    rgba(103, 80, 170, 0.08) 70%,
+    transparent
+  );
+  box-shadow:
+    0 0 30px rgba(168, 139, 250, 0.12),
+    inset 0 0 22px rgba(255, 255, 255, 0.04);
+}
+
+/* Emotion character */
+[data-theme="dark"] .em-character-face {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(145deg, #282440, #222c4b);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Emotion text */
+[data-theme="dark"] .em-state-copy h3 {
+  color: #c59aff;
+}
+
+[data-theme="dark"] .em-state-copy p {
+  color: #b5bfdc;
+}
+
+/* Decorative elements */
+[data-theme="dark"] .em-art-spark {
+  color: #a78bfa;
+}
+
+/* Mood icon */
+[data-theme="dark"] .em-mood-symbol {
+  box-shadow: 0 8px 24px rgba(155, 89, 255, 0.2);
+}
+
+/* =================================
+   EMOTICORE DASHBOARD - DARK METRICS
+================================= */
+
+[data-theme="dark"] .em-metric-card {
+  background: linear-gradient(
+    145deg,
+    rgba(25, 31, 55, 0.95),
+    rgba(17, 24, 45, 0.92)
+  );
+  border: 1px solid rgba(142, 133, 255, 0.24);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+}
+
+/* Metric text */
+[data-theme="dark"] .em-metric-card h3 {
+  color: #d7ddf5;
+}
+
+[data-theme="dark"] .em-metric-card strong {
+  color: #f4f5ff;
+}
+
+/* Metric icon background */
+[data-theme="dark"] .em-metric-icon {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Progress track */
+[data-theme="dark"] .em-progress {
+  background: rgba(116, 124, 160, 0.22);
+}
+
+/* Focus - Violet */
+[data-theme="dark"] .em-metric-card.pink {
+  border-color: rgba(205, 93, 255, 0.28);
+  box-shadow: 0 0 18px rgba(192, 75, 255, 0.04);
+}
+
+/* Stress - Pink */
+[data-theme="dark"] .em-metric-card.rose {
+  border-color: rgba(255, 91, 176, 0.25);
+}
+
+/* Fatigue - Purple */
+[data-theme="dark"] .em-metric-card.purple {
+  border-color: rgba(167, 112, 255, 0.28);
+}
+
+/* Engagement - Green */
+[data-theme="dark"] .em-metric-card.green {
+  border-color: rgba(58, 220, 174, 0.25);
+}
+
+/* AI Confidence - Blue */
+[data-theme="dark"] .em-metric-card.blue {
+  border-color: rgba(77, 153, 255, 0.28);
+}
+
+/* Subtle hover */
+[data-theme="dark"] .em-metric-card:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    145deg,
+    rgba(31, 39, 69, 0.98),
+    rgba(21, 29, 53, 0.96)
+  );
+  box-shadow: 0 10px 28px rgba(95, 87, 255, 0.1);
+}
+
+/* =========================================
+   DARK MODE — GAME & RECOMMENDATION PANELS
+========================================= */
+
+/* Main panels */
+[data-theme="dark"] .em-game-panel,
+[data-theme="dark"] .em-recommendation-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 30, 54, 0.96),
+    rgba(17, 23, 44, 0.96)
+  );
+  border: 1px solid rgba(153, 119, 255, 0.28);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(18px);
+}
+
+/* Panel headings */
+[data-theme="dark"] .em-panel-heading h2 {
+  color: #f0efff;
+}
+
+/* Game details */
+[data-theme="dark"] .em-game-details h3 {
+  color: #f3f2ff;
+}
+
+[data-theme="dark"] .em-game-details p {
+  color: #aeb9d8;
+}
+
+/* Game tags */
+[data-theme="dark"] .em-tags span {
+  background: rgba(153, 102, 255, 0.12);
+  border: 1px solid rgba(168, 130, 255, 0.25);
+  color: #c5a5ff;
+}
+
+/* Game artwork frame */
+[data-theme="dark"] .em-game-art {
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.12);
+}
+
+/* Play button */
+[data-theme="dark"] .em-play-button {
+  box-shadow: 0 4px 18px rgba(146, 76, 255, 0.22);
+}
+
+[data-theme="dark"] .em-play-button:hover {
+  box-shadow: 0 0 24px rgba(153, 92, 255, 0.35);
+}
+
+/* Recommendation inner card */
+[data-theme="dark"] .em-recommendation-content {
+  background: linear-gradient(
+    145deg,
+    rgba(34, 29, 62, 0.88),
+    rgba(25, 30, 55, 0.92)
+  );
+  border: 1px solid rgba(183, 126, 255, 0.18);
+}
+
+/* Recommendation text */
+[data-theme="dark"] .em-recommendation-content p {
+  color: #c1c9e2;
+}
+
+[data-theme="dark"] .em-recommendation-content strong {
+  color: #d49aff;
+}
+
+/* AI Demo note */
+[data-theme="dark"] .em-demo-caption {
+  color: #8996b8;
+}
+
+/* Decorative spark */
+[data-theme="dark"] .em-heading-spark {
+  color: #b18cff;
+}
+
+/* Subtle hover */
+[data-theme="dark"] .em-game-panel:hover,
+[data-theme="dark"] .em-recommendation-panel:hover {
+  border-color: rgba(174, 139, 255, 0.42);
+  box-shadow: 0 12px 32px rgba(108, 77, 255, 0.09);
+} 
+
+/* =========================================
+   DARK MODE — PLAYER STATE PANEL
+========================================= */
+
+[data-theme="dark"] .em-player-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 29, 53, 0.97),
+    rgba(15, 22, 42, 0.97)
+  );
+  border: 1px solid rgba(143, 125, 255, 0.28);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Panel heading */
+[data-theme="dark"] .em-player-panel .em-panel-heading h2 {
+  color: #f1f2ff;
+}
+
+/* Demo adaptation badge */
+[data-theme="dark"] .em-adapting {
+  color: #66e5c0;
+  background: rgba(44, 198, 153, 0.1);
+  border: 1px solid rgba(65, 218, 177, 0.24);
+}
+
+/* Radar grid */
+[data-theme="dark"] .em-radar-ring {
+  border-color: rgba(155, 166, 218, 0.2);
+}
+
+/* Radar shape */
+[data-theme="dark"] .em-radar-shape {
+  background: rgba(153, 94, 255, 0.23);
+  border-color: #b18cff;
+  box-shadow: 0 0 15px rgba(160, 100, 255, 0.12);
+}
+
+/* Radar labels */
+[data-theme="dark"] .radar-label {
+  color: #bdc8e7;
+}
+
+/* Recent Activity section */
+[data-theme="dark"] .em-activity {
+  border-color: rgba(148, 163, 255, 0.15);
+}
+
+/* Activity heading */
+[data-theme="dark"] .em-activity-heading h3 {
+  color: #eef0ff;
+}
+
+/* View All */
+[data-theme="dark"] .em-view-all {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  color: #c5a5ff;
+}
+
+[data-theme="dark"] .em-view-all:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+/* Activity rows */
+[data-theme="dark"] .em-activity-item {
+  background: linear-gradient(
+    110deg,
+    rgba(34, 39, 68, 0.86),
+    rgba(24, 31, 55, 0.9)
+  );
+  border: 1px solid rgba(139, 130, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* Activity title */
+[data-theme="dark"] .em-activity-copy strong {
+  color: #eef0ff;
+}
+
+/* Activity detail */
+[data-theme="dark"] .em-activity-copy p {
+  color: #aab7d6;
+}
+
+/* Time */
+[data-theme="dark"] .em-activity-item time {
+  color: #929fbe;
+}
+
+/* Activity icons */
+[data-theme="dark"] .em-activity-icon {
+  background: rgba(148, 118, 255, 0.12);
+  border: 1px solid rgba(148, 118, 255, 0.16);
+}
+
+/* Hover */
+[data-theme="dark"] .em-activity-item:hover {
+  background: rgba(41, 48, 79, 0.95);
+  border-color: rgba(167, 139, 250, 0.32);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   DARK MODE — BOTTOM CTA & FOOTER
+========================================= */
+
+/* CTA section */
+[data-theme="dark"] .em-bottom-cta {
+  color: #d8def5;
+}
+
+/* Main journey button */
+[data-theme="dark"] .em-journey-button {
+  background: linear-gradient(110deg, #d52fc7, #8b45ff, #428bff);
+  color: #ffffff;
+  border: 1px solid rgba(195, 154, 255, 0.3);
+  box-shadow: 0 6px 24px rgba(137, 74, 255, 0.24);
+}
+
+[data-theme="dark"] .em-journey-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px rgba(158, 94, 255, 0.35);
+}
+
+/* CTA subtitle */
+[data-theme="dark"] .em-bottom-cta p {
+  color: #b4bddd;
+}
+
+/* Footer */
+[data-theme="dark"] .em-dashboard-footer {
+  color: #8794b5;
+  border-top-color: rgba(148, 163, 255, 0.16);
+}
+
+/* =========================================
+   DARK MODE — DASHBOARD NAVBAR
+========================================= */
+
+[data-theme="dark"] .em-navbar {
+  background: rgba(14, 19, 38, 0.82);
+  border: 1px solid rgba(145, 130, 255, 0.22);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+}
+
+/* Brand */
+[data-theme="dark"] .em-brand-text strong {
+  color: #f1f2ff;
+}
+
+[data-theme="dark"] .em-brand-text small {
+  color: #929fc2;
+}
+
+/* Navigation links */
+[data-theme="dark"] .em-nav a {
+  color: #b8c3df;
+}
+
+[data-theme="dark"] .em-nav a:hover {
+  color: #d6b5ff;
+  background: rgba(155, 110, 255, 0.10);
+}
+
+/* Active nav */
+[data-theme="dark"] .em-nav a.selected {
+  color: #e3c5ff;
+  background: rgba(140, 90, 255, 0.16);
+  border: 1px solid rgba(165, 120, 255, 0.18);
+}
+
+/* Back to home */
+[data-theme="dark"] .em-back-button {
+  box-shadow: 0 4px 16px rgba(140, 70, 255, 0.2);
+}
+
+/* Theme toggle */
+[data-theme="dark"] .em-theme-toggle {
+  background: rgba(36, 42, 70, 0.9);
+  border: 1px solid rgba(155, 130, 255, 0.28);
+  color: #c9a8ff;
+}
+
+[data-theme="dark"] .em-theme-toggle:hover {
+  background: rgba(56, 60, 94, 0.95);
+}
