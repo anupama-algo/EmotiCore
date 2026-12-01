@@ -4,12 +4,38 @@ import './Dashboard.css';
 import { useTheme } from '../context/ThemeContext';
 import './Dashboard.css';
 
-const currentEmotion = {
-  name: 'Balanced Flow',
-  emoji: '😊',
-  description:
-    "You're in the zone! A calm and focused state for the best gaming experience.",
-  status: 'Demo Data',
+const currentEmotion = emotionStates.balanced;
+
+const emotionStates = {
+  focused: {
+    name: 'Focused',
+    emoji: '🧠',
+    description: 'You seem concentrated and engaged with your current challenge.',
+  },
+
+  balanced: {
+    name: 'Balanced Flow',
+    emoji: '😊',
+    description: "You're in the zone! A calm and focused state for the best gaming experience.",
+  },
+
+  stressed: {
+    name: 'Stressed',
+    emoji: '😣',
+    description: 'Your stress signals seem elevated. Consider lowering the intensity.',
+  },
+
+  fatigued: {
+    name: 'Fatigued',
+    emoji: '😴',
+    description: 'You may be experiencing fatigue. A short break could help.',
+  },
+
+  lowEngagement: {
+    name: 'Low Engagement',
+    emoji: '😶',
+    description: 'Your engagement appears low. A different gameplay experience may help.',
+  },
 };
 
 const metrics = [
