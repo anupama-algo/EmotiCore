@@ -124,9 +124,9 @@ function Dashboard() {
         <div className="em-state-heading">
           <span className="em-round-icon pink-icon">♥</span>
           <h2>Current Emotion</h2>
-          <span className="em-live">
+ <span className="em-live">
   <i />
-  {currentEmotion.status}
+  {currentEmotion.status || 'Demo Data'}
 </span>
         </div>
 
