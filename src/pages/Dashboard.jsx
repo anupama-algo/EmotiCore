@@ -4,7 +4,7 @@ import './Dashboard.css';
 import { useTheme } from '../context/ThemeContext';
 import './Dashboard.css';
 
-const currentEmotion = emotionStates.balanced;
+
 
 const emotionStates = {
   focused: {
@@ -37,6 +37,8 @@ const emotionStates = {
     description: 'Your engagement appears low. A different gameplay experience may help.',
   },
 };
+
+const currentEmotion = emotionStates.balanced;
 
 const metrics = [
   { icon: '🧠', label: 'Focus', value: 78, color: 'pink' },

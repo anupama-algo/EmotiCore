@@ -3,34 +3,39 @@ import "./Home.css";
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
+
 const features = [
   {
-    icon: "☻",
+    icon: "◎",
     color: "pink",
-    title: "Understands You",
+    title: "Player Monitoring",
     description:
-      "Advanced AI detects your stress, fatigue, focus and engagement in real-time.",
+      "Facial cues and gameplay signals help estimate your current player state.",
+    number: "01",
   },
   {
     icon: "♧",
     color: "blue",
-    title: "Adapts Instantly",
+    title: "Adaptive Gameplay",
     description:
-      "Game speed, difficulty, visuals and sound adjust based on your emotional state.",
+      "Game speed and difficulty respond to your estimated state.",
+    number: "02",
+  },
+  {
+    icon: "✦",
+    color: "purple",
+    title: "Smart Suggestions",
+    description:
+      "Get timely suggestions to adjust game intensity or take a break.",
+    number: "03",
   },
   {
     icon: "▥",
-    color: "purple",
-    title: "Boosts Your Flow",
-    description:
-      "Stay in the perfect state of flow for maximum performance and enjoyment.",
-  },
-  {
-    icon: "♢",
     color: "green",
-    title: "Privacy First",
+    title: "Game Analytics",
     description:
-      "All processing happens on your device. Your data stays 100% private.",
+      "Review reaction time, accuracy and overall gameplay performance.",
+    number: "04",
   },
 ];
 
@@ -39,33 +44,32 @@ const engineSteps = [
     icon: "◎",
     color: "pink",
     title: "Detect",
-    description: "Capture facial & behavioral signals in real-time.",
+    description:
+      "Collect gameplay signals such as reaction time, accuracy and player responses.",
   },
   {
     icon: "♧",
     color: "blue",
     title: "Analyze",
-    description: "AI engine interprets your emotional & cognitive state.",
+    description:
+      "Analyze gameplay patterns to estimate focus, stress, fatigue and engagement.",
   },
   {
     icon: "☷",
     color: "purple",
     title: "Adapt",
-    description: "Game mechanics adjust instantly for you.",
+    description:
+      "Adjust game difficulty and intensity according to the estimated player state.",
   },
   {
     icon: "☆",
-    color: "orange",
-    title: "Recommend",
-    description: "Get AI-powered tips & game suggestions.",
-  },
-  {
-    icon: "♧",
     color: "green",
-    title: "Learn",
-    description: "Engine improves over time the more you play.",
+    title: "Recommend",
+    description:
+      "Provide personalized suggestions to improve the gaming experience.",
   },
 ];
+
 
 const emotionData = [
   { name: "Stress", value: 45, color: "pink" },
@@ -75,10 +79,34 @@ const emotionData = [
 ];
 
 const stats = [
-  { icon: "♧", value: "2.5K+", label: "Active Players", color: "pink" },
-  { icon: "♧", value: "12K+", label: "Games Played", color: "blue" },
-  { icon: "▥", value: "94%", label: "Better Focus", color: "purple" },
-  { icon: "☺", value: "4.8★", label: "User Rating", color: "green" },
+  {
+    icon: "◎",
+    value: "04",
+    label: "Player States",
+    description: "Understand your focus, stress, fatigue and engagement.",
+    color: "pink",
+  },
+  {
+    icon: "♧",
+    value: "04",
+    label: "Smart Game Engine",
+    description: "Detect, analyze, adapt and recommend.",
+    color: "blue",
+  },
+  {
+    icon: "▥",
+    value: "Game",
+    label: "Performance Insights",
+    description: "Track your reaction time and game performance.",
+    color: "purple",
+  },
+  {
+    icon: "☺",
+    value: "AI",
+    label: "Personalized Play",
+    description: "Get a gaming experience that adapts to your state.",
+    color: "green",
+  },
 ];
 
 function Navbar() {
@@ -237,30 +265,59 @@ function Hero() {
   );
 }
 
+
 function Features() {
+  const { theme } = useTheme();
+
   return (
-    <section className="features-section" id="features">
-      <div className="section-heading">
-        <span className="eyebrow section-eyebrow">
-          ♧ WHY EMOTICORE?
+    <section
+      className={`features-section features-${theme}`}
+      id="features"
+    >
+      <div className="features-heading">
+        <span className="features-eyebrow">
+          ✧ WHY EMOTICORE?
         </span>
-        <h2>Built for Smarter, Happier Gaming</h2>
+
+        <h2>
+          Features That Make{" "}
+          <span>Gaming Smarter</span>
+        </h2>
+
+        <p>
+          A more personalized gaming experience through
+          player-state awareness.
+        </p>
       </div>
 
-      <div className="feature-grid">
+      <div className="features-grid">
         {features.map((feature) => (
-          <article className="feature-card" key={feature.title}>
-            <div className={`feature-icon ${feature.color}`}>
-              {feature.icon}
+          <article
+            className={`feature-card feature-${feature.color}`}
+            key={feature.title}
+          >
+            <div className="feature-card-top">
+              <div className="feature-icon">
+                {feature.icon}
+              </div>
+
+              <span className="feature-number">
+                {feature.number}
+              </span>
             </div>
+
             <h3>{feature.title}</h3>
+
             <p>{feature.description}</p>
+
+            <div className="feature-card-glow" />
           </article>
         ))}
       </div>
     </section>
   );
 }
+
 
 function Engine() {
   return (
@@ -294,7 +351,7 @@ function Engine() {
 
 function Stats() {
   return (
-    <section className="stats-bar" id="stats" aria-label="Platform statistics">
+    <section className="stats-bar" id="stats" aria-label="EmotiCore features">
       {stats.map((stat) => (
         <div className="stat-item" key={stat.label}>
           <span className={`stat-icon ${stat.color}`}>
@@ -303,7 +360,8 @@ function Stats() {
 
           <div className="stat-copy">
             <strong>{stat.value}</strong>
-            <small>{stat.label}</small>
+            <h3>{stat.label}</h3>
+            <p>{stat.description}</p>
           </div>
         </div>
       ))}
@@ -311,24 +369,6 @@ function Stats() {
   );
 }
 
-function CallToAction() {
-  return (
-    <section className="cta-banner" id="arena">
-      <div className="cta-art" aria-hidden="true">
-        🎮 <span>✨</span>
-      </div>
-
-      <div className="cta-copy">
-        <h2>Ready to play the future?</h2>
-        <p>Step into the arena and let EmotiCore adapt every moment to you.</p>
-      </div>
-
-      <a className="button gradient-button cta-button" href="#home">
-        🎮 Launch Game Arena <span aria-hidden="true">→</span>
-      </a>
-    </section>
-  );
-}
 
 function Footer() {
   return (
@@ -350,7 +390,7 @@ function Footer() {
         <a href="#home">Home</a>
         <Link to="/dashboard">Dashboard</Link>
         <a href="#engine">Emotion Engine</a>
-        <a href="#arena">Game Arena</a>
+        
       </div>
 
       <div className="footer-column">
@@ -389,7 +429,7 @@ export default function Home() {
         <Features />
         <Engine />
         <Stats />
-        <CallToAction />
+        
       </main>
 
       <Footer />
