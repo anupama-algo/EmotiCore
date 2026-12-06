@@ -90,7 +90,7 @@ function Dashboard() {
         <nav className="em-nav">
           <a href="/">Home</a>
          <Link className="selected" to="/dashboard">Dashboard</Link>
-          <a href="/calibration">Emotion Engine</a>
+          <Link to="/calibration">Emotion Engine</Link>
           <Link to="/game-arena">Game Arena</Link>
           <a href="/analytics">Analytics</a>
           
