@@ -91,10 +91,19 @@ function Dashboard() {
           <a href="/">Home</a>
          <Link className="selected" to="/dashboard">Dashboard</Link>
           <a href="/calibration">Emotion Engine</a>
-          <a href="/dashboard">Game Arena</a>
-          <a href="/dashboard">Analytics</a>
+          <Link to="/game-arena">Game Arena</Link>
+          <a href="/analytics">Analytics</a>
           
         </nav>
+
+<Link
+  to="/settings"
+  className="em-settings-link"
+  aria-label="Settings"
+  title="Settings"
+>
+  ⚙
+</Link>
 
 <button
   className={`theme-toggle ${theme}`}
@@ -175,63 +184,35 @@ function Dashboard() {
         ))}
       </section>
 
-      <section className="em-feature-grid">
-        <article className="em-panel em-game-panel">
-          <div className="em-panel-heading">
-            <span className="em-round-icon blue-icon">🎮</span>
-            <h2>Current / Recommended Game</h2>
-            <span className="em-heading-spark">✦</span>
-          </div>
+     
 
-          <div className="em-game-content">
-            <div className="em-game-art">
-              <span>NEON</span>
-              <strong>RUNNER</strong>
-              <div className="em-planet">◉</div>
-              <div className="em-game-platform platform-one" />
-              <div className="em-game-platform platform-two" />
-            </div>
+{/* Personalized Gaming Insights */}
+<section className="em-insights-panel">
+  <div className="em-panel-heading">
+    <h2>🧠 Personalized Gaming Insights</h2>
+    <span className="em-insight-badge">Demo Insights</span>
+  </div>
 
-            <div className="em-game-details">
-              <h3>Neon Runner</h3>
-              <div className="em-tags">
-                <span>Action</span>
-                <span>Focus</span>
-                <span>Reaction</span>
-              </div>
-              <p>
-                A fast-paced challenge to keep your mind sharp and engaged.
-              </p>
-              <button
-                className="em-play-button"
-                onClick={() => navigate('/dashboard')}
-              >
-                Play Now <span>→</span>
-              </button>
-            </div>
-          </div>
-        </article>
+  <div className="em-insights-grid">
+    <div className="em-insight-card">
+      <span className="em-insight-icon">🎯</span>
+      <h3>Strong Focus</h3>
+      <p>Your focus indicator is looking strong. Keep maintaining a steady gameplay pace.</p>
+    </div>
 
-        <article className="em-panel em-recommendation-panel">
-          <div className="em-panel-heading">
-            <span className="em-round-icon pink-icon">♧</span>
-            <h2>AI Recommendation</h2>
-            <span className="em-heading-spark">✦</span>
-          </div>
+    <div className="em-insight-card">
+      <span className="em-insight-icon">⚡</span>
+      <h3>Reaction Practice</h3>
+      <p>Consistent reaction-based challenges can help you improve your response time.</p>
+    </div>
 
-          <div className="em-recommendation-content">
-            <span className="em-recommendation-icon">🧠</span>
-            <p>
-              Since you’re in a focused and balanced state, try a slightly
-              faster-paced level in <strong>Neon Runner</strong> to boost
-              your engagement!
-            </p>
-          </div>
-          <small className="em-demo-caption">
-            Example recommendation · AI not connected yet
-          </small>
-        </article>
-      </section>
+    <div className="em-insight-card">
+      <span className="em-insight-icon">🌿</span>
+      <h3>Maintain Balance</h3>
+      <p>Take short breaks between sessions to maintain a comfortable gaming experience.</p>
+    </div>
+  </div>
+</section>
 
       <section className="em-panel em-player-panel">
         <div className="em-panel-heading">
@@ -241,19 +222,7 @@ function Dashboard() {
         </div>
 
         <div className="em-player-content">
-          <div className="em-radar-section">
-            <div className="em-radar">
-              <div className="em-radar-ring ring-three" />
-              <div className="em-radar-ring ring-two" />
-              <div className="em-radar-ring ring-one" />
-              <div className="em-radar-shape" />
-              <span className="radar-label radar-top">Focus</span>
-              <span className="radar-label radar-left">Energy</span>
-              <span className="radar-label radar-right">Engagement</span>
-              <span className="radar-label radar-bottom-left">Calm</span>
-              <span className="radar-label radar-bottom-right">Reaction</span>
-            </div>
-          </div>
+         
 
           <div className="em-activity">
             <div className="em-activity-heading">
@@ -285,19 +254,11 @@ function Dashboard() {
       </section>
 
       <section className="em-bottom-cta">
-        <button
-          className="em-journey-button"
-          onClick={() => navigate('/calibration')}
-        >
-          🎮 &nbsp; Start Your Gaming Journey &nbsp; →
-        </button>
+       
         <p>✣ &nbsp; Smart Games. Better You.</p>
       </section>
 
-      <footer className="em-dashboard-footer">
-        <span>© 2026 EmotiCore</span>
-        <span>POWERED BY EMOTION. DRIVEN BY AI.</span>
-      </footer>
+     
     </main>
   );
 }

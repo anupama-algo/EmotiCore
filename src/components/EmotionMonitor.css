@@ -1,0 +1,119 @@
+
+.emotion-monitor {
+  width: 100%;
+  padding: 20px;
+  border: 1px solid rgba(139, 124, 255, 0.25);
+  border-radius: 18px;
+  background: rgba(23, 31, 53, 0.85);
+  color: #ffffff;
+}
+
+.monitor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.monitor-label {
+  color: #4de2c5;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.monitor-heading h3 {
+  margin: 5px 0 0;
+  font-size: 20px;
+}
+
+.camera-status {
+  color: #a8a8b8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.camera-status.active {
+  color: #4de2c5;
+}
+
+.camera-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #080d1b;
+}
+
+.camera-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #a8a8b8;
+  gap: 10px;
+}
+
+.camera-placeholder span {
+  font-size: 38px;
+}
+
+.camera-placeholder p {
+  font-size: 13px;
+}
+
+.camera-controls {
+  margin-top: 16px;
+}
+
+.camera-controls button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #8b7cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.camera-controls button:hover {
+  opacity: 0.9;
+}
+
+.camera-controls .stop-camera {
+  background: #d95368;
+}
+
+.camera-error {
+  color: #ff8294;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.monitor-note {
+  color: #a8a8b8;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 480px) {
+  .emotion-monitor {
+    padding: 14px;
+  }
+
+  .monitor-heading h3 {
+    font-size: 17px;
+  }
+}

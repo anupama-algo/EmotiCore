@@ -1,0 +1,276 @@
+
+/* ================================
+   MINDFUL ESCAPE - MAIN PAGE
+================================ */
+
+.mindful-page {
+  min-height: 100vh;
+  padding: 28px 7%;
+  font-family: inherit;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.mindful-page.theme-dark {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(77, 226, 197, 0.12), transparent 35%),
+    radial-gradient(circle at 85% 85%, rgba(139, 124, 255, 0.1), transparent 35%),
+    #0B1020;
+  color: #F4F3FF;
+}
+
+.mindful-page.theme-light {
+  background: #F1F8F3;
+  color: #20352C;
+}
+
+/* HEADER */
+
+.mindful-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mindful-back {
+  color: #4DE2C5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mindful-header > span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.65;
+  font-weight: 700;
+}
+
+/* MAIN CONTAINER */
+
+.mindful-container {
+  max-width: 800px;
+  min-height: 580px;
+  margin: 55px auto;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-dark .mindful-container {
+  background: rgba(23, 31, 53, 0.8);
+  border: 1px solid rgba(77, 226, 197, 0.18);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(18px);
+}
+
+.theme-light .mindful-container {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(77, 160, 130, 0.2);
+  box-shadow: 0 20px 60px rgba(40, 100, 70, 0.08);
+}
+
+/* INTRO AND RESULT */
+
+.mindful-intro,
+.mindful-result {
+  padding: 55px 10px;
+}
+
+.mindful-icon {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  border-radius: 25px;
+  background: rgba(77, 226, 197, 0.13);
+  font-size: 45px;
+}
+
+.mindful-label {
+  color: #4DE2C5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.mindful-intro h1,
+.mindful-result h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 14px 0;
+}
+
+.mindful-intro > p:not(.mindful-label),
+.mindful-result > p:not(.mindful-label) {
+  max-width: 450px;
+  margin: 0 auto;
+  line-height: 1.7;
+  opacity: 0.7;
+}
+
+/* BUTTON */
+
+.mindful-intro button,
+.mindful-result button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4DE2C5, #28B99C);
+  color: #08231D;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mindful-intro button:hover,
+.mindful-result button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(77, 226, 197, 0.2);
+}
+
+/* SCORE BAR */
+
+.mindful-scorebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #4DE2C5;
+  margin-bottom: 25px;
+}
+
+.mindful-instruction {
+  margin-bottom: 20px;
+}
+
+.mindful-instruction h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.mindful-instruction p {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+/* GAME AREA */
+
+.mindful-game-area {
+  height: 380px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(77, 226, 197, 0.2);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(77, 226, 197, 0.12), transparent 35%),
+    linear-gradient(160deg, rgba(20, 65, 57, 0.45), rgba(17, 29, 49, 0.65));
+}
+
+.theme-light .mindful-game-area {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(77, 226, 197, 0.2), transparent 35%),
+    linear-gradient(160deg, #E4F5E9, #EDF1F8);
+}
+
+/* FALLING LEAVES */
+
+.falling-leaf {
+  position: absolute;
+  transform: translateX(-50%);
+  border: none;
+  background: transparent;
+  font-size: 38px;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+  transition: transform 0.15s;
+  animation: leafFloat 1.5s ease-in-out infinite alternate;
+}
+
+.falling-leaf:hover {
+  transform: translateX(-50%) scale(1.3);
+}
+
+@keyframes leafFloat {
+  from {
+    rotate: -15deg;
+  }
+  to {
+    rotate: 15deg;
+  }
+}
+
+/* RESULT SCORE */
+
+.mindful-result h2 {
+  margin-top: 30px;
+  font-size: 35px;
+  color: #4DE2C5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .mindful-page {
+    padding: 20px 14px;
+  }
+
+  .mindful-header > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .mindful-container {
+    margin: 35px auto;
+    min-height: 500px;
+    padding: 22px 15px;
+  }
+
+  .mindful-intro,
+  .mindful-result {
+    padding: 50px 5px;
+  }
+
+  .mindful-game-area {
+    height: 350px;
+  }
+
+  .mindful-instruction h2 {
+    font-size: 19px;
+  }
+
+  .falling-leaf {
+    font-size: 32px;
+  }
+}
+
+.mindful-game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.mindful-game-main {
+  min-width: 0;
+}
+
+.mindful-game-sidebar {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .mindful-game-layout {
+    grid-template-columns: 1fr;
+  }
+}

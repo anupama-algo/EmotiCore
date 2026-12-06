@@ -85,6 +85,7 @@ a:focus-visible {
 
 /* NAVBAR */
 
+
 .navbar {
   min-height: 88px;
   display: flex;
@@ -98,8 +99,9 @@ a:focus-visible {
   box-shadow: 0 12px 40px rgba(82, 89, 150, 0.055);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  position: relative;
-  z-index: 5;
+  position: sticky;
+  top: 12px;
+  z-index: 100;
 }
 
 
@@ -3952,4 +3954,41 @@ a:focus-visible {
   .stats-bar {
     grid-template-columns: 1fr;
   }
+}
+
+#features,
+#engine {
+  scroll-margin-top: 120px;
+}
+
+
+/* HERO WATCH DEMO BUTTON */
+
+.hero-actions {
+  justify-content: center;
+}
+
+.hero-actions .outline-button {
+  background: linear-gradient(
+    135deg,
+    rgba(236, 72, 153, 0.13),
+    rgba(139, 92, 246, 0.18)
+  );
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  color: #8b5cf6;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.10);
+  transition: all 0.3s ease;
+}
+
+.hero-actions .outline-button:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(236, 72, 153, 0.22),
+    rgba(139, 92, 246, 0.28)
+  );
+  border-color: rgba(192, 132, 252, 0.7);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.18);
 }

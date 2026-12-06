@@ -1,7 +1,8 @@
 
 import "./Home.css";
-import { Link } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
+import { Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 
 const features = [
@@ -70,7 +71,6 @@ const engineSteps = [
   },
 ];
 
-
 const emotionData = [
   { name: "Stress", value: 45, color: "pink" },
   { name: "Focus", value: 80, color: "blue" },
@@ -109,49 +109,66 @@ const stats = [
   },
 ];
 
-function Navbar() {
+export function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
+
   return (
     <header className="navbar">
-      <a className="brand" href="#home" aria-label="EmotiCore Home">
+      <Link className="brand" to="/" aria-label="EmotiCore Home">
         <span className="brand-logo">♡</span>
+
         <span className="brand-copy">
           <strong>EmotiCore</strong>
           <small>
             Powered by <b>Emotion.</b> Driven by <b>AI.</b>
           </small>
         </span>
-      </a>
+      </Link>
 
       <nav className="nav-links" aria-label="Main navigation">
-        <a className="active" href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#engine">How It Works</a>
-        <a href="#about">About</a>
+        <Link
+          className={location.pathname === "/" ? "active" : ""}
+          to="/"
+        >
+          Home
+        </Link>
+
+        <Link to="/#features">Features</Link>
+
+        <Link to="/#engine">How It Works</Link>
+
+        <Link
+          to="/about"
+          className={location.pathname === "/about" ? "active" : ""}
+        >
+          About
+        </Link>
       </nav>
 
       <div className="nav-actions">
-  <Link to="/auth?mode=login" className="login-btn">
-    Login
-  </Link>
+        <Link to="/auth?mode=login" className="login-btn">
+          Login
+        </Link>
 
-  
-<button
-  className={`theme-toggle ${theme}`}
-  onClick={toggleTheme}
-  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-  title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
->
-  <span className="toggle-icon sun">☀️</span>
-  <span className="toggle-icon moon">🌙</span>
-  <span className="toggle-thumb" />
-</button>
+        <button
+          className={`theme-toggle ${theme}`}
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+        >
+          <span className="toggle-icon sun">☀️</span>
+          <span className="toggle-icon moon">🌙</span>
+          <span className="toggle-thumb" />
+        </button>
 
-
-  <Link to="/auth?mode=signup" className="button gradient-button nav-cta">
-    Get Started
-  </Link>
-</div>
+        <Link
+          to="/auth?mode=signup"
+          className="button gradient-button nav-cta"
+        >
+          Get Started
+        </Link>
+      </div>
     </header>
   );
 }
@@ -162,6 +179,7 @@ function EmotionFeed() {
       <div className="glass-card emotion-feed">
         <div className="widget-heading">
           <strong>Live Emotion Feed</strong>
+
           <span className="live-dot">
             <span className="live-indicator" /> Live
           </span>
@@ -193,7 +211,10 @@ function EmotionFeed() {
           <h3>Balanced Flow</h3>
           <p>You're in the zone! Keep going!</p>
         </div>
-        <span className="state-emoji" aria-label="Relaxed">😌</span>
+
+        <span className="state-emoji" aria-label="Relaxed">
+          😌
+        </span>
       </div>
     </aside>
   );
@@ -219,39 +240,53 @@ function Hero() {
         </p>
 
         <div className="hero-actions">
-          
-<Link to="/auth" className="button gradient-button">
-  Start Your Journey <span aria-hidden="true">→</span>
-</Link>
-
-
-          <a className="button outline-button" href="#engine">
+          <Link to="/demo" className="button outline-button">
             <span aria-hidden="true">▷</span> Watch Demo
-          </a>
+          </Link>
         </div>
 
         <div className="quick-benefits">
           <div className="benefit-item">
             <span className="benefit-icon pink-text">◎</span>
-            <span>Real-time<br />Emotion AI</span>
+            <span>
+              Real-time
+              <br />
+              Emotion AI
+            </span>
           </div>
 
           <div className="benefit-item">
             <span className="benefit-icon blue-text">♧</span>
-            <span>Adaptive<br />Gameplay</span>
+            <span>
+              Adaptive
+              <br />
+              Gameplay
+            </span>
           </div>
 
           <div className="benefit-item">
             <span className="benefit-icon purple-text">♡</span>
-            <span>Personalized<br />Experience</span>
+            <span>
+              Personalized
+              <br />
+              Experience
+            </span>
           </div>
         </div>
       </div>
 
       <div className="hero-art">
-        <span className="floating-icon floating-game" aria-hidden="true">♧</span>
-        <span className="floating-icon floating-heart" aria-hidden="true">♥</span>
-        <span className="floating-icon floating-bolt" aria-hidden="true">ϟ</span>
+        <span className="floating-icon floating-game" aria-hidden="true">
+          ♧
+        </span>
+
+        <span className="floating-icon floating-heart" aria-hidden="true">
+          ♥
+        </span>
+
+        <span className="floating-icon floating-bolt" aria-hidden="true">
+          ϟ
+        </span>
 
         <img
           src="/gamer.png"
@@ -264,7 +299,6 @@ function Hero() {
     </section>
   );
 }
-
 
 function Features() {
   const { theme } = useTheme();
@@ -318,7 +352,6 @@ function Features() {
   );
 }
 
-
 function Engine() {
   return (
     <section className="engine-section" id="engine">
@@ -326,6 +359,7 @@ function Engine() {
         <span className="eyebrow section-eyebrow">
           ✧ HOW IT WORKS
         </span>
+
         <h2>The EmotiCore Engine</h2>
       </div>
 
@@ -337,10 +371,13 @@ function Engine() {
             </div>
 
             <h3>{step.title}</h3>
+
             <p>{step.description}</p>
 
             {index < engineSteps.length - 1 && (
-              <span className="step-arrow" aria-hidden="true">⟶</span>
+              <span className="step-arrow" aria-hidden="true">
+                ⟶
+              </span>
             )}
           </div>
         ))}
@@ -351,7 +388,11 @@ function Engine() {
 
 function Stats() {
   return (
-    <section className="stats-bar" id="stats" aria-label="EmotiCore features">
+    <section
+      className="stats-bar"
+      id="stats"
+      aria-label="EmotiCore features"
+    >
       {stats.map((stat) => (
         <div className="stat-item" key={stat.label}>
           <span className={`stat-icon ${stat.color}`}>
@@ -369,57 +410,22 @@ function Stats() {
   );
 }
 
-
-function Footer() {
-  return (
-    <footer className="footer" id="footer">
-      <div className="footer-brand">
-        <a className="brand" href="#home">
-          <span className="brand-logo">♡</span>
-          <span className="brand-copy">
-            <strong>EmotiCore</strong>
-            <small>
-              Powered by <b>Emotion.</b> Driven by <b>AI.</b>
-            </small>
-          </span>
-        </a>
-      </div>
-
-      <div className="footer-column">
-        <h4>Quick Links</h4>
-        <a href="#home">Home</a>
-        <Link to="/dashboard">Dashboard</Link>
-        <a href="#engine">Emotion Engine</a>
-        
-      </div>
-
-      <div className="footer-column">
-        <h4>Resources</h4>
-        <a href="#engine">Documentation</a>
-        <a href="#footer">Privacy Policy</a>
-        <a href="#footer">Terms of Use</a>
-        <a href="#footer">Contact Us</a>
-      </div>
-
-      <div className="footer-column">
-        <h4>Stay Connected</h4>
-        <div className="social-links">
-          <a href="#footer" aria-label="Discord">◈</a>
-          <a href="#footer" aria-label="Twitter">♥</a>
-          <a href="#footer" aria-label="Instagram">◎</a>
-          <a href="#footer" aria-label="YouTube">▶</a>
-        </div>
-      </div>
-
-      <div className="copyright">
-        <span>© 2026 EmotiCore. All rights reserved.</span>
-        <span>Crafted with ❤️ by Team Emotion Raiders</span>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const sectionId = location.hash.substring(1);
+
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
+  }, [location.hash]);
+
   return (
     <div className="app-shell">
       <Navbar />
@@ -429,10 +435,9 @@ export default function Home() {
         <Features />
         <Engine />
         <Stats />
-        
       </main>
 
-      <Footer />
+     
     </div>
   );
 }

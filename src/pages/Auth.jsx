@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import './Auth.css';
+import { Navbar } from "./Home.jsx";
+
 
 const features = [
   { icon: '♧', title: 'Emotion Tracking', description: 'Real-time emotion analysis & insights', color: 'blue' },
@@ -17,32 +19,7 @@ const testimonials = [
   { quote: 'The personalized experience makes every gaming session more enjoyable.', author: 'Taylor, EmotiCore Player' },
 ];
 
-function AuthNavbar({ onBackHome }) {
-  return (
-    <nav className="auth-navbar">
-      <a href="/" className="auth-brand" onClick={onBackHome}>
-        <span className="auth-brand-logo">♡</span>
-        <span className="auth-brand-text">
-          <strong>EmotiCore</strong>
-          <small>Powered by <b>Emotion.</b> Driven by <b>AI.</b></small>
-        </span>
-      </a>
 
-      <div className="auth-nav-links">
-        <a href="/" onClick={onBackHome}>Home</a>
-        <a href="/dashboard">Dashboard</a>
-        <a href="/emotion-engine">Emotion Engine</a>
-        <a href="/game-arena">Game Arena</a>
-        <a href="/analytics">Analytics</a>
-        <a href="/settings">Settings</a>
-      </div>
-
-      <a href="/" className="auth-back-button" onClick={onBackHome}>
-        <span>←</span> Back to Home
-      </a>
-    </nav>
-  );
-}
 
 
 function GamingIllustration() {
@@ -202,9 +179,10 @@ function handleSubmit(event) {
         <button type="button" onClick={() => setMessage('Discord login needs to be connected.')}>
           <span className="auth-discord-icon">●</span> Discord
         </button>
-        <button type="button" onClick={() => setMessage('Apple login needs to be connected.')}>
-          <span className="auth-apple-icon">●</span> Apple
-        </button>
+        <button className="social-btn apple-btn">
+  <span className="apple-logo"></span>
+  <span>Apple</span>
+</button>
       </div>
     </section>
   );
@@ -362,13 +340,16 @@ export default function Auth({ onBackHome }) {
 
   return (
     <div className="auth-page">
-      <AuthNavbar onBackHome={handleBackHome} />
+      <Navbar />
 
       <main className="auth-main">
         <section className="auth-intro">
           <h1>
             Welcome Back to
-            <span>Emoti<span className="auth-gradient-text">Core</span></span>
+            <span>
+  <span className="auth-emoti-text">Emoti</span>
+  <span className="auth-gradient-text">Core</span>
+</span>
           </h1>
 
           <p className="auth-intro-description">
@@ -391,8 +372,6 @@ export default function Auth({ onBackHome }) {
           <TestimonialBanner onCreateAccount={openSignup} />
         </div>
       </main>
-
-      <AuthFooter onBackHome={handleBackHome} />
     </div>
   );
 }

@@ -1,0 +1,421 @@
+
+/* ================================
+   FOCUS FLOW - MAIN PAGE
+================================ */
+
+.focus-flow-page {
+  min-height: 100vh;
+  padding: 28px 7%;
+  font-family: inherit;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.focus-flow-page.theme-dark {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(139, 124, 255, 0.13), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(77, 226, 197, 0.08), transparent 35%),
+    #0B1020;
+  color: #F4F3FF;
+}
+
+.focus-flow-page.theme-light {
+  background: #F4F3FF;
+  color: #17172B;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.focus-flow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.focus-back-link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8B7CFF;
+  transition: 0.2s;
+}
+
+.focus-back-link:hover {
+  transform: translateX(-4px);
+}
+
+.focus-game-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+/* ================================
+   GAME CONTAINER
+================================ */
+
+.focus-game-container {
+  max-width: 760px;
+  margin: 55px auto;
+  padding: 42px;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.theme-dark .focus-game-container {
+  background: rgba(23, 31, 53, 0.78);
+  border: 1px solid rgba(139, 124, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(18px);
+}
+
+.theme-light .focus-game-container {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(139, 124, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(70, 60, 130, 0.08);
+}
+
+/* ================================
+   INTRO & RESULTS
+================================ */
+
+.focus-intro,
+.focus-result {
+  padding: 25px 10px;
+}
+
+.focus-game-icon {
+  width: 85px;
+  height: 85px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+  border-radius: 24px;
+  background: rgba(139, 124, 255, 0.15);
+  font-size: 42px;
+}
+
+.focus-eyebrow {
+  color: #8B7CFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.focus-intro h1,
+.focus-result h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  margin: 12px 0;
+}
+
+.focus-intro > p:not(.focus-eyebrow),
+.focus-result > p:not(.focus-eyebrow) {
+  max-width: 470px;
+  margin: 0 auto;
+  line-height: 1.7;
+  opacity: 0.7;
+}
+
+.focus-rules {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.focus-rules span {
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(139, 124, 255, 0.12);
+  color: #A99EFF;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.focus-primary-button {
+  border: none;
+  border-radius: 12px;
+  padding: 15px 28px;
+  background: linear-gradient(135deg, #8B7CFF, #6B5CE7);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(139, 124, 255, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.focus-primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(139, 124, 255, 0.4);
+}
+
+/* ================================
+   ROUND PROGRESS
+================================ */
+
+.focus-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.focus-progress span:last-child {
+  color: #4DE2C5;
+}
+
+.focus-progress-track {
+  height: 7px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(139, 124, 255, 0.15);
+}
+
+.focus-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #8B7CFF, #4DE2C5);
+  transition: width 0.4s ease;
+}
+
+/* ================================
+   TARGET INSTRUCTION
+================================ */
+
+.focus-instruction {
+  margin: 35px 0 25px;
+}
+
+.focus-instruction > p {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #8B7CFF;
+}
+
+.focus-target {
+  font-size: 65px;
+  margin: 12px 0;
+  animation: targetAppear 0.4s ease;
+}
+
+.focus-instruction h2 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.focus-instruction > span {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+@keyframes targetAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================================
+   LIVE SCORE
+================================ */
+
+.focus-live-stats {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.focus-live-stats span:first-child {
+  color: #4DE2C5;
+}
+
+.focus-live-stats span:last-child {
+  color: #F08AAB;
+}
+
+/* ================================
+   GAME BOARD
+================================ */
+
+.focus-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.focus-tile {
+  aspect-ratio: 1;
+  border-radius: 15px;
+  border: 1px solid rgba(139, 124, 255, 0.2);
+  background: rgba(139, 124, 255, 0.09);
+  font-size: clamp(25px, 5vw, 34px);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border 0.2s;
+}
+
+.focus-tile:hover:not(:disabled) {
+  transform: translateY(-4px);
+  background: rgba(139, 124, 255, 0.2);
+  border-color: #8B7CFF;
+}
+
+.focus-tile.selected {
+  background: rgba(77, 226, 197, 0.15);
+  border-color: #4DE2C5;
+  opacity: 0.55;
+  cursor: default;
+}
+
+.focus-tile:disabled {
+  cursor: default;
+}
+
+/* ================================
+   ROUND COMPLETE
+================================ */
+
+.focus-round-message {
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(77, 226, 197, 0.08);
+  border: 1px solid rgba(77, 226, 197, 0.2);
+  animation: targetAppear 0.35s ease;
+}
+
+.focus-round-message h2 {
+  margin: 0 0 8px;
+}
+
+.focus-round-message p {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+/* ================================
+   FINAL RESULTS
+================================ */
+
+.focus-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.focus-stats div {
+  padding: 20px 10px;
+  border-radius: 15px;
+  background: rgba(139, 124, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.focus-stats strong {
+  font-size: 27px;
+  color: #4DE2C5;
+}
+
+.focus-stats span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+  .focus-flow-page {
+    padding: 20px 15px;
+  }
+
+  .focus-game-container {
+    margin: 35px auto;
+    padding: 25px 16px;
+    border-radius: 20px;
+  }
+
+  .focus-game-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .focus-board {
+    gap: 9px;
+  }
+
+  .focus-tile {
+    border-radius: 11px;
+  }
+
+  .focus-live-stats {
+    gap: 15px;
+    font-size: 11px;
+  }
+
+  .focus-stats {
+    gap: 7px;
+  }
+
+  .focus-stats div {
+    padding: 15px 5px;
+  }
+
+  .focus-stats strong {
+    font-size: 22px;
+  }
+}
+.focus-game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.focus-game-main {
+  min-width: 0;
+}
+
+.focus-game-sidebar {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .focus-game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-game-sidebar {
+    position: static;
+  }
+}

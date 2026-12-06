@@ -1,6 +1,7 @@
 
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 import './Calibration.css';
 
 const steps = [
@@ -37,7 +38,7 @@ const captures = [
 
 function Calibration() {
   const navigate = useNavigate();
-
+  const { theme, toggleTheme } = useTheme();
   const [step, setStep] = useState(0);
   const [cameraReady, setCameraReady] = useState(false);
   const [micReady, setMicReady] = useState(false);
@@ -155,32 +156,46 @@ function Calibration() {
       <div className="calibration-orb calibration-orb-left" />
       <div className="calibration-orb calibration-orb-right" />
 
-      {/* Navbar */}
-      <header className="calibration-navbar">
-        <a className="calibration-brand" href="/">
-          <span className="calibration-brand-icon">♡</span>
+      
+{/* Navbar */}
 
-          <span className="calibration-brand-copy">
-            <strong>EmotiCore</strong>
-            <small>
-              Powered by <b>Emotion.</b> Driven by <b>AI.</b>
-            </small>
-          </span>
-        </a>
+<header className="em-navbar">
+  <Link className="em-brand" to="/">
+    <span className="em-brand-logo">♡</span>
+    <span className="em-brand-text">
+      <strong>EmotiCore</strong>
+      <small>Powered by <b>Emotion.</b> Driven by <b>AI.</b></small>
+    </span>
+  </Link>
 
-        <nav className="calibration-nav-links" aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="#dashboard">Dashboard</a>
-          <a href="#emotion-engine">Emotion Engine</a>
-          <a href="#game-arena">Game Arena</a>
-          <a href="#analytics">Analytics</a>
-          <a href="#settings">Settings</a>
-        </nav>
+  <nav className="em-nav">
+    <Link to="/">Home</Link>
+    <Link to="/dashboard">Dashboard</Link>
+    <Link className="selected" to="/calibration">Emotion Engine</Link>
+    <Link to="/dashboard">Game Arena</Link>
+    <Link to="/analytics">Analytics</Link>
+  </nav>
 
-        <a className="calibration-back-button" href="/">
-          <span>←</span> Back to Home
-        </a>
-      </header>
+  <Link
+    to="/settings"
+    className="em-settings-link"
+    aria-label="Settings"
+    title="Settings"
+  >
+    ⚙
+  </Link>
+
+  <button
+  className={`theme-toggle ${theme}`}
+  onClick={toggleTheme}
+  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+>
+  <span className="toggle-icon sun">☀️</span>
+  <span className="toggle-icon moon">🌙</span>
+  <span className="toggle-thumb" />
+</button>
+</header>
+
 
       {/* Hero */}
       <section className="calibration-hero">
@@ -297,6 +312,41 @@ function Calibration() {
                       ? 'Adaptive Gaming Preview'
                       : 'Your setup is ready'}
               </h3>
+
+{/* Adaptive Gaming Preview */}
+{step === 3 && (
+  <div className="adaptive-preview-flow">
+
+    <div className="adaptive-preview-item">
+      <div className="adaptive-preview-icon">◉</div>
+      <div>
+        <h4>Player Signals</h4>
+        <p>Gameplay performance, reaction time and optional device signals.</p>
+      </div>
+    </div>
+
+    <div className="adaptive-preview-arrow">↓</div>
+
+    <div className="adaptive-preview-item">
+      <div className="adaptive-preview-icon">✧</div>
+      <div>
+        <h4>Adaptive Engine</h4>
+        <p>Evaluates available signals to understand gameplay patterns.</p>
+      </div>
+    </div>
+
+    <div className="adaptive-preview-arrow">↓</div>
+
+    <div className="adaptive-preview-item">
+      <div className="adaptive-preview-icon">🎮</div>
+      <div>
+        <h4>Adjusted Gameplay</h4>
+        <p>Game difficulty, speed and challenges can adapt accordingly.</p>
+      </div>
+    </div>
+
+  </div>
+)}
 
               <p>
                 {step === 1
@@ -427,11 +477,11 @@ function Calibration() {
             </ul>
           </div>
 
-          <img
-            className="why-calibration-image"
-            src="/why-calibration.png"
-            alt="Why AI calibration improves the gaming experience"
-          />
+         <img
+  className="why-calibration-image"
+  src="/emoticore-gaming.png"
+  alt="EmotiCore adaptive gaming illustration"
+/>
         </section>
       </section>
 

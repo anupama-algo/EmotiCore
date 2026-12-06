@@ -1776,3 +1776,68 @@
 [data-theme="dark"] .auth-submit-button:active {
   transform: scale(0.98);
 }
+
+
+
+/* EmotiCore heading colors */
+
+.auth-intro h1 .auth-emoti-text {
+  color: #b8acd9;
+  -webkit-text-fill-color: #b8acd9;
+}
+
+.auth-intro h1 .auth-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #ec4899,
+    #a855f7 55%,
+    #6485ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Align Auth intro description and AI badge */
+
+.auth-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-intro p {
+  text-align: center;
+  max-width: 620px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.auth-intro .auth-badge {
+  align-self: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Apple logo*/
+
+.apple-logo {
+  font-size: 25px;
+  line-height: 1;
+  color: #f1f3ff;
+  font-family: Arial, sans-serif;
+}
+
+.apple-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.apple-logo {
+  font-size: 25px;
+  line-height: 1;
+}
