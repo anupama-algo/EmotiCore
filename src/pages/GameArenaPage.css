@@ -1138,3 +1138,116 @@
   outline: 2px solid #8b7cff;
   outline-offset: 4px;
 }
+/* =========================================
+   GAME MANAGEMENT UI - FILTERS & STATUS
+   Added without replacing the existing styles.
+========================================= */
+
+.arena-difficulties {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -12px 0 30px;
+}
+
+.arena-difficulties > span {
+  color: #a6afcd;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.difficulty {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 25px;
+  color: #aeb7d4;
+  background: rgba(255,255,255,0.045);
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.25s;
+}
+
+.difficulty:hover,
+.difficulty.active {
+  color: #fff;
+  border-color: #9880ff;
+  background: rgba(139,124,255,0.22);
+}
+
+.theme-light .arena-difficulties > span {
+  color: #77718e;
+}
+
+.theme-light .difficulty {
+  color: #625d76;
+  border-color: rgba(139,124,255,0.2);
+  background: rgba(255,255,255,0.75);
+}
+
+.theme-light .difficulty:hover,
+.theme-light .difficulty.active {
+  color: #7051c5;
+  background: rgba(139,124,255,0.15);
+}
+
+.game-card-tags {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.game-availability {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.game-availability.available {
+  color: #4de2c5;
+  background: rgba(77,226,197,0.12);
+}
+
+.game-availability.unavailable {
+  color: #f0b77b;
+  background: rgba(240,183,123,0.12);
+}
+
+.game-play-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed !important;
+  transform: none;
+}
+
+.game-play-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.arena-no-games {
+  grid-column: 1 / -1;
+  padding: 30px;
+  text-align: center;
+  color: #a6afcd;
+  border: 1px dashed rgba(139,124,255,0.3);
+  border-radius: 16px;
+}
+
+.theme-light .arena-no-games {
+  color: #77718e;
+}
+
+@media (max-width: 550px) {
+  .arena-difficulties {
+    gap: 8px;
+  }
+
+  .difficulty {
+    min-height: 36px;
+    padding: 0 13px;
+  }
+}

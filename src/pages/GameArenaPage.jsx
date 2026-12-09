@@ -11,6 +11,14 @@ const categories = [
   'Social',
 ];
 
+const difficulties = [
+  'All Difficulties',
+  'Easy',
+  'Medium',
+  'Hard',
+];
+
+// Temporary frontend data. Later, this can be replaced with API data.
 const games = [
   {
     id: 1,
@@ -21,6 +29,7 @@ const games = [
     mood: 'Distracted',
     difficulty: 'Easy',
     duration: '5 min',
+    isAvailable: true,
   },
   {
     id: 2,
@@ -31,6 +40,7 @@ const games = [
     mood: 'Stressed',
     difficulty: 'Easy',
     duration: '5 min',
+    isAvailable: true,
   },
   {
     id: 3,
@@ -41,6 +51,7 @@ const games = [
     mood: 'Low Energy',
     difficulty: 'Medium',
     duration: '8 min',
+    isAvailable: false,
   },
   {
     id: 4,
@@ -51,6 +62,7 @@ const games = [
     mood: 'Neutral',
     difficulty: 'Medium',
     duration: '7 min',
+    isAvailable: false,
   },
   {
     id: 5,
@@ -61,6 +73,7 @@ const games = [
     mood: 'Anxious',
     difficulty: 'Easy',
     duration: '6 min',
+    isAvailable: false,
   },
   {
     id: 6,
@@ -71,6 +84,7 @@ const games = [
     mood: 'Bored',
     difficulty: 'Hard',
     duration: '5 min',
+    isAvailable: false,
   },
   {
     id: 7,
@@ -81,6 +95,7 @@ const games = [
     mood: 'Lonely',
     difficulty: 'Easy',
     duration: '10 min',
+    isAvailable: false,
   },
   {
     id: 8,
@@ -91,70 +106,75 @@ const games = [
     mood: 'Focused',
     difficulty: 'Hard',
     duration: '8 min',
+    isAvailable: false,
   },
 ];
 
 function GameArenaPage() {
-      const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const [activeCategory, setActiveCategory] = useState('All Games');
+  const [activeDifficulty, setActiveDifficulty] = useState('All Difficulties');
 
-  const filteredGames =
-    activeCategory === 'All Games'
-      ? games
-      : games.filter((game) => game.category === activeCategory);
+  // Apply both filters together.
+  const filteredGames = games.filter((game) => {
+    const categoryMatch =
+      activeCategory === 'All Games' || game.category === activeCategory;
+
+    const difficultyMatch =
+      activeDifficulty === 'All Difficulties' ||
+      game.difficulty === activeDifficulty;
+
+    return categoryMatch && difficultyMatch;
+  });
+
+  // Dynamic statistics calculated from the game data.
+  const totalGames = games.length;
+  const availableGames = games.filter((game) => game.isAvailable).length;
+  const totalCategories = new Set(games.map((game) => game.category)).size;
 
   return (
-   <div className={`game-arena-page theme-${theme}`}>
+    <div className={`game-arena-page theme-${theme}`}>
+      {/* Navbar */}
+      <header className="arena-navbar">
+        <Link to="/" className="arena-brand">
+          <span className="arena-brand-icon">♡</span>
+          <span className="arena-brand-text">
+            <strong>EmotiCore</strong>
+            <small>
+              Powered by <b>Emotion.</b> Driven by <b>AI.</b>
+            </small>
+          </span>
+        </Link>
 
+        <nav className="arena-nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/calibration">Emotion Engine</Link>
+          <Link to="/game-arena" className="active">Game Arena</Link>
+          <Link to="/analytics">Analytics</Link>
+        </nav>
 
+        <div className="arena-nav-actions">
+          <Link
+            to="/settings"
+            className="arena-settings-button"
+            title="Settings"
+            aria-label="Settings"
+          >
+            ⚙
+          </Link>
 
-{/* Navbar */}
-<header className="arena-navbar">
-
-  {/* Brand */}
-  <Link to="/" className="arena-brand">
-    <span className="arena-brand-icon">♡</span>
-
-    <span className="arena-brand-text">
-      <strong>EmotiCore</strong>
-      <small>
-        Powered by <b>Emotion.</b> Driven by <b>AI.</b>
-      </small>
-    </span>
-  </Link>
-
-  {/* Navigation */}
-  <nav className="arena-nav-links">
-    <Link to="/">Home</Link>
-    <Link to="/dashboard">Dashboard</Link>
-    <Link to="/calibration">Emotion Engine</Link>
-    <Link to="/game-arena" className="active">Game Arena</Link>
-    <Link to="/analytics">Analytics</Link>
-  </nav>
-{/* Right Controls */}
-<div className="arena-nav-actions">
-  <Link to="/settings"
-    className="arena-settings-button"
-    title="Settings"
-    aria-label="Settings"
-    type="button"
-  >
-    ⚙
-  </Link>
-
-  <button
-    className="arena-theme-toggle"
-    onClick={toggleTheme}
-    aria-label="Toggle theme"
-    type="button"
-  >
-    <span className={theme === 'light' ? 'selected' : ''}>☀️</span>
-    <span className={theme === 'dark' ? 'selected' : ''}>🌙</span>
-  </button>
-</div>
-  
-</header>
-
+          <button
+            className="arena-theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            type="button"
+          >
+            <span className={theme === 'light' ? 'selected' : ''}>☀️</span>
+            <span className={theme === 'dark' ? 'selected' : ''}>🌙</span>
+          </button>
+        </div>
+      </header>
 
       {/* Hero Section */}
       <section className="arena-hero">
@@ -175,20 +195,19 @@ function GameArenaPage() {
 
         <div className="arena-hero-stats">
           <div>
-            <strong>08</strong>
+            <strong>{String(availableGames).padStart(2, '0')}</strong>
             <span>Available Games</span>
           </div>
           <div>
-            <strong>04</strong>
+            <strong>{String(totalCategories).padStart(2, '0')}</strong>
             <span>Game Categories</span>
           </div>
           <div>
-            <strong>AI</strong>
-            <span>Mood Inspired</span>
+            <strong>{String(totalGames).padStart(2, '0')}</strong>
+            <span>Total Games</span>
           </div>
         </div>
       </section>
-
 
       {/* Games Section */}
       <section className="arena-games-section">
@@ -209,6 +228,7 @@ function GameArenaPage() {
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
               className={
                 activeCategory === category ? 'category active' : 'category'
               }
@@ -219,51 +239,86 @@ function GameArenaPage() {
           ))}
         </div>
 
+        {/* Difficulty Filters */}
+        <div className="arena-difficulties">
+          <span>Difficulty:</span>
+          {difficulties.map((difficulty) => (
+            <button
+              key={difficulty}
+              type="button"
+              className={
+                activeDifficulty === difficulty
+                  ? 'difficulty active'
+                  : 'difficulty'
+              }
+              onClick={() => setActiveDifficulty(difficulty)}
+            >
+              {difficulty}
+            </button>
+          ))}
+        </div>
+
         {/* Game Cards */}
         <div className="arena-games-grid">
-          {filteredGames.map((game) => (
-            <article className="arena-game-card" key={game.id}>
-              <div className="game-card-top">
-                <div className="game-icon">{game.icon}</div>
-                <span className="game-category">{game.category}</span>
-              </div>
+          {filteredGames.length > 0 ? (
+            filteredGames.map((game) => (
+              <article className="arena-game-card" key={game.id}>
+                <div className="game-card-top">
+                  <div className="game-icon">{game.icon}</div>
 
-              <h3>{game.title}</h3>
+                  <div className="game-card-tags">
+                    <span className="game-category">{game.category}</span>
+                    <span
+                      className={`game-availability ${
+                        game.isAvailable ? 'available' : 'unavailable'
+                      }`}
+                    >
+                      {game.isAvailable ? '● Available' : '● Coming Soon'}
+                    </span>
+                  </div>
+                </div>
 
-              <p className="game-description">
-                {game.description}
-              </p>
+                <h3>{game.title}</h3>
 
-              <div className="game-mood">
-                <span>Suggested mood</span>
-                <strong>{game.mood}</strong>
-              </div>
+                <p className="game-description">{game.description}</p>
 
-              <div className="game-card-footer">
-                <span>{game.difficulty}</span>
-                <span>◷ {game.duration}</span>
-              </div>
-   
-{game.id === 1 ? (
-  <Link to="/focus-flow" className="game-play-button">
-    Play Now
-    <span>↗</span>
-  </Link>
-) : game.id === 2 ? (
-  <Link to="/mindful-escape" className="game-play-button">
-    Play Now
-    <span>↗</span>
-  </Link>
-) : (
-  <button className="game-play-button" disabled>
-    Coming Soon
-    <span>↗</span>
-  </button>
-)}
+                <div className="game-mood">
+                  <span>Suggested mood</span>
+                  <strong>{game.mood}</strong>
+                </div>
 
-             
-            </article>
-          ))}
+                <div className="game-card-footer">
+                  <span>{game.difficulty}</span>
+                  <span>◷ {game.duration}</span>
+                </div>
+
+                {game.isAvailable && game.id === 1 ? (
+                  <Link to="/focus-flow" className="game-play-button">
+                    Play Now
+                    <span>↗</span>
+                  </Link>
+                ) : game.isAvailable && game.id === 2 ? (
+                  <Link to="/mindful-escape" className="game-play-button">
+                    Play Now
+                    <span>↗</span>
+                  </Link>
+                ) : (
+                  <button
+                    className="game-play-button"
+                    type="button"
+                    disabled
+                  >
+                    Coming Soon
+                    <span>↗</span>
+                  </button>
+                )}
+              </article>
+            ))
+          ) : (
+            <p className="arena-no-games">
+              No games match the selected filters. Try another combination.
+            </p>
+          )}
         </div>
       </section>
 
@@ -275,7 +330,6 @@ function GameArenaPage() {
           Every emotion has a story. Discover yours through play.
         </p>
       </section>
-
     </div>
   );
 }

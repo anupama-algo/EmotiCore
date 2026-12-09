@@ -1,7 +1,7 @@
 
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './SettingsPage.css';
 import EmotionMonitor from '../components/EmotionMonitor';
 function SettingsPage() {
@@ -10,51 +10,165 @@ function SettingsPage() {
 
   const [activeSection, setActiveSection] = useState('Profile');
 
-  const [profile, setProfile] = useState(() => {
-    const savedProfile = localStorage.getItem('emoticoreProfile');
+  // Read the currently logged-in user from the active browser session.
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('emoticoreCurrentUser') || localStorage.getItem('emoticoreRememberedUser') || 'null');
+    } catch {
+      return null;
+    }
+  });
 
-    return savedProfile
-      ? JSON.parse(savedProfile)
-      : {
-          fullName: '',
-          email: '',
-          username: ''
-        };
+  // Load this user's details from the registered users list.
+  const [profile, setProfile] = useState(() => {
+    try {
+      const users = JSON.parse(localStorage.getItem('emoticoreUsers') || '[]');
+      const loggedInUser = JSON.parse(
+        sessionStorage.getItem('emoticoreCurrentUser') || localStorage.getItem('emoticoreRememberedUser') || 'null'
+      );
+      const user = users.find((item) => item.id === loggedInUser?.id);
+
+      return {
+        fullName: user?.name || loggedInUser?.name || '',
+        email: user?.email || loggedInUser?.email || '',
+        username: user?.username || loggedInUser?.username || '',
+      };
+    } catch {
+      return { fullName: '', email: '', username: '' };
+    }
   });
 
   const [saveMessage, setSaveMessage] = useState('');
   const [gamePreferences, setGamePreferences] = useState(() => {
-  const savedPreferences = localStorage.getItem('emoticoreGamePreferences');
+    try {
+      const loggedInUser = JSON.parse(
+        sessionStorage.getItem('emoticoreCurrentUser') || localStorage.getItem('emoticoreRememberedUser') || 'null'
+      );
+      const savedPreferences = loggedInUser?.id
+        ? localStorage.getItem(`emoticoreGamePreferences_${loggedInUser.id}`)
+        : null;
 
-  return savedPreferences
-    ? JSON.parse(savedPreferences)
-    : {
-        difficulty: 'Medium',
-        soundEffects: true
-      };
-});
-
-const [preferencesMessage, setPreferencesMessage] = useState('');
-
-const handleSavePreferences = () => {
-  localStorage.setItem(
-    'emoticoreGamePreferences',
-    JSON.stringify(gamePreferences)
-  );
-
-  setPreferencesMessage('Game preferences saved successfully!');
-};
+      return savedPreferences
+        ? JSON.parse(savedPreferences)
+        : { difficulty: 'Medium', soundEffects: true };
+    } catch {
+      return { difficulty: 'Medium', soundEffects: true };
+    }
+  });
+  const [preferencesMessage, setPreferencesMessage] = useState('');
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [passwordMessage, setPasswordMessage] = useState('');
+
+  // Settings should only be accessible while a user is logged in.
+  useEffect(() => {
+    if (!currentUser) {
+      navigate('/auth', { replace: true });
+    }
+  }, [currentUser, navigate]);
+
+  const handleSavePreferences = () => {
+    if (!currentUser?.id) {
+      navigate('/auth', { replace: true });
+      return;
+    }
+
+    localStorage.setItem(
+      `emoticoreGamePreferences_${currentUser.id}`,
+      JSON.stringify(gamePreferences)
+    );
+    setPreferencesMessage('Game preferences saved successfully!');
+  };
 
   const handleSaveProfile = () => {
-    localStorage.setItem('emoticoreProfile', JSON.stringify(profile));
-    setSaveMessage('Profile saved successfully!');
+    if (!currentUser?.id) {
+      navigate('/auth', { replace: true });
+      return;
+    }
+
+    const fullName = profile.fullName.trim();
+    const email = profile.email.trim().toLowerCase();
+    const username = profile.username.trim().toLowerCase();
+
+    if (!fullName || !email || !username) {
+      setSaveMessage('Please fill in all profile fields.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setSaveMessage('Please enter a valid email address.');
+      return;
+    }
+
+    try {
+      const users = JSON.parse(localStorage.getItem('emoticoreUsers') || '[]');
+      const duplicateUser = users.find(
+        (user) =>
+          user.id !== currentUser.id &&
+          (user.email?.toLowerCase() === email ||
+            user.username?.toLowerCase() === username)
+      );
+
+      if (duplicateUser) {
+        setSaveMessage('This email or username is already registered.');
+        return;
+      }
+
+      const updatedUsers = users.map((user) =>
+        user.id === currentUser.id
+          ? { ...user, name: fullName, email, username }
+          : user
+      );
+
+      // Keep the registered account and active session in sync.
+      localStorage.setItem('emoticoreUsers', JSON.stringify(updatedUsers));
+      const updatedCurrentUser = {
+        ...currentUser,
+        name: fullName,
+        email,
+        username,
+      };
+      const updatedUserJson = JSON.stringify(updatedCurrentUser);
+      if (localStorage.getItem('emoticoreRememberedUser')) {
+        localStorage.setItem('emoticoreRememberedUser', updatedUserJson);
+      } else {
+        sessionStorage.setItem('emoticoreCurrentUser', updatedUserJson);
+      }
+      setCurrentUser(updatedCurrentUser);
+      setProfile({ fullName, email, username });
+      setSaveMessage('Profile updated successfully!');
+    } catch {
+      setSaveMessage('Unable to save your profile. Please try again.');
+    }
+  };
+
+  const handleChangePassword = () => {
+    try {
+      const users = JSON.parse(localStorage.getItem('emoticoreUsers') || '[]');
+      const index = users.findIndex(user => user.id === currentUser?.id);
+      if (index < 0 || users[index].password !== currentPassword) { setPasswordMessage('Current password is incorrect.'); return; }
+      if (newPassword.length < 8 || newPassword.length > 16 || !/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword) || !/[^A-Za-z0-9\s]/.test(newPassword) || /\s/.test(newPassword)) { setPasswordMessage('New password must meet all password requirements.'); return; }
+      if (newPassword !== confirmNewPassword) { setPasswordMessage('New passwords do not match.'); return; }
+      users[index].password = newPassword;
+      localStorage.setItem('emoticoreUsers', JSON.stringify(users));
+      setCurrentPassword(''); setNewPassword(''); setConfirmNewPassword('');
+      setPasswordMessage('Password changed successfully!');
+    } catch { setPasswordMessage('Unable to change password. Please try again.'); }
   };
 
   const handleLogout = () => {
+    sessionStorage.removeItem('emoticoreCurrentUser');
+    localStorage.removeItem('emoticoreRememberedUser');
+    setCurrentUser(null);
     setShowLogoutModal(false);
-    navigate('/');
+    navigate('/auth', { replace: true });
   };
+
+  if (!currentUser) {
+    return null;
+  }
 
   return (
     <main className={`settings-page theme-${theme}`}>
@@ -371,19 +485,30 @@ const handleSavePreferences = () => {
                 </div>
               </div>
 
+              <div className="settings-option-card" style={{ display: 'block' }}>
+                <h3>Change Password</h3>
+                <div className="settings-form">
+                  <label>Current Password<input type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} /></label>
+                  <label>New Password<input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} /></label>
+                  <label>Confirm New Password<input type="password" value={confirmNewPassword} onChange={e => setConfirmNewPassword(e.target.value)} /></label>
+                  <button className="settings-save-btn" type="button" onClick={handleChangePassword}>Update Password</button>
+                  {passwordMessage && <p className="settings-success-message">{passwordMessage}</p>}
+                </div>
+              </div>
+
               <div className="settings-option-card">
                 <div>
                   <h3>Sign Out</h3>
                   <p>Log out of your current session.</p>
                 </div>
 
-               <button
-  className="settings-save-btn game-preferences-save-btn"
-  type="button"
-  onClick={handleSavePreferences}
->
-  Save Preferences
-</button>
+                <button
+                  className="settings-save-btn game-preferences-save-btn"
+                  type="button"
+                  onClick={() => setShowLogoutModal(true)}
+                >
+                  Sign Out
+                </button>
               </div>
             </>
           )}

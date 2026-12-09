@@ -1,7 +1,7 @@
 
 import "./Home.css";
 import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
 
 
@@ -113,6 +113,37 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
+  const [rememberedUser, setRememberedUser] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("emoticoreRememberedUser") || "null"
+      );
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    const syncRememberedUser = () => {
+      try {
+        setRememberedUser(
+          JSON.parse(
+            localStorage.getItem("emoticoreRememberedUser") || "null"
+          )
+        );
+      } catch {
+        setRememberedUser(null);
+      }
+    };
+
+    syncRememberedUser();
+    window.addEventListener("storage", syncRememberedUser);
+
+    return () => {
+      window.removeEventListener("storage", syncRememberedUser);
+    };
+  }, []);
+
   return (
     <header className="navbar">
       <Link className="brand" to="/" aria-label="EmotiCore Home">
@@ -147,27 +178,53 @@ export function Navbar() {
       </nav>
 
       <div className="nav-actions">
-        <Link to="/auth?mode=login" className="login-btn">
-          Login
-        </Link>
+        {location.pathname === "/auth" ? (
+          <>
+            {rememberedUser && (
+              <Link
+                to="/dashboard"
+                className="button gradient-button nav-cta"
+              >
+                Continue to Dashboard
+              </Link>
+            )}
 
-        <button
-          className={`theme-toggle ${theme}`}
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-          title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-        >
-          <span className="toggle-icon sun">☀️</span>
-          <span className="toggle-icon moon">🌙</span>
-          <span className="toggle-thumb" />
-        </button>
+            <button
+              className={`theme-toggle ${theme}`}
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            >
+              <span className="toggle-icon sun">☀️</span>
+              <span className="toggle-icon moon">🌙</span>
+              <span className="toggle-thumb" />
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/auth?mode=login" className="login-btn">
+              Login
+            </Link>
 
-        <Link
-          to="/auth?mode=signup"
-          className="button gradient-button nav-cta"
-        >
-          Get Started
-        </Link>
+            <button
+              className={`theme-toggle ${theme}`}
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            >
+              <span className="toggle-icon sun">☀️</span>
+              <span className="toggle-icon moon">🌙</span>
+              <span className="toggle-thumb" />
+            </button>
+
+            <Link
+              to="/auth?mode=signup"
+              className="button gradient-button nav-cta"
+            >
+              Get Started
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );

@@ -1,4 +1,3 @@
-
 /* ================================
    FOCUS FLOW - MAIN PAGE
 ================================ */
@@ -23,10 +22,7 @@
   color: #17172B;
 }
 
-/* ================================
-   HEADER
-================================ */
-
+/* HEADER */
 .focus-flow-header {
   display: flex;
   justify-content: space-between;
@@ -43,9 +39,7 @@
   transition: 0.2s;
 }
 
-.focus-back-link:hover {
-  transform: translateX(-4px);
-}
+.focus-back-link:hover { transform: translateX(-4px); }
 
 .focus-game-label {
   font-size: 11px;
@@ -54,10 +48,7 @@
   opacity: 0.65;
 }
 
-/* ================================
-   GAME CONTAINER
-================================ */
-
+/* GAME CONTAINER */
 .focus-game-container {
   max-width: 760px;
   margin: 55px auto;
@@ -79,14 +70,9 @@
   box-shadow: 0 20px 60px rgba(70, 60, 130, 0.08);
 }
 
-/* ================================
-   INTRO & RESULTS
-================================ */
-
+/* INTRO & RESULTS */
 .focus-intro,
-.focus-result {
-  padding: 25px 10px;
-}
+.focus-result { padding: 25px 10px; }
 
 .focus-game-icon {
   width: 85px;
@@ -137,10 +123,7 @@
   color: #A99EFF;
 }
 
-/* ================================
-   BUTTONS
-================================ */
-
+/* BUTTONS */
 .focus-primary-button {
   border: none;
   border-radius: 12px;
@@ -159,10 +142,7 @@
   box-shadow: 0 12px 30px rgba(139, 124, 255, 0.4);
 }
 
-/* ================================
-   ROUND PROGRESS
-================================ */
-
+/* ROUND PROGRESS */
 .focus-progress {
   display: flex;
   justify-content: space-between;
@@ -173,9 +153,7 @@
   margin-bottom: 12px;
 }
 
-.focus-progress span:last-child {
-  color: #4DE2C5;
-}
+.focus-progress span:last-child { color: #4DE2C5; }
 
 .focus-progress-track {
   height: 7px;
@@ -192,13 +170,8 @@
   transition: width 0.4s ease;
 }
 
-/* ================================
-   TARGET INSTRUCTION
-================================ */
-
-.focus-instruction {
-  margin: 35px 0 25px;
-}
+/* TARGET INSTRUCTION */
+.focus-instruction { margin: 35px 0 25px; }
 
 .focus-instruction > p {
   font-size: 11px;
@@ -224,20 +197,11 @@
 }
 
 @keyframes targetAppear {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* ================================
-   LIVE SCORE
-================================ */
-
+/* LIVE SCORE */
 .focus-live-stats {
   display: flex;
   justify-content: center;
@@ -247,18 +211,10 @@
   font-weight: 700;
 }
 
-.focus-live-stats span:first-child {
-  color: #4DE2C5;
-}
+.focus-live-stats span:first-child { color: #4DE2C5; }
+.focus-live-stats span:last-child { color: #F08AAB; }
 
-.focus-live-stats span:last-child {
-  color: #F08AAB;
-}
-
-/* ================================
-   GAME BOARD
-================================ */
-
+/* GAME BOARD */
 .focus-board {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -290,14 +246,9 @@
   cursor: default;
 }
 
-.focus-tile:disabled {
-  cursor: default;
-}
+.focus-tile:disabled { cursor: default; }
 
-/* ================================
-   ROUND COMPLETE
-================================ */
-
+/* ROUND COMPLETE */
 .focus-round-message {
   margin-top: 30px;
   padding: 25px;
@@ -307,9 +258,7 @@
   animation: targetAppear 0.35s ease;
 }
 
-.focus-round-message h2 {
-  margin: 0 0 8px;
-}
+.focus-round-message h2 { margin: 0 0 8px; }
 
 .focus-round-message p {
   font-size: 13px;
@@ -317,10 +266,7 @@
   margin-bottom: 20px;
 }
 
-/* ================================
-   FINAL RESULTS
-================================ */
-
+/* FINAL RESULTS */
 .focus-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -347,14 +293,164 @@
   opacity: 0.7;
 }
 
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
+/* GAME LAYOUT + EMOTION MONITOR */
+.focus-game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.focus-game-main { min-width: 0; }
+
+.focus-game-sidebar {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+
+/* SESSION CONTROLS */
+.focus-session-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.focus-session-toolbar .focus-progress {
+  flex: 1;
+  margin: 0;
+}
+
+.focus-session-controls,
+.focus-result-actions,
+.focus-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.focus-control-button,
+.focus-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(139, 124, 255, 0.3);
+  border-radius: 10px;
+  padding: 9px 13px;
+  background: rgba(139, 124, 255, 0.1);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.focus-control-button:hover:not(:disabled),
+.focus-secondary-button:hover {
+  border-color: #8B7CFF;
+  background: rgba(139, 124, 255, 0.2);
+}
+
+.focus-control-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.focus-exit-button,
+.focus-confirm-exit {
+  border-color: rgba(240, 138, 171, 0.35);
+  color: #F08AAB;
+}
+
+.focus-exit-button:hover,
+.focus-confirm-exit:hover {
+  background: rgba(240, 138, 171, 0.12);
+  border-color: #F08AAB;
+}
+
+.focus-board-paused {
+  opacity: 0.38;
+  pointer-events: none;
+  filter: blur(1px);
+}
+
+.focus-paused-message {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid rgba(139, 124, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(139, 124, 255, 0.1);
+}
+
+.focus-paused-message h2 { margin: 0 0 8px; }
+
+.focus-paused-message p,
+.focus-session-time {
+  font-size: 13px;
+  opacity: 0.72;
+}
+
+.focus-paused-message .focus-primary-button { margin-top: 10px; }
+
+.focus-session-time { margin: 0 0 24px; }
+.focus-session-time strong { color: #4DE2C5; }
+.focus-result-actions { margin-top: 10px; }
+.focus-secondary-button { padding: 14px 18px; font-size: 13px; }
+
+/* END SESSION MODAL */
+.focus-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.focus-confirm-modal {
+  width: min(100%, 430px);
+  padding: 30px;
+  border: 1px solid rgba(139, 124, 255, 0.28);
+  border-radius: 22px;
+  text-align: center;
+  background: #171F35;
+  color: #F4F3FF;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.theme-light .focus-confirm-modal {
+  background: #fff;
+  color: #17172B;
+}
+
+.focus-modal-icon { font-size: 34px; margin-bottom: 12px; }
+.focus-confirm-modal h2 { margin: 0 0 10px; }
+
+.focus-confirm-modal p {
+  margin: 0 auto 22px;
+  max-width: 330px;
+  font-size: 13px;
+  line-height: 1.65;
+  opacity: 0.72;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+  .focus-game-layout { grid-template-columns: 1fr; }
+  .focus-game-sidebar { position: static; }
+}
 
 @media (max-width: 600px) {
-  .focus-flow-page {
-    padding: 20px 15px;
-  }
+  .focus-flow-page { padding: 20px 15px; }
 
   .focus-game-container {
     margin: 35px auto;
@@ -367,55 +463,165 @@
     letter-spacing: 1px;
   }
 
-  .focus-board {
-    gap: 9px;
-  }
-
-  .focus-tile {
-    border-radius: 11px;
-  }
+  .focus-board { gap: 9px; }
+  .focus-tile { border-radius: 11px; }
 
   .focus-live-stats {
     gap: 15px;
     font-size: 11px;
   }
 
-  .focus-stats {
-    gap: 7px;
+  .focus-stats { gap: 7px; }
+
+  .focus-stats div { padding: 15px 5px; }
+  .focus-stats strong { font-size: 22px; }
+
+  .focus-session-toolbar {
+    align-items: stretch;
+    flex-direction: column;
   }
 
-  .focus-stats div {
-    padding: 15px 5px;
-  }
+  .focus-session-controls { justify-content: space-between; }
 
-  .focus-stats strong {
-    font-size: 22px;
-  }
+  .focus-session-controls .focus-control-button { flex: 1; }
+
+  .focus-modal-actions { flex-direction: column; }
+
+  .focus-modal-actions .focus-control-button { width: 100%; }
 }
-.focus-game-layout {
+
+/* Append these Game Results styles to the END of your existing FocusFlow.css. */
+.focus-scoring-note {
+  margin: -12px 0 24px;
+  color: #4DE2C5;
+  font-size: 12px;
+  font-weight: 600;
+}
+.focus-score-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 260px);
+  margin: 26px auto 22px;
+  padding: 22px;
+  border: 1px solid rgba(77, 226, 197, 0.28);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(139, 124, 255, 0.16), rgba(77, 226, 197, 0.10));
+}
+.focus-score-highlight span {
+  color: #A99EFF;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.focus-score-highlight strong {
+  color: #4DE2C5;
+  font-size: 48px;
+  line-height: 1.1;
+}
+.focus-score-highlight small {
+  font-size: 11px;
+  opacity: 0.65;
+}
+.focus-result-highlights {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 24px;
-  align-items: start;
-  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 30px;
 }
-
-.focus-game-main {
-  min-width: 0;
+.focus-result-highlights > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 10px;
+  border: 1px solid rgba(139, 124, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(139, 124, 255, 0.08);
 }
-
-.focus-game-sidebar {
-  position: sticky;
-  top: 24px;
-  min-width: 0;
+.focus-result-highlights span {
+  font-size: 11px;
+  opacity: 0.65;
 }
-
-@media (max-width: 850px) {
-  .focus-game-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .focus-game-sidebar {
-    position: static;
-  }
+.focus-result-highlights strong {
+  color: #4DE2C5;
+  font-size: 18px;
+}
+.focus-history-section {
+  margin: 0 0 28px;
+  text-align: left;
+}
+.focus-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.focus-history-heading h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.focus-history-heading > span {
+  color: #8B7CFF;
+  font-size: 11px;
+  font-weight: 700;
+}
+.focus-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.focus-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid rgba(139, 124, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(139, 124, 255, 0.07);
+}
+.focus-history-info,
+.focus-history-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.focus-history-info strong,
+.focus-history-metrics strong {
+  font-size: 12px;
+}
+.focus-history-info span,
+.focus-history-metrics span {
+  font-size: 10px;
+  opacity: 0.62;
+}
+.focus-history-metrics {
+  align-items: flex-end;
+  text-align: right;
+}
+.focus-history-metrics strong {
+  color: #4DE2C5;
+}
+.focus-history-empty {
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(139, 124, 255, 0.07);
+  font-size: 12px;
+  opacity: 0.65;
+}
+.theme-light .focus-history-row,
+.theme-light .focus-result-highlights > div,
+.theme-light .focus-history-empty {
+  background: rgba(139, 124, 255, 0.06);
+}
+@media (max-width: 600px) {
+  .focus-result-highlights { gap: 8px; }
+  .focus-result-highlights > div { padding: 13px 7px; }
+  .focus-result-highlights strong { font-size: 15px; }
+  .focus-history-row { padding: 11px; }
+  .focus-history-info span { max-width: 145px; }
 }

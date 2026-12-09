@@ -1841,3 +1841,308 @@
   font-size: 25px;
   line-height: 1;
 }
+
+
+/* =========================================
+   SIGN UP — PASSWORD VALIDATION
+========================================= */
+
+.auth-password-rules {
+  padding: 14px;
+  border: 1px solid #e5e2ff;
+  border-radius: 12px;
+  background: rgba(245, 242, 255, 0.65);
+}
+
+.auth-password-rules-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+  color: #354568;
+  font-size: 11px;
+}
+
+.auth-password-rules-heading span {
+  color: #7b6aa8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.auth-password-strength {
+  height: 5px;
+  margin-bottom: 13px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e4e0f2;
+}
+
+.auth-password-strength-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f0a43a;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.auth-password-strength-fill.strength-6 {
+  background: #20b981;
+}
+
+.auth-password-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 12px;
+}
+
+.auth-password-rule {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #77809a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.auth-password-rule > span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.auth-password-rule.valid {
+  color: #15966b;
+}
+
+.auth-match-message {
+  margin: -5px 0 0;
+  color: #d45a68;
+  font-size: 11px;
+}
+
+.auth-match-message.valid {
+  color: #15966b;
+}
+
+.auth-form-message.success {
+  color: #087b56;
+  background: #e7f8f0;
+}
+
+.auth-form-message.info {
+  color: #6940bb;
+  background: #f3edff;
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .auth-password-rules {
+  background: rgba(10, 15, 30, 0.55);
+  border-color: rgba(148, 163, 255, 0.18);
+}
+
+[data-theme="dark"] .auth-password-rules-heading {
+  color: #e3e8ff;
+}
+
+[data-theme="dark"] .auth-password-rules-heading span {
+  color: #a5b1d0;
+}
+
+[data-theme="dark"] .auth-password-strength {
+  background: #303750;
+}
+
+[data-theme="dark"] .auth-password-rule {
+  color: #a5aecb;
+}
+
+[data-theme="dark"] .auth-password-rule.valid,
+[data-theme="dark"] .auth-match-message.valid {
+  color: #52d6a5;
+}
+
+[data-theme="dark"] .auth-match-message {
+  color: #ff8798;
+}
+
+[data-theme="dark"] .auth-form-message.success {
+  color: #6ee7b7;
+  background: rgba(16, 120, 83, 0.2);
+}
+
+[data-theme="dark"] .auth-form-message.info {
+  color: #c4b5fd;
+  background: rgba(109, 76, 180, 0.2);
+}
+
+@media (max-width: 420px) {
+  .auth-password-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-password-rules {
+    padding: 12px;
+  }
+}
+
+/* AUTH PAGE — INPUT AND BUTTON VISIBILITY FIX */
+
+.auth-page {
+  color-scheme: light;
+}
+
+.auth-page .auth-input-wrap {
+  background: #ffffff !important;
+}
+
+.auth-page .auth-input-wrap input {
+  color: #101936 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #101936 !important;
+  opacity: 1 !important;
+}
+
+/* Prevent Chrome from applying black autofill backgrounds */
+.auth-page input:-webkit-autofill,
+.auth-page input:-webkit-autofill:hover,
+.auth-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #101936 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  caret-color: #101936 !important;
+}
+
+/* Make button labels visible */
+.auth-page .auth-submit-button,
+.auth-page .auth-social-buttons button,
+.auth-page .auth-tab {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.auth-page .auth-submit-button {
+  color: #ffffff !important;
+}
+
+.auth-page .auth-social-buttons button {
+  color: #283555 !important;
+}
+
+.auth-page .auth-tab {
+  color: #354568 !important;
+}
+
+/* Keep the desktop two-column layout */
+@media (min-width: 761px) {
+  .auth-page .auth-main {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    grid-template-areas:
+      "intro form"
+      "journey security"
+      "testimonial testimonial" !important;
+    align-items: start;
+  }
+}
+
+/* Dark theme input overrides */
+[data-theme="dark"] .auth-page {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .auth-page .auth-input-wrap {
+  background: rgba(10, 15, 30, 0.65) !important;
+}
+
+[data-theme="dark"] .auth-page .auth-input-wrap input {
+  color: #f1f5ff !important;
+  -webkit-text-fill-color: #f1f5ff !important;
+}
+
+[data-theme="dark"] .auth-page input:-webkit-autofill,
+[data-theme="dark"] .auth-page input:-webkit-autofill:hover,
+[data-theme="dark"] .auth-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f1f5ff !important;
+  -webkit-box-shadow: 0 0 0 1000px #0a0f1e inset !important;
+}
+
+/* Placeholder text styling */
+.auth-page input::placeholder {
+  color: #9CA3AF !important;
+  opacity: 1;
+}
+
+.auth-page input::-webkit-input-placeholder {
+  color: #9CA3AF !important;
+  opacity: 1;
+}
+
+
+/* Field-level validation styles */
+
+.auth-field-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auth-field-error {
+  color: #dc4545;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0 0 5px 12px;
+}
+
+.auth-form .auth-input-wrap.input-error {
+  border: 1.5px solid #e05252 !important;
+  box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.08);
+}
+
+.auth-match-message {
+  margin: 0 0 5px 12px;
+  font-size: 12px;
+  color: #dc4545;
+}
+
+.auth-match-message.valid {
+  color: #16a34a;
+}
+
+[data-theme="dark"] .auth-field-error,
+[data-theme="dark"] .auth-match-message {
+  color: #ff8585;
+}
+
+[data-theme="dark"] .auth-match-message.valid {
+  color: #4ade80;
+}
+
+[data-theme="dark"] .auth-form .auth-input-wrap.input-error {
+  border-color: #ff7777 !important;
+}
+
+
+.auth-input-wrap.input-error {
+  border: 1px solid #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.10);
+}
+
+.auth-field-error {
+  color: #ef4444;
+  font-size: 12px;
+  margin: -8px 0 10px 4px;
+  line-height: 1.4;
+}
+
+.auth-form-message.error {
+  color: #ef4444;
+}
+
+.auth-form-message.success {
+  color: #16a34a;
+}
+
+.auth-form-message.info {
+  color: #64748b;
+}

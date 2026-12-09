@@ -4,26 +4,93 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './AnalyticsPage.css';
 
-const overviewStats = [
-  { icon: '🎮', label: 'Total Games Played', value: '12', change: '↑ 20% vs last week', color: 'pink' },
-  { icon: '◷', label: 'Total Playtime', value: '2.4 hrs', change: '↑ 15% vs last week', color: 'purple' },
-  { icon: '☆', label: 'Average Score', value: '8,450', change: '↑ 12% vs last week', color: 'blue' },
-  { icon: '🏆', label: 'Achievements', value: '8', change: '↑ 2 vs last week', color: 'green' },
-];
+const analyticsData = {
+  '7 Days': {
+    stats: [
+      { icon: '🎮', label: 'Total Games Played', value: '12', change: '↑ 20% vs previous period', color: 'pink' },
+      { icon: '◷', label: 'Total Playtime', value: '2.4 hrs', change: '↑ 15% vs previous period', color: 'purple' },
+      { icon: '☆', label: 'Average Score', value: '8,450', change: '↑ 12% vs previous period', color: 'blue' },
+      { icon: '🏆', label: 'Achievements', value: '8', change: '↑ 2 vs previous period', color: 'green' },
+    ],
+    performance: [4700, 5900, 6800, 7900, 8700, 9400, 10300],
+    labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'],
+    emotions: {
+      focus: [75, 81, 79, 92, 89, 93, 100],
+      engagement: [39, 47, 50, 64, 58, 66, 67],
+      stress: [14, 18, 14, 13, 25, 19, 17],
+    },
+    games: [
+      { name: 'Neon Runner', plays: '4 times played', score: '94%', icon: '🏃', image: 'neon' },
+      { name: 'Mind Puzzle', plays: '3 times played', score: '88%', icon: '🧩', image: 'puzzle' },
+      { name: 'Calm Quest', plays: '2 times played', score: '82%', icon: '🌿', image: 'calm' },
+    ],
+  },
+  '30 Days': {
+    stats: [
+      { icon: '🎮', label: 'Total Games Played', value: '46', change: '↑ 28% vs previous period', color: 'pink' },
+      { icon: '◷', label: 'Total Playtime', value: '9.8 hrs', change: '↑ 19% vs previous period', color: 'purple' },
+      { icon: '☆', label: 'Average Score', value: '8,120', change: '↑ 9% vs previous period', color: 'blue' },
+      { icon: '🏆', label: 'Achievements', value: '14', change: '↑ 4 vs previous period', color: 'green' },
+    ],
+    performance: [5200, 6100, 5700, 7200, 7600, 8300, 9100, 8800, 9700, 10400],
+    labels: ['1–3', '4–6', '7–9', '10–12', '13–15', '16–18', '19–21', '22–24', '25–27', '28–30'],
+    emotions: {
+      focus: [68, 72, 70, 76, 79, 74, 82, 85, 88, 91],
+      engagement: [42, 45, 48, 51, 55, 53, 59, 62, 65, 69],
+      stress: [24, 22, 26, 21, 19, 23, 18, 17, 16, 14],
+    },
+    games: [
+      { name: 'Neon Runner', plays: '16 times played', score: '92%', icon: '🏃', image: 'neon' },
+      { name: 'Mind Puzzle', plays: '12 times played', score: '89%', icon: '🧩', image: 'puzzle' },
+      { name: 'Calm Quest', plays: '9 times played', score: '85%', icon: '🌿', image: 'calm' },
+    ],
+  },
+  'All Time': {
+    stats: [
+      { icon: '🎮', label: 'Total Games Played', value: '128', change: 'Across all sessions', color: 'pink' },
+      { icon: '◷', label: 'Total Playtime', value: '31.6 hrs', change: 'Across all sessions', color: 'purple' },
+      { icon: '☆', label: 'Average Score', value: '7,980', change: 'Lifetime average', color: 'blue' },
+      { icon: '🏆', label: 'Achievements', value: '26', change: 'Total unlocked', color: 'green' },
+    ],
+    performance: [4100, 4900, 5600, 6200, 7000, 7600, 8200, 7900, 9000, 9800, 10400, 10800],
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    emotions: {
+      focus: [58, 62, 65, 67, 71, 69, 75, 78, 81, 84, 88, 92],
+      engagement: [35, 39, 42, 45, 48, 51, 54, 56, 60, 63, 66, 70],
+      stress: [31, 29, 27, 28, 25, 26, 23, 22, 20, 19, 17, 15],
+    },
+    games: [
+      { name: 'Neon Runner', plays: '42 times played', score: '95%', icon: '🏃', image: 'neon' },
+      { name: 'Mind Puzzle', plays: '36 times played', score: '91%', icon: '🧩', image: 'puzzle' },
+      { name: 'Calm Quest', plays: '28 times played', score: '87%', icon: '🌿', image: 'calm' },
+    ],
+  },
+};
 
-const playedGames = [
-  { name: 'Neon Runner', plays: '4 times played', score: '94%', icon: '🏃', image: 'neon' },
-  { name: 'Mind Puzzle', plays: '3 times played', score: '88%', icon: '🧩', image: 'puzzle' },
-  { name: 'Calm Quest', plays: '2 times played', score: '82%', icon: '🌿', image: 'calm' },
-];
+const buildLinePath = (values, width = 600, height = 180) => {
+  const max = Math.max(100, ...values);
+  return values.map((value, index) => {
+    const x = values.length === 1 ? 0 : (index / (values.length - 1)) * width;
+    const y = height - (value / max) * (height - 10);
+    return `${index === 0 ? 'M' : 'L'}${x} ${y}`;
+  }).join(' ');
+};
 
-const performanceData = [4700, 5900, 6800, 7900, 8700, 9400, 10300];
+const buildAreaPath = (values) => `${buildLinePath(values)} L600 200 L0 200 Z`;
 
 function AnalyticsPage() {
   const { theme, toggleTheme } = useTheme();
 
   const [selectedPeriod, setSelectedPeriod] = useState('7 Days');
   const [showMoreInsights, setShowMoreInsights] = useState(false);
+  const currentData = analyticsData[selectedPeriod];
+  const overviewStats = currentData.stats;
+  const playedGames = currentData.games;
+  const performanceData = currentData.performance;
+  const emotionData = currentData.emotions;
+  const chartLabels = currentData.labels;
+  const bestGame = [...playedGames].sort((a, b) => Number.parseInt(b.score, 10) - Number.parseInt(a.score, 10))[0];
+  const performanceMax = Math.max(11000, ...performanceData);
   return (
     <main className={`analytics-page theme-${theme}`}>
 
@@ -89,7 +156,7 @@ function AnalyticsPage() {
             <p>A snapshot of your progress and emotional balance</p>
           </div>
 
-          <div className="analytics-periods">
+          <div className="analytics-periods" role="group" aria-label="Select analytics period">
   {['7 Days', '30 Days', 'All Time'].map((period) => (
     <button
       key={period}
@@ -137,7 +204,7 @@ function AnalyticsPage() {
             <div className="chart-y-labels">
               <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
             </div>
-            <svg viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Illustrative emotion trends chart">
+            <svg viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Illustrative emotion trends chart for selected period">
               <defs>
                 <linearGradient id="focusFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#8b35ed" stopOpacity=".22" />
@@ -151,44 +218,31 @@ function AnalyticsPage() {
               {[20, 65, 110, 155, 200].map(y => (
                 <line key={y} x1="0" y1={y} x2="600" y2={y} className="chart-grid-line" />
               ))}
-              <path d="M0 65 L100 55 L200 57 L300 35 L400 40 L500 32 L600 20 L600 200 L0 200 Z" fill="url(#focusFill)" />
-              <path d="M0 65 L100 55 L200 57 L300 35 L400 40 L500 32 L600 20" className="chart-line focus-line" />
-              <path d="M0 130 L100 115 L200 110 L300 85 L400 95 L500 82 L600 80 L600 200 L0 200 Z" fill="url(#engagementFill)" />
-              <path d="M0 130 L100 115 L200 110 L300 85 L400 95 L500 82 L600 80" className="chart-line engagement-line" />
-              <path d="M0 175 L100 168 L200 174 L300 177 L400 155 L500 165 L600 170" className="chart-line stress-line" />
-              {[0, 100, 200, 300, 400, 500, 600].map((x, i) => (
-  <g key={x}>
-    <circle
-      cx={x}
-      cy={[65,55,57,35,40,32,20][i]}
-      r="3.5"
-      className="focus-point"
-    >
-      <title>{`Day ${i + 1} - Focus: ${[75,81,79,92,89,93,100][i]}%`}</title>
-    </circle>
-
-    <circle
-      cx={x}
-      cy={[130,115,110,85,95,82,80][i]}
-      r="3.5"
-      className="engagement-point"
-    >
-      <title>{`Day ${i + 1} - Engagement: ${[39,47,50,64,58,66,67][i]}%`}</title>
-    </circle>
-
-    <circle
-      cx={x}
-      cy={[175,168,174,177,155,165,170][i]}
-      r="3.5"
-      className="stress-point"
-    >
-      <title>{`Day ${i + 1} - Stress: ${[14,18,14,13,25,19,17][i]}%`}</title>
-    </circle>
-  </g>
-))}
+              <path d={buildAreaPath(emotionData.focus)} fill="url(#focusFill)" />
+              <path d={buildLinePath(emotionData.focus)} className="chart-line focus-line" />
+              <path d={buildAreaPath(emotionData.engagement)} fill="url(#engagementFill)" />
+              <path d={buildLinePath(emotionData.engagement)} className="chart-line engagement-line" />
+              <path d={buildLinePath(emotionData.stress)} className="chart-line stress-line" />
+              {emotionData.focus.map((value, index) => {
+                const x = emotionData.focus.length === 1 ? 0 : (index / (emotionData.focus.length - 1)) * 600;
+                const yFor = (point) => 180 - (point / 100) * 170;
+                return (
+                  <g key={`${selectedPeriod}-${index}`}>
+                    <circle cx={x} cy={yFor(value)} r="3.5" className="focus-point">
+                      <title>{`${chartLabels[index]} - Focus: ${value}%`}</title>
+                    </circle>
+                    <circle cx={x} cy={yFor(emotionData.engagement[index])} r="3.5" className="engagement-point">
+                      <title>{`${chartLabels[index]} - Engagement: ${emotionData.engagement[index]}%`}</title>
+                    </circle>
+                    <circle cx={x} cy={yFor(emotionData.stress[index])} r="3.5" className="stress-point">
+                      <title>{`${chartLabels[index]} - Stress: ${emotionData.stress[index]}%`}</title>
+                    </circle>
+                  </g>
+                );
+              })}
             </svg>
             <div className="chart-x-labels">
-              {['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'].map(day => <span key={day}>{day}</span>)}
+              {chartLabels.map((label) => <span key={label}>{label}</span>)}
             </div>
           </div>
         </article>
@@ -208,10 +262,10 @@ function AnalyticsPage() {
             </div>
             <div className="bar-chart-content">
               {performanceData.map((value, index) => (
-                <div className="bar-column" key={index}>
-                  {index === 6 && <span className="bar-tooltip">8,450</span>}
-                  <div className="bar" style={{ height: `${(value / 11000) * 100}%` }} />
-                  <span>Day {index + 1}</span>
+                <div className="bar-column" key={`${selectedPeriod}-${index}`}>
+                  {index === performanceData.length - 1 && <span className="bar-tooltip">{value.toLocaleString('en-IN')}</span>}
+                  <div className="bar" style={{ height: `${(value / performanceMax) * 100}%` }} />
+                  <span>{chartLabels[index]}</span>
                 </div>
               ))}
             </div>
@@ -279,16 +333,16 @@ function AnalyticsPage() {
             <span>🏆 Top Pick</span>
           </div>
           <div className="best-game-main">
-            <div className="best-game-image">🏃</div>
+            <div className="best-game-image">{bestGame.icon}</div>
             <div>
-              <h3>Neon Runner</h3>
-              <p>Your highest score and best focus level!</p>
+              <h3>{bestGame.name}</h3>
+              <p>Your highest match score in the selected period.</p>
             </div>
           </div>
           <div className="best-game-stats">
-            <div><strong>☆ 94%</strong><span>Match</span></div>
-            <div><strong>🏆 8,450</strong><span>High Score</span></div>
-            <div><strong>◷ 5:00</strong><span>Avg Time</span></div>
+            <div><strong>☆ {bestGame.score}</strong><span>Match</span></div>
+            <div><strong>🏆 {performanceData[performanceData.length - 1].toLocaleString('en-IN')}</strong><span>Latest Score</span></div>
+            <div><strong>◷ {selectedPeriod === '7 Days' ? '5:00' : selectedPeriod === '30 Days' ? '6:20' : '6:05'}</strong><span>Avg Time</span></div>
           </div>
         </article>
       </section>
@@ -349,7 +403,7 @@ function AnalyticsPage() {
       </section>
 
       <p className="analytics-demo-note">
-        Demo analytics · Illustrative sample data, not actual emotion measurements
+        Demo analytics · All periods use illustrative sample data, not actual gameplay or emotion measurements
       </p>
     </main>
   );
