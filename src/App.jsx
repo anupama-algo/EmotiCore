@@ -16,10 +16,9 @@ import AnalyticsPage from './pages/AnalyticsPage';
 import { ThemeProvider } from './context/ThemeContext';
 import Footer from './components/Footer.jsx';
 import SettingsPage from './pages/SettingsPage';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
-// Shared layout for all pages
 function MainLayout() {
-  
   return (
     <>
       <Outlet />
@@ -34,19 +33,24 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<MainLayout />}>
+            {/* Public Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/auth" element={<Auth />} />
-            <Route path="/calibration" element={<Calibration />} />
-            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-use" element={<TermsOfUse />} />
-           <Route path="/game-arena" element={<GameArenaPage />} />
-           <Route path="/focus-flow" element={<FocusFlow />} />
-           <Route path="/mindful-escape" element={<MindfulEscape />} />
-           <Route path="/analytics" element={<AnalyticsPage />} />
-           <Route path="/settings" element={<SettingsPage />} />
+
+            {/* Protected Routes */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/calibration" element={<Calibration />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/game-arena" element={<GameArenaPage />} />
+              <Route path="/focus-flow" element={<FocusFlow />} />
+              <Route path="/mindful-escape" element={<MindfulEscape />} />
+              <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>
