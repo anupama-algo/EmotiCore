@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './MemoryMatrix.css';
+import EmotionMonitor from '../components/EmotionMonitor';
 
 const HISTORY_KEY = 'emoticoreMemoryMatrixAttempts';
 const GRID_SIZE = 4;
@@ -286,7 +287,8 @@ function MemoryMatrix() {
         )}
 
         {isGameActive && (
-          <div className="mm-game">
+          <div className="mm-play-layout">
+            <div className="mm-game">
             <div className="mm-game-stats">
               <div><span>LEVEL</span><strong>{level + 1} / {LEVELS.length}</strong></div>
               <div><span>SCORE</span><strong>{score}</strong></div>
@@ -372,6 +374,8 @@ function MemoryMatrix() {
             </div>
 
             <p className="mm-hint">Correct tile: +10 points · 3 mistakes end the challenge</p>
+            </div>
+            <EmotionMonitor />
           </div>
         )}
 

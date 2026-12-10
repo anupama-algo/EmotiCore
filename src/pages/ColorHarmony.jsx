@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './ColorHarmony.css';
+import EmotionMonitor from '../components/EmotionMonitor';
 
 const HISTORY_KEY = 'emoticoreColorHarmonyAttempts';
 const COLORS = [
@@ -200,7 +201,8 @@ function ColorHarmony() {
 
       <section className="ch-shell">
         {!completed ? (
-          <>
+          <div className="ch-play-layout">
+            <div className="ch-game-content">
             <div className="ch-heading">
               <div className="ch-icon">🎨</div>
               <p className="ch-eyebrow">RELAXATION · PUZZLE GAME</p>
@@ -267,7 +269,9 @@ function ColorHarmony() {
                 ↻ Restart
               </button>
             </div>
-          </>
+            </div>
+            <EmotionMonitor />
+          </div>
         ) : (
           <div className="ch-result">
             <div className="ch-icon">🏆</div>

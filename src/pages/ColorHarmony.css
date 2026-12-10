@@ -287,3 +287,27 @@
   .ch-history-row strong { font-size: 11px; }
   .ch-history-row span { font-size: 9px; }
 }
+
+
+/* Color Harmony + Emotion Monitor */
+.ch-shell:has(.ch-play-layout) {
+  max-width: 1200px;
+}
+
+.ch-play-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
+  align-items: start;
+  gap: 28px;
+  text-align: left;
+}
+
+.ch-game-content {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .ch-play-layout {
+    grid-template-columns: 1fr;
+  }
+}

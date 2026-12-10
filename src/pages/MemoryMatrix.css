@@ -265,3 +265,37 @@
 .mm-tile.is-glowing {
   font-size: 0 !important;
 }
+
+
+/* Active game layout with the reusable Emotion Monitor */
+.mm-shell:has(.mm-play-layout) {
+  max-width: 1200px;
+}
+
+.mm-play-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
+  align-items: start;
+  gap: 28px;
+  text-align: left;
+}
+
+.mm-play-layout .mm-game {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.mm-play-layout .emotion-monitor {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .mm-shell:has(.mm-play-layout) {
+    max-width: 900px;
+  }
+
+  .mm-play-layout {
+    grid-template-columns: 1fr;
+  }
+}
