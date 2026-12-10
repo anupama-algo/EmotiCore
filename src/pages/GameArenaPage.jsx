@@ -19,6 +19,7 @@ const difficulties = [
 ];
 
 // Temporary frontend data. Later, this can be replaced with API data.
+
 const games = [
   {
     id: 1,
@@ -43,15 +44,15 @@ const games = [
     isAvailable: true,
   },
   {
-    id: 3,
-    title: 'Neon Rush',
-    category: 'Energy',
-    icon: '⚡',
-    description: 'Boost your energy with fast-paced challenges and exciting reactions.',
-    mood: 'Low Energy',
-    difficulty: 'Medium',
-    duration: '8 min',
-    isAvailable: false,
+    id: 5,
+    title: 'Color Harmony',
+    category: 'Relaxation',
+    icon: '🎨',
+    description: 'Explore colors and patterns in a calming and creative environment.',
+    mood: 'Anxious',
+    difficulty: 'Easy',
+    duration: '6 min',
+    isAvailable: true,
   },
   {
     id: 4,
@@ -62,17 +63,17 @@ const games = [
     mood: 'Neutral',
     difficulty: 'Medium',
     duration: '7 min',
-    isAvailable: false,
+    isAvailable: true,
   },
   {
-    id: 5,
-    title: 'Color Harmony',
-    category: 'Relaxation',
-    icon: '🎨',
-    description: 'Explore colors and patterns in a calming and creative environment.',
-    mood: 'Anxious',
-    difficulty: 'Easy',
-    duration: '6 min',
+    id: 3,
+    title: 'Neon Rush',
+    category: 'Energy',
+    icon: '⚡',
+    description: 'Boost your energy with fast-paced challenges and exciting reactions.',
+    mood: 'Low Energy',
+    difficulty: 'Medium',
+    duration: '8 min',
     isAvailable: false,
   },
   {
@@ -109,6 +110,7 @@ const games = [
     isAvailable: false,
   },
 ];
+
 
 function GameArenaPage() {
   const { theme, toggleTheme } = useTheme();
@@ -291,27 +293,39 @@ function GameArenaPage() {
                   <span>{game.difficulty}</span>
                   <span>◷ {game.duration}</span>
                 </div>
+              
+{game.isAvailable && game.id === 1 ? (
+  <Link to="/focus-flow" className="game-play-button">
+    Play Now
+    <span>↗</span>
+  </Link>
+) : game.isAvailable && game.id === 2 ? (
+  <Link to="/mindful-escape" className="game-play-button">
+    Play Now
+    <span>↗</span>
+  </Link>
+) : game.isAvailable && game.id === 5 ? (
+  <Link to="/color-harmony" className="game-play-button">
+    Play Now
+    <span>↗</span>
+  </Link>
+) : game.isAvailable && game.id === 4 ? (
+  <Link to="/memory-matrix" className="game-play-button">
+    Play Now
+    <span>↗</span>
+  </Link>
+) : (
+  <button
+    className="game-play-button"
+    type="button"
+    disabled
+  >
+    Coming Soon
+    <span>↗</span>
+  </button>
+)}
 
-                {game.isAvailable && game.id === 1 ? (
-                  <Link to="/focus-flow" className="game-play-button">
-                    Play Now
-                    <span>↗</span>
-                  </Link>
-                ) : game.isAvailable && game.id === 2 ? (
-                  <Link to="/mindful-escape" className="game-play-button">
-                    Play Now
-                    <span>↗</span>
-                  </Link>
-                ) : (
-                  <button
-                    className="game-play-button"
-                    type="button"
-                    disabled
-                  >
-                    Coming Soon
-                    <span>↗</span>
-                  </button>
-                )}
+               
               </article>
             ))
           ) : (

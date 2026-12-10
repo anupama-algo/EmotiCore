@@ -17,6 +17,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import Footer from './components/Footer.jsx';
 import SettingsPage from './pages/SettingsPage';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import ColorHarmony from './pages/ColorHarmony.jsx';
+import MemoryMatrix from './pages/MemoryMatrix.jsx';
 
 function MainLayout() {
   return (
@@ -50,6 +52,8 @@ function App() {
               <Route path="/mindful-escape" element={<MindfulEscape />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/color-harmony" element={<ColorHarmony />} />
+              <Route path="/memory-matrix" element={<MemoryMatrix />} />
             </Route>
           </Route>
         </Routes>

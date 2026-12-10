@@ -1,0 +1,267 @@
+/* MEMORY MATRIX - EMOTICORE */
+.memory-matrix-page {
+  min-height: 100vh;
+  padding: 28px 7% 56px;
+  font-family: inherit;
+  transition: background .3s ease, color .3s ease;
+}
+.memory-matrix-page.theme-dark {
+  color: #f4f3ff;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(139,124,255,.14), transparent 34%),
+    radial-gradient(circle at 88% 82%, rgba(77,226,197,.10), transparent 35%),
+    #0b1020;
+}
+.memory-matrix-page.theme-light { color: #292442; background: #f5f3ff; }
+.mm-header {
+  max-width: 1100px; margin: 0 auto; display: flex; align-items: center;
+  justify-content: space-between; gap: 15px;
+}
+.mm-back { color: #4de2c5; text-decoration: none; font-size: 14px; font-weight: 700; }
+.mm-brand { opacity: .62; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.mm-shell {
+  width: 100%; max-width: 900px; margin: 36px auto 0; padding: 36px;
+  border: 1px solid rgba(139,124,255,.2); border-radius: 28px; text-align: center;
+  background: rgba(23,31,53,.78); box-shadow: 0 20px 60px rgba(0,0,0,.18);
+  backdrop-filter: blur(18px);
+}
+.theme-light .mm-shell, .theme-light .mm-history {
+  background: rgba(255,255,255,.9); box-shadow: 0 20px 60px rgba(70,55,120,.08);
+}
+.mm-heading { max-width: 620px; margin: 0 auto 28px; }
+.mm-icon {
+  width: 72px; height: 72px; margin: 0 auto 16px; display: grid; place-items: center;
+  border-radius: 22px; background: rgba(139,124,255,.15); font-size: 36px;
+}
+.mm-eyebrow { color: #9b83ff; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.mm-heading h1 { margin: 9px 0; font-size: clamp(32px, 5vw, 48px); letter-spacing: -1.8px; }
+.mm-heading h1 span { color: #9b83ff; }
+.mm-heading p, .mm-result > p { margin: 0; opacity: .68; line-height: 1.6; }
+.mm-intro { max-width: 620px; margin: 0 auto; }
+.mm-how { display: grid; gap: 10px; text-align: left; }
+.mm-how > div {
+  display: flex; align-items: center; gap: 16px; padding: 15px 17px;
+  border: 1px solid rgba(139,124,255,.16); border-radius: 14px;
+  background: rgba(139,124,255,.055);
+}
+.mm-how strong { color: #9b83ff; font-size: 13px; }
+.mm-how span { font-size: 13px; opacity: .82; }
+.mm-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+.mm-stats-row > div, .mm-result-stats > div {
+  padding: 14px 8px; border-radius: 14px; background: rgba(139,124,255,.09);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.mm-stats-row strong { font-size: 22px; }
+.mm-stats-row span, .mm-result-stats span { font-size: 11px; opacity: .62; }
+.mm-primary, .mm-secondary {
+  border: 0; border-radius: 12px; padding: 13px 20px; font: inherit;
+  font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .2s, opacity .2s;
+}
+.mm-primary { color: #101327; background: linear-gradient(110deg, #9b83ff, #4de2c5); }
+.mm-secondary { color: inherit; border: 1px solid rgba(139,124,255,.28); background: rgba(139,124,255,.08); }
+.mm-primary:hover, .mm-secondary:hover { transform: translateY(-2px); }
+.mm-primary:disabled, .mm-secondary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.mm-best { margin: 14px 0 0; font-size: 12px; opacity: .68; }
+.mm-best strong { color: #4de2c5; }
+.mm-game { max-width: 570px; margin: 0 auto; }
+.mm-game-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.mm-game-stats > div {
+  display: flex; flex-direction: column; gap: 5px; padding: 12px 5px;
+  border-radius: 12px; background: rgba(139,124,255,.09);
+}
+.mm-game-stats span { font-size: 9px; font-weight: 800; letter-spacing: 1px; opacity: .6; }
+.mm-game-stats strong { font-size: 18px; }
+.mm-game-stats .mm-time-low { color: #ff7187; }
+.mm-progress { display: flex; gap: 6px; margin: 17px 0 20px; }
+.mm-progress span { height: 5px; flex: 1; border-radius: 10px; background: rgba(139,124,255,.18); }
+.mm-progress span.done { background: linear-gradient(90deg, #9b83ff, #4de2c5); }
+.mm-instruction { min-height: 54px; display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+.mm-instruction strong { font-size: 17px; }
+.mm-instruction span { font-size: 12px; opacity: .65; }
+.mm-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px;
+  width: min(100%, 430px); margin: 0 auto; padding: 13px; border-radius: 20px;
+  background: rgba(7,12,28,.28); border: 1px solid rgba(139,124,255,.15);
+}
+.theme-light .mm-grid { background: #eeebfa; }
+.mm-tile {
+  aspect-ratio: 1; border: 1px solid rgba(155,131,255,.2); border-radius: 13px;
+  color: white; background: rgba(139,124,255,.10); font-size: 25px; font-weight: 800;
+  cursor: pointer; transition: background .18s, transform .18s, box-shadow .18s;
+}
+.mm-tile:disabled { cursor: default; }
+.mm-tile:not(:disabled):hover { transform: scale(1.04); border-color: #9b83ff; }
+.mm-tile.is-glowing {
+  color: #101327; border-color: transparent;
+  background: linear-gradient(135deg, #9b83ff, #4de2c5);
+  box-shadow: 0 0 22px rgba(139,124,255,.45);
+}
+.mm-tile.is-correct { color: #071b1a; background: rgba(77,226,197,.85); border-color: #4de2c5; }
+.mm-tile.is-wrong { color: white; background: rgba(255,113,135,.78); border-color: #ff7187; }
+.mm-grid.is-paused { opacity: .3; pointer-events: none; filter: blur(3px); }
+.mm-game-actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.mm-hint { margin: 13px 0 0; font-size: 11px; opacity: .55; }
+.mm-result { max-width: 600px; margin: 0 auto; }
+.mm-result-icon { font-size: 52px; margin-bottom: 12px; }
+.mm-result h2 { margin: 8px 0; font-size: 30px; }
+.mm-result-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 24px 0; }
+.mm-result-stats strong { font-size: 20px; }
+.mm-result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.mm-history {
+  max-width: 900px; margin: 22px auto 0; padding: 25px 30px; border-radius: 22px;
+  border: 1px solid rgba(139,124,255,.16); background: rgba(23,31,53,.55);
+}
+.mm-history-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.mm-history-heading h2 { margin: 5px 0 0; font-size: 21px; }
+.mm-history-count { font-size: 11px; opacity: .6; }
+.mm-history-list { display: grid; gap: 8px; }
+.mm-history-item {
+  display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 15px;
+  padding: 12px 14px; border-radius: 13px; background: rgba(139,124,255,.07);
+}
+.mm-history-score { display: flex; flex-direction: column; }
+.mm-history-score strong { color: #4de2c5; font-size: 20px; }
+.mm-history-score span, .mm-history-detail span, .mm-history-meta span { font-size: 10px; opacity: .58; }
+.mm-history-detail, .mm-history-meta { display: flex; flex-direction: column; gap: 4px; }
+.mm-history-detail strong, .mm-history-meta strong { font-size: 12px; }
+.mm-history-meta { text-align: right; }
+.mm-empty-history { margin: 0; padding: 16px 0; font-size: 13px; opacity: .6; }
+@media (max-width: 640px) {
+  .memory-matrix-page { padding: 20px 4% 38px; }
+  .mm-shell { margin-top: 24px; padding: 25px 15px; border-radius: 21px; }
+  .mm-brand { display: none; }
+  .mm-game-stats { grid-template-columns: repeat(2, 1fr); }
+  .mm-grid { gap: 7px; padding: 9px; }
+  .mm-tile { border-radius: 9px; font-size: 20px; }
+  .mm-result-stats { grid-template-columns: repeat(2, 1fr); }
+  .mm-history { padding: 20px 15px; }
+  .mm-history-item { grid-template-columns: 58px 1fr; gap: 9px; }
+  .mm-history-meta { grid-column: 2; text-align: left; }
+}
+
+
+/* MEMORY MATRIX - ONLY GLOWING TILES GET COLORS */
+
+/* Normal tiles: original plain appearance */
+.mm-tile:not(.is-glowing) {
+  color: white;
+  background: rgba(139,124,255,.10);
+  border: 1px solid rgba(155,131,255,.2);
+  box-shadow: none;
+  animation: none;
+}
+
+/* Glowing tile - Yellow */
+.mm-tile.is-glowing:nth-child(4n + 1) {
+  background: linear-gradient(135deg, #fff0a8, #ffd65c);
+  border: 2px solid #ffe18a;
+}
+
+/* Glowing tile - Pink */
+.mm-tile.is-glowing:nth-child(4n + 2) {
+  background: linear-gradient(135deg, #ffd5e8, #ff91bd);
+  border: 2px solid #ffd0e4;
+}
+
+/* Glowing tile - Sky Blue */
+.mm-tile.is-glowing:nth-child(4n + 3) {
+  background: linear-gradient(135deg, #c9f0ff, #65caff);
+  border: 2px solid #c5edff;
+}
+
+/* Glowing tile - Green */
+.mm-tile.is-glowing:nth-child(4n + 4) {
+  background: linear-gradient(135deg, #c8ffe1, #61dfa0);
+  border: 2px solid #c3ffe0;
+}
+
+/* Same golden aura around every glowing tile */
+.mm-tile.is-glowing {
+  color: #292442;
+  box-shadow:
+    0 0 0 2px rgba(255, 205, 75, .35),
+    0 0 14px 4px rgba(255, 196, 55, .85),
+    0 0 30px 7px rgba(255, 190, 40, .4);
+  animation: mm-golden-pulse 1.3s ease-in-out infinite alternate;
+}
+
+/* Remove old rainbow rotating effect */
+.mm-tile.is-glowing::before {
+  content: none;
+  animation: none;
+}
+
+@keyframes mm-golden-pulse {
+  from {
+    filter: brightness(1);
+    box-shadow:
+      0 0 0 2px rgba(255,205,75,.25),
+      0 0 10px 3px rgba(255,196,55,.65),
+      0 0 22px 5px rgba(255,190,40,.3);
+  }
+  to {
+    filter: brightness(1.12);
+    box-shadow:
+      0 0 0 2px rgba(255,205,75,.45),
+      0 0 17px 5px rgba(255,196,55,.95),
+      0 0 34px 8px rgba(255,190,40,.5);
+  }
+}
+
+/* Light theme normal tiles */
+.theme-light .mm-tile:not(.is-glowing) {
+  background: rgba(139,124,255,.10);
+  color: #655b91;
+  border: 1px solid rgba(155,131,255,.2);
+  box-shadow: none;
+}
+
+
+/* Remove stars, emojis and symbols from tiles */
+.mm-tile {
+  font-size: 0 !important;
+}
+
+/* Keep glowing tiles clean */
+.mm-tile.is-glowing {
+  color: transparent !important;
+}
+
+/* No decorative icons */
+.mm-tile::after,
+.mm-tile.is-glowing::after {
+  content: none !important;
+}
+
+
+/* Normal tiles - keep them plain */
+.mm-tile:not(.is-glowing):not(.is-correct):not(.is-wrong) {
+  color: transparent;
+  font-size: 0;
+  background: rgba(139,124,255,.10);
+  border: 1px solid rgba(155,131,255,.2);
+  box-shadow: none;
+}
+
+/* Correctly selected tile */
+.mm-tile.is-correct {
+  color: #176b50 !important;
+  font-size: 22px !important;
+  background: linear-gradient(145deg, #c8ffe1, #61dfa0) !important;
+  border: 2px solid #4de2c5 !important;
+  box-shadow: 0 0 15px rgba(77,226,197,.65) !important;
+  opacity: 1 !important;
+}
+
+/* Wrong selected tile */
+.mm-tile.is-wrong {
+  color: white !important;
+  font-size: 22px !important;
+  background: #ff7187 !important;
+  border: 2px solid #ff9bb1 !important;
+}
+
+/* Memorization tiles */
+.mm-tile.is-glowing {
+  font-size: 0 !important;
+}
