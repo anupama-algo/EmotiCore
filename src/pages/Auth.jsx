@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import './Auth.css';
 import { Navbar } from "./Home.jsx";
-
+import { signUp, signIn, resetPassword } from "../services/authService";
 
 const features = [
   { icon: '♧', title: 'Emotion Tracking', description: 'Real-time emotion analysis & insights', color: 'blue' },
@@ -41,8 +41,6 @@ function LoginForm({ activeTab, setActiveTab }) {
   const [rememberMe, setRememberMe] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
-  const [resetPassword, setResetPassword] = useState('');
-  const [resetConfirmPassword, setResetConfirmPassword] = useState('');
 
   const [name, setName] = useState('');
   const [loginEmail, setLoginEmail] = useState('');
@@ -131,158 +129,88 @@ const email = activeTab === 'login' ? loginEmail : signupEmail;
     }
   }
 
-    
-function handleSubmit(event) {
-  event.preventDefault();
 
-  const fields = activeTab === 'signup'
-    ? ['name', 'email', 'username', 'password', 'confirmPassword']
-    : ['email', 'password'];
+  async function handleSubmit(event) {
+    event.preventDefault();
 
-  const values = {
-    name,
-    email,
-    username,
-    password,
-    confirmPassword,
-  };
+    const fields = activeTab === 'signup'
+      ? ['name', 'email', 'username', 'password', 'confirmPassword']
+      : ['email', 'password'];
 
-  const errors = {};
+    const values = { name, email, username, password, confirmPassword };
+    const errors = {};
 
-  fields.forEach(field => {
-    const error = validateField(field, values[field]);
-    if (error) errors[field] = error;
-  });
+    fields.forEach((field) => {
+      const error = validateField(field, values[field]);
+      if (error) errors[field] = error;
+    });
 
-  setFieldErrors(errors);
-  setSubmitted(true);
-  setMessage('');
+    setFieldErrors(errors);
+    setSubmitted(true);
+    setMessage('');
+    setMessageType('');
 
-  if (Object.keys(errors).length > 0) {
-    showFormMessage('Please correct the highlighted fields.');
-    return;
-  }
-
-  // Read previously registered demo accounts
-  let users = [];
-
-  try {
-    users = JSON.parse(
-      localStorage.getItem('emoticoreUsers') || '[]'
-    );
-
-    if (!Array.isArray(users)) users = [];
-  } catch {
-    users = [];
-  }
-
-  // SIGN UP
-  if (activeTab === 'signup') {
-
-    const emailExists = users.some(
-      user => user.email.toLowerCase() === email.trim().toLowerCase()
-    );
-
-    const usernameExists = users.some(
-      user => user.username.toLowerCase() === username.trim().toLowerCase()
-    );
-
-    const duplicateErrors = {};
-
-    if (emailExists) {
-      duplicateErrors.email = 'This email is already registered.';
-    }
-
-    if (usernameExists) {
-      duplicateErrors.username = 'This username is already taken.';
-    }
-
-    if (Object.keys(duplicateErrors).length > 0) {
-      setFieldErrors(duplicateErrors);
-      showFormMessage('Please use a different email or username.');
+    if (Object.keys(errors).length > 0) {
+      showFormMessage('Please correct the highlighted fields.');
       return;
     }
 
-    const newUser = {
-      id: Date.now().toString(),
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      username: username.trim().toLowerCase(),
-      password: signupPassword,
-    };
+    try {
+      if (activeTab === 'signup') {
+        const { data, error } = await signUp(
+          signupEmail.trim().toLowerCase(),
+          signupPassword,
+          name.trim(),
+          username.trim().toLowerCase()
+        );
 
-    users.push(newUser);
+        if (error) throw error;
 
-    localStorage.setItem(
-      'emoticoreUsers',
-      JSON.stringify(users)
-    );
+        if (data?.session) {
+          showFormMessage('Account created successfully! Redirecting...', 'success');
+          navigate('/dashboard');
+        } else {
+          showFormMessage(
+            'Account created! Please check your email to verify your account.',
+            'success'
+          );
+        }
+        return;
+      }
 
-    // Automatically log in after registration
-const currentUser = JSON.stringify({
-      id: newUser.id,
-      name: newUser.name,
-      email: newUser.email,
-      username: newUser.username,
-    });
-    sessionStorage.setItem('emoticoreCurrentUser', currentUser);
-    localStorage.removeItem('emoticoreRememberedUser');
+      const { error } = await signIn(loginEmail.trim().toLowerCase(), loginPassword);
+      if (error) throw error;
 
-navigate('/dashboard');
-return;
-  }
-
-  // LOGIN
-  const identifier = email.trim().toLowerCase();
-
-  const matchedUser = users.find(user =>
-    user.email.toLowerCase() === identifier ||
-    user.username.toLowerCase() === identifier
-  );
-
-  if (!matchedUser || matchedUser.password !== loginPassword) {
-    showFormMessage('Invalid email/username or password.');
-    return;
-  }
-
-  // Save temporary logged-in user
-  const currentUser = JSON.stringify({
-    id: matchedUser.id,
-    name: matchedUser.name,
-    email: matchedUser.email,
-    username: matchedUser.username,
-  });
-  if (rememberMe) {
-    localStorage.setItem('emoticoreRememberedUser', currentUser);
-    sessionStorage.removeItem('emoticoreCurrentUser');
-  } else {
-    sessionStorage.setItem('emoticoreCurrentUser', currentUser);
-    localStorage.removeItem('emoticoreRememberedUser');
-  }
-
-  showFormMessage('Login successful! Redirecting...', 'success');
-
-  navigate('/dashboard');
-}
-
-
-  function handleForgotPassword(event) {
-    event.preventDefault();
-    const emailToFind = resetEmail.trim().toLowerCase();
-    let users = [];
-    try { users = JSON.parse(localStorage.getItem('emoticoreUsers') || '[]'); } catch { users = []; }
-    const userIndex = users.findIndex(user => user.email?.toLowerCase() === emailToFind);
-    if (userIndex === -1) { showFormMessage('No account found with this email.'); return; }
-    if (resetPassword.length < 8 || resetPassword.length > 16 || !/[A-Z]/.test(resetPassword) || !/[a-z]/.test(resetPassword) || !/[0-9]/.test(resetPassword) || !/[^A-Za-z0-9\s]/.test(resetPassword) || /\s/.test(resetPassword)) {
-      showFormMessage('New password must meet all password requirements.'); return;
+      showFormMessage('Login successful! Redirecting...', 'success');
+      navigate('/dashboard');
+    } catch (error) {
+      console.error('Authentication error:', error);
+      showFormMessage(error.message || 'Authentication failed. Please try again.');
     }
-    if (resetPassword !== resetConfirmPassword) { showFormMessage('Passwords do not match.'); return; }
-    users[userIndex].password = resetPassword;
-    localStorage.setItem('emoticoreUsers', JSON.stringify(users));
-    setShowForgotPassword(false);
-    setResetEmail(''); setResetPassword(''); setResetConfirmPassword('');
-    showFormMessage('Password updated. You can now log in.', 'success');
   }
+
+  async function handleForgotPassword(event) {
+    event.preventDefault();
+    const emailToReset = resetEmail.trim().toLowerCase();
+
+    if (!emailToReset || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailToReset)) {
+      showFormMessage('Please enter a valid email address.');
+      return;
+    }
+
+    try {
+      const { error } = await resetPassword(emailToReset);
+      if (error) throw error;
+
+      setShowForgotPassword(false);
+      setResetEmail('');
+      showFormMessage('Password reset link sent! Please check your email.', 'success');
+    } catch (error) {
+      console.error('Password reset error:', error);
+      showFormMessage(error.message || 'Unable to send password reset email.');
+    }
+  }
+
 
   function updateField(field, value, setter) {
     setter(value);
@@ -385,9 +313,9 @@ return;
               <span className="auth-input-icon">✉</span>
               <input
                 type="text"
-                placeholder="Email or Username"
-                value={email}
-                onChange={e => updateField('email', e.target.value, setLoginEmail)}
+                placeholder="Email Address"
+                value={loginEmail}
+onChange={e => updateField('email', e.target.value, setLoginEmail)}
                 autoComplete="username"
               />
             </label>
@@ -400,7 +328,7 @@ return;
           <input
             type={showPassword ? 'text' : 'password'}
             placeholder={activeTab === 'signup' ? 'Create Password' : 'Password'}
-            value={password}
+            value={activeTab === 'login' ? loginPassword : signupPassword}
             onChange={e => {
               if (activeTab === 'login') {
                 updateField('password', e.target.value, setLoginPassword);
@@ -524,12 +452,20 @@ return;
       {showForgotPassword && (
         <form className="auth-form" onSubmit={handleForgotPassword}>
           <h3>Reset Password</h3>
-          <p>Enter your registered email and choose a new password.</p>
-          <label className="auth-input-wrap"><input type="email" placeholder="Registered email" value={resetEmail} onChange={e => setResetEmail(e.target.value)} required /></label>
-          <label className="auth-input-wrap"><input type="password" placeholder="New password" value={resetPassword} onChange={e => setResetPassword(e.target.value)} required /></label>
-          <label className="auth-input-wrap"><input type="password" placeholder="Confirm new password" value={resetConfirmPassword} onChange={e => setResetConfirmPassword(e.target.value)} required /></label>
-          <button className="auth-submit-button" type="submit">Update Password →</button>
-          <button className="auth-text-button" type="button" onClick={() => setShowForgotPassword(false)}>Back to Login</button>
+          <p>Enter your registered email to receive a password reset link.</p>
+          <label className="auth-input-wrap">
+            <input
+              type="email"
+              placeholder="Registered email"
+              value={resetEmail}
+              onChange={e => setResetEmail(e.target.value)}
+              required
+            />
+          </label>
+          <button className="auth-submit-button" type="submit">Send Reset Link →</button>
+          <button className="auth-text-button" type="button" onClick={() => setShowForgotPassword(false)}>
+            Back to Login
+          </button>
         </form>
       )}
 

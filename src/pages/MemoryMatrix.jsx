@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './MemoryMatrix.css';
 import EmotionMonitor from '../components/EmotionMonitor';
-
+import { saveGameSession } from '../services/gameService';
 const HISTORY_KEY = 'emoticoreMemoryMatrixAttempts';
 const GRID_SIZE = 4;
 const ROUND_SECONDS = 25;
@@ -107,6 +107,33 @@ function MemoryMatrix() {
     }
 
     setHistory(updated);
+     console.log('Memory Matrix finishGame called:', {
+  score: finalScore,
+  duration: elapsedRef.current,
+});
+    console.log('Memory Matrix finishGame called:', {
+  score: finalScore,
+  duration: elapsedRef.current,
+});
+    saveGameSession({
+  gameName: 'Memory Matrix',
+  score: finalScore,
+  duration: elapsedRef.current,
+})
+.then((result) => {
+  console.log('Memory Matrix Supabase response:', result);
+
+  const { error } = result;
+
+  if (error) {
+    console.error('Memory Matrix save failed:', error);
+  } else {
+    console.log('Memory Matrix session saved successfully!');
+  }
+})
+  .catch((error) => {
+    console.error('Memory Matrix session error:', error.message);
+  });
     setGameState('result');
   }, []);
 

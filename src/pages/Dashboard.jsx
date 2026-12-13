@@ -1,8 +1,10 @@
 
-import { Link,  useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import './Dashboard.css';
-import { useTheme } from '../context/ThemeContext';
-import './Dashboard.css';
+import ThemeToggle from '../components/ThemeToggle';
+import { getGameSessions, getTotalGamesPlayed } from '../services/gameService';
+
 
 
 
@@ -74,7 +76,37 @@ const activities = [
 
 function Dashboard() {
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
+  
+  const [recentGames, setRecentGames] = useState([]);
+const [totalGames, setTotalGames] = useState(0);
+const [loading, setLoading] = useState(true);
+const [dashboardError, setDashboardError] = useState('');
+
+useEffect(() => {
+  const fetchDashboardData = async () => {
+    try {
+      setLoading(true);
+      setDashboardError('');
+
+      const [gamesResult, totalResult] = await Promise.all([
+        getGameSessions(),
+        getTotalGamesPlayed()
+      ]);
+
+      if (gamesResult.error) throw gamesResult.error;
+
+      setRecentGames(gamesResult.data || []);
+      setTotalGames(totalResult ?? 0);
+    } catch (error) {
+      console.error('Dashboard data error:', error);
+      setDashboardError(error.message || 'Unable to load dashboard data.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchDashboardData();
+}, []);
 
   return (
     <main className="em-dashboard">
@@ -105,16 +137,7 @@ function Dashboard() {
   ⚙
 </Link>
 
-<button
-  className={`theme-toggle ${theme}`}
-  onClick={toggleTheme}
-  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-  title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
->
-  <span className="toggle-icon sun">☀️</span>
-  <span className="toggle-icon moon">🌙</span>
-  <span className="toggle-thumb" />
-</button>
+<ThemeToggle />
        
       </header>
 
@@ -148,7 +171,7 @@ function Dashboard() {
   {currentEmotion.emoji}
 </div>
             <span className="em-art-spark spark-one">✦</span>
-            <span className="em-art-spark spark-two">〰</span>
+            <span className="em-character-wave">〰</span>
           </div>
 
           <div className="em-state-copy">
@@ -160,7 +183,17 @@ function Dashboard() {
           </div>
         </div>
       </section>
-
+       <section className="em-dashboard-stats">
+  <div className="em-stat-card">
+    <span>🎮</span>
+    <div>
+      <p>Total Games Played</p>
+      <h2>
+        {loading ? '...' : dashboardError ? '--' : totalGames}
+      </h2>
+    </div>
+  </div>
+</section>
       <section className="em-metrics" aria-label="Emotion metrics">
         {metrics.map((metric) => (
           <article
@@ -214,6 +247,29 @@ function Dashboard() {
   </div>
 </section>
 
+
+{/* Game Arena Navigation Card */}
+<section className="em-game-arena-cta">
+  <div className="em-arena-content">
+    <span className="em-arena-tag">🎮 READY TO PLAY?</span>
+    <h2>Enter the <span>Game Arena</span></h2>
+    <p>
+      Explore exciting games, experience emotion-aware gameplay
+      and discover challenges designed around your current state.
+    </p>
+
+    <Link to="/game-arena" className="em-arena-button">
+      Explore Game Arena <span>→</span>
+    </Link>
+  </div>
+
+  <div className="em-arena-visual">
+    <span>🎮</span>
+    <div className="em-arena-glow"></div>
+  </div>
+</section>
+
+
       <section className="em-panel em-player-panel">
         <div className="em-panel-heading">
           <span className="em-round-icon purple-icon">▥</span>
@@ -236,19 +292,48 @@ function Dashboard() {
             </div>
 
             <div className="em-activity-list">
-              {activities.map((activity) => (
-                <div className="em-activity-item" key={activity.title}>
-                  <span className={`em-activity-icon ${activity.color}`}>
-                    {activity.icon}
-                  </span>
-                  <div className="em-activity-copy">
-                    <strong>{activity.title}</strong>
-                    <p>{activity.detail}</p>
-                  </div>
-                  <time>{activity.time}</time>
-                </div>
-              ))}
-            </div>
+
+  {loading ? (
+    <p>Loading recent activities...</p>
+
+  ) : dashboardError ? (
+    <p>Unable to load recent activities.</p>
+
+  ) : recentGames.length === 0 ? (
+    <p>No games played yet. Start playing to see your activity!</p>
+
+  ) : (
+    recentGames.slice(0, 5).map((game) => (
+      <div className="em-activity-item" key={game.id}>
+
+        <span className="em-activity-icon purple">
+          🎮
+        </span>
+
+        <div className="em-activity-copy">
+          <strong>Played {game.game_name}</strong>
+
+          <p>
+            Score: {game.score ?? 0} points
+            {' · '}
+            Duration: {game.duration_seconds ?? 0}s
+          </p>
+        </div>
+
+        <time>
+          {new Date(game.played_at).toLocaleString('en-IN', {
+            day: 'numeric',
+            month: 'short',
+            hour: 'numeric',
+            minute: '2-digit',
+          })}
+        </time>
+
+      </div>
+    ))
+  )}
+
+</div>
           </div>
         </div>
       </section>

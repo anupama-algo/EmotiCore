@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import EmotionMonitor from '../components/EmotionMonitor';
 import './MindfulEscape.css';
-
+import { saveGameSession } from '../services/gameService';
 const leafSymbols = ['🍃', '🍂', '🍁', '🌿'];
 const HISTORY_KEY = 'emoticoreMindfulAttempts';
 const SESSION_DURATION = 30;
@@ -55,27 +55,51 @@ function MindfulEscape() {
   };
 
   // Save one record when a session finishes. History stays in this browser.
-  useEffect(() => {
-    if (!finished || completionSaved.current) return;
-    completionSaved.current = true;
+ // Save one record when a session finishes
+useEffect(() => {
+  if (!finished || completionSaved.current) return;
+  completionSaved.current = true;
 
-    const newAttempt = {
-      id: `${Date.now()}`,
-      score,
-      duration: SESSION_DURATION - timeLeft,
-      date: new Date().toISOString(),
-    };
+  const completedDuration = SESSION_DURATION - timeLeft;
 
-    setAttempts((previous) => {
-      const updated = [newAttempt, ...previous].slice(0, 10);
-      try {
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
-      } catch (error) {
-        console.error('Could not save Mindful Escape history:', error);
+  const newAttempt = {
+    id: `${Date.now()}`,
+    score,
+    duration: completedDuration,
+    date: new Date().toISOString(),
+  };
+
+  // Save history locally
+  setAttempts((previous) => {
+    const updated = [newAttempt, ...previous].slice(0, 10);
+
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+    } catch (error) {
+      console.error('Could not save Mindful Escape history:', error);
+    }
+
+    return updated;
+  });
+
+  // Save completed session to Supabase
+  saveGameSession({
+    gameName: 'Mindful Escape',
+    score,
+    duration: completedDuration,
+  })
+    .then(({ error }) => {
+      if (error) {
+        console.error('Mindful Escape save failed:', error.message);
+      } else {
+        console.log('Mindful Escape session saved to Supabase!');
       }
-      return updated;
+    })
+    .catch((error) => {
+      console.error('Mindful Escape session error:', error.message);
     });
-  }, [finished, score, timeLeft]);
+
+}, [finished, score, timeLeft]);
 
   // Game timer
   useEffect(() => {

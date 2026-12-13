@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './Calibration.css';
-
+import ThemeToggle from "../components/ThemeToggle";
 const steps = [
   { title: 'Welcome', icon: '①' },
   { title: 'Camera Setup', icon: '▣' },
@@ -38,7 +38,7 @@ const captures = [
 
 function Calibration() {
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
+
   const [step, setStep] = useState(0);
   const [cameraReady, setCameraReady] = useState(false);
   const [micReady, setMicReady] = useState(false);
@@ -185,15 +185,7 @@ function Calibration() {
     ⚙
   </Link>
 
-  <button
-  className={`theme-toggle ${theme}`}
-  onClick={toggleTheme}
-  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
->
-  <span className="toggle-icon sun">☀️</span>
-  <span className="toggle-icon moon">🌙</span>
-  <span className="toggle-thumb" />
-</button>
+<ThemeToggle />
 </header>
 
 

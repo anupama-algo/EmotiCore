@@ -359,9 +359,22 @@
   right: 20px;
 }
 
-.spark-two {
+.em-character-wave {
+  position: absolute;
+  z-index: 2;
   bottom: 34px;
   left: 12px;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #b58cff;
+  font-size: 31px;
+  line-height: 1;
 }
 
 .em-state-copy {
@@ -1802,4 +1815,202 @@
     grid-column: 2;
     margin-top: -6px;
   }
+}
+
+
+/* =================================
+   GAME ARENA NAVIGATION CARD
+================================= */
+
+.em-game-arena-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  overflow: hidden;
+  margin-top: 22px;
+  padding: 30px 38px;
+  border: 1px solid #dfd0ff;
+  border-radius: 22px;
+  background: linear-gradient(
+    110deg,
+    #f5eaff,
+    #fff0fa 55%,
+    #eaf2ff
+  );
+}
+
+.em-arena-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.em-arena-tag {
+  color: #9944e9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.em-arena-content h2 {
+  margin: 12px 0;
+  color: #282044;
+  font-size: clamp(23px, 3vw, 32px);
+}
+
+.em-arena-content h2 span {
+  color: #9849e9;
+}
+
+.em-arena-content p {
+  max-width: 530px;
+  margin-bottom: 20px;
+  color: #686080;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.em-arena-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: linear-gradient(105deg, #df35c5, #9145ed, #4789ff);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 7px 18px rgba(145, 69, 237, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.em-arena-button:hover {
+  transform: translateY(-3px);
+}
+
+.em-arena-button span {
+  font-size: 19px;
+}
+
+.em-arena-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d94de9, #7555ed);
+  box-shadow: 0 10px 35px rgba(137, 76, 231, 0.25);
+}
+
+.em-arena-visual > span {
+  position: relative;
+  z-index: 2;
+  font-size: 70px;
+}
+
+.em-arena-glow {
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(155, 90, 240, 0.3);
+  border-radius: 50%;
+}
+
+/* Dark mode */
+[data-theme="dark"] .em-game-arena-cta {
+  background: linear-gradient(
+    110deg,
+    #211b3d,
+    #29203f 55%,
+    #172c49
+  );
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+[data-theme="dark"] .em-arena-content h2 {
+  color: #f1edff;
+}
+
+[data-theme="dark"] .em-arena-content h2 span {
+  color: #c59aff;
+}
+
+[data-theme="dark"] .em-arena-content p {
+  color: #b9c2df;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .em-game-arena-cta {
+    padding: 24px 20px;
+  }
+
+  .em-arena-visual {
+    width: 85px;
+    height: 85px;
+  }
+
+  .em-arena-visual > span {
+    font-size: 42px;
+  }
+}
+
+/* Total Games Played - Compact Stats Card */
+.em-dashboard-stats {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.em-stat-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid rgba(139, 124, 255, 0.28);
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 124, 255, 0.12),
+    rgba(77, 226, 197, 0.06)
+  );
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.em-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 124, 255, 0.55);
+}
+
+.em-stat-card > span {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(139, 124, 255, 0.16);
+  font-size: 25px;
+}
+
+.em-stat-card p {
+  margin: 0 0 5px;
+  font-size: 15px;
+  color: var(--text-secondary, #aeb8d0);
+}
+
+.em-stat-card h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary, #ffffff);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }

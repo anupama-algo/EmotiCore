@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import './FocusFlow.css';
 import EmotionMonitor from '../components/EmotionMonitor';
-
+import { saveGameSession } from '../services/gameService';
 const rounds = [
   { target: '⭐', name: 'stars' },
   { target: '🔵', name: 'blue circles' },
@@ -139,11 +139,32 @@ function FocusFlow() {
       } catch (error) {
         console.error('Unable to save Focus Flow attempt:', error);
       }
-      setAttempts(updatedAttempts);
-      setCurrentAttempt(attempt);
-      setGameComplete(true);
-      setIsPaused(false);
-      return;
+   setAttempts(updatedAttempts);
+
+// Show final results
+setCurrentAttempt(attempt);
+setGameComplete(true);
+setIsPaused(false);
+setRoundComplete(false);
+
+// Save completed game session to Supabase
+saveGameSession({
+  gameName: 'Focus Flow',
+  score: finalScore,
+  duration: completedDuration
+})
+  .then(({ error }) => {
+    if (error) {
+      console.error('Failed to save game session:', error.message);
+    } else {
+      console.log('FocusFlow session saved to Supabase!');
+    }
+  })
+  .catch((error) => {
+    console.error('Game session error:', error.message);
+  });
+
+return;
     }
 
     startRound(currentRound + 1);

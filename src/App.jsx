@@ -19,6 +19,7 @@ import SettingsPage from './pages/SettingsPage';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import ColorHarmony from './pages/ColorHarmony.jsx';
 import MemoryMatrix from './pages/MemoryMatrix.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
 
 function MainLayout() {
   return (
@@ -54,6 +55,7 @@ function App() {
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="/color-harmony" element={<ColorHarmony />} />
               <Route path="/memory-matrix" element={<MemoryMatrix />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
             </Route>
           </Route>
         </Routes>

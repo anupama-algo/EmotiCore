@@ -4,6 +4,8 @@ import { useTheme } from '../context/ThemeContext';
 import { useEffect, useState } from 'react';
 import './SettingsPage.css';
 import EmotionMonitor from '../components/EmotionMonitor';
+import { signOut } from '../services/authService';
+import { supabase } from '../lib/supabaseClient';
 function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -11,13 +13,8 @@ function SettingsPage() {
   const [activeSection, setActiveSection] = useState('Profile');
 
   // Read the currently logged-in user from the active browser session.
-  const [currentUser, setCurrentUser] = useState(() => {
-    try {
-      return JSON.parse(sessionStorage.getItem('emoticoreCurrentUser') || localStorage.getItem('emoticoreRememberedUser') || 'null');
-    } catch {
-      return null;
-    }
-  });
+const [currentUser, setCurrentUser] = useState(null);
+const [authLoading, setAuthLoading] = useState(true);
 
   // Load this user's details from the registered users list.
   const [profile, setProfile] = useState(() => {
@@ -63,11 +60,21 @@ function SettingsPage() {
   const [passwordMessage, setPasswordMessage] = useState('');
 
   // Settings should only be accessible while a user is logged in.
-  useEffect(() => {
-    if (!currentUser) {
+useEffect(() => {
+  const checkUser = async () => {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error || !data.user) {
       navigate('/auth', { replace: true });
+    } else {
+      setCurrentUser(data.user);
     }
-  }, [currentUser, navigate]);
+
+    setAuthLoading(false);
+  };
+
+  checkUser();
+}, [navigate]);
 
   const handleSavePreferences = () => {
     if (!currentUser?.id) {
@@ -158,17 +165,31 @@ function SettingsPage() {
     } catch { setPasswordMessage('Unable to change password. Please try again.'); }
   };
 
-  const handleLogout = () => {
+ const handleLogout = async () => {
+  try {
+    const { error } = await signOut();
+
+    if (error) {
+      throw error;
+    }
+
     sessionStorage.removeItem('emoticoreCurrentUser');
     localStorage.removeItem('emoticoreRememberedUser');
+
     setCurrentUser(null);
     setShowLogoutModal(false);
-    navigate('/auth', { replace: true });
-  };
 
-  if (!currentUser) {
-    return null;
+    navigate('/auth', { replace: true });
+
+  } catch (error) {
+    console.error('Logout error:', error);
+    alert('Unable to log out. Please try again.');
   }
+};
+
+ if (authLoading || !currentUser) {
+  return null;
+}
 
   return (
     <main className={`settings-page theme-${theme}`}>

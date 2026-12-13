@@ -544,6 +544,76 @@
   margin-bottom: 12px;
 }
 
-.settings-page .account-details strong {
-  color: #1f1f1f !important;
+
+/* =================================
+   THEME-BASED FORM TEXT VISIBILITY
+================================= */
+
+/* Dark mode */
+.settings-page:not(.theme-light) .settings-form input {
+  color: #f4f3ff;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  caret-color: #c4b5fd;
+}
+
+.settings-page:not(.theme-light) .settings-form input::placeholder {
+  color: #aaa7c5;
+  opacity: 1;
+}
+
+.settings-page:not(.theme-light) .account-details strong {
+  color: #f4f3ff;
+}
+
+.settings-page:not(.theme-light) .account-details span {
+  color: #aaa7c5;
+}
+
+.settings-page:not(.theme-light) .settings-select {
+  background: #202039;
+  color: #ffffff;
+  border-color: #514879;
+}
+
+/* Light mode */
+.settings-page.theme-light .settings-form input {
+  color: #24213a;
+  background: #ffffff;
+  border-color: #dedbed;
+  caret-color: #7655d9;
+}
+
+.settings-page.theme-light .settings-form input::placeholder {
+  color: #85809d;
+  opacity: 1;
+}
+
+.settings-page.theme-light .account-details strong {
+  color: #24213a;
+}
+
+.settings-page.theme-light .account-details span {
+  color: #77738f;
+}
+
+.settings-page.theme-light .settings-select {
+  background: #ffffff;
+  color: #24213a;
+  border-color: #dedbed;
+}
+
+/* Focus state */
+.settings-page .settings-form input:focus {
+  border-color: #8b7cff;
+  box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.15);
+}
+
+/* Browser autofill text visibility */
+.settings-page:not(.theme-light) .settings-form input:-webkit-autofill {
+  -webkit-text-fill-color: #f4f3ff;
+}
+
+.settings-page.theme-light .settings-form input:-webkit-autofill {
+  -webkit-text-fill-color: #24213a;
 }

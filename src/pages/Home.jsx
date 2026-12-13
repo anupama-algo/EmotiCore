@@ -3,8 +3,8 @@ import "./Home.css";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
-
-
+import ThemeToggle from "../components/ThemeToggle";
+import { supabase } from "../lib/supabaseClient";
 const features = [
   {
     icon: "◎",
@@ -110,39 +110,36 @@ const stats = [
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme } = useTheme();
-  const location = useLocation();
+ const [currentUser, setCurrentUser] = useState(null);
 
-  const [rememberedUser, setRememberedUser] = useState(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem("emoticoreRememberedUser") || "null"
-      );
-    } catch {
-      return null;
+useEffect(() => {
+  let mounted = true;
+
+  // Get existing Supabase session
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      console.error("Navbar session error:", error);
+    }
+
+    if (mounted) {
+      setCurrentUser(data?.session?.user ?? null);
     }
   });
 
-  useEffect(() => {
-    const syncRememberedUser = () => {
-      try {
-        setRememberedUser(
-          JSON.parse(
-            localStorage.getItem("emoticoreRememberedUser") || "null"
-          )
-        );
-      } catch {
-        setRememberedUser(null);
-      }
-    };
+  // Listen for login/logout events
+  const {
+    data: { subscription },
+  } = supabase.auth.onAuthStateChange((_event, session) => {
+    if (mounted) {
+      setCurrentUser(session?.user ?? null);
+    }
+  });
 
-    syncRememberedUser();
-    window.addEventListener("storage", syncRememberedUser);
-
-    return () => {
-      window.removeEventListener("storage", syncRememberedUser);
-    };
-  }, []);
+  return () => {
+    mounted = false;
+    subscription.unsubscribe();
+  };
+}, []);
 
   return (
     <header className="navbar">
@@ -178,54 +175,33 @@ export function Navbar() {
       </nav>
 
       <div className="nav-actions">
-        {location.pathname === "/auth" ? (
-          <>
-            {rememberedUser && (
-              <Link
-                to="/dashboard"
-                className="button gradient-button nav-cta"
-              >
-                Continue to Dashboard
-              </Link>
-            )}
+  {currentUser ? (
+    <>
+      <Link
+        to="/dashboard"
+        className="button gradient-button nav-cta"
+      >
+        Continue to Dashboard
+      </Link>
+      <ThemeToggle />
+    </>
+  ) : (
+    <>
+      <Link to="/auth?mode=login" className="login-btn">
+        Login
+      </Link>
 
-            <button
-              className={`theme-toggle ${theme}`}
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            >
-              <span className="toggle-icon sun">☀️</span>
-              <span className="toggle-icon moon">🌙</span>
-              <span className="toggle-thumb" />
-            </button>
-          </>
-        ) : (
-          <>
-            <Link to="/auth?mode=login" className="login-btn">
-              Login
-            </Link>
+      <ThemeToggle />
 
-            <button
-              className={`theme-toggle ${theme}`}
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            >
-              <span className="toggle-icon sun">☀️</span>
-              <span className="toggle-icon moon">🌙</span>
-              <span className="toggle-thumb" />
-            </button>
-
-            <Link
-              to="/auth?mode=signup"
-              className="button gradient-button nav-cta"
-            >
-              Get Started
-            </Link>
-          </>
-        )}
-      </div>
+      <Link
+        to="/auth?mode=signup"
+        className="button gradient-button nav-cta"
+      >
+        Get Started
+      </Link>
+    </>
+  )}
+</div>
     </header>
   );
 }
