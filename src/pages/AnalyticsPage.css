@@ -1,8 +1,30 @@
+/*
+  EMOTICORE â€” ANALYTICS PAGE STYLESHEET
+
+  FILE GUIDE
+  1. Analytics page foundation and theme variables
+  2. Navbar, brand, navigation links and controls
+  3. Hero heading and shared panel surfaces
+  4. Overview headings, period selector and statistic cards
+  5. Trend charts: line chart and bar chart
+  6. Details: scatter chart, played games and best game
+  7. AI insights and bottom call-to-action
+  8. Responsive breakpoints
+  9. Additional navbar refinements and final overrides
+
+  IMPORTANT
+  - Original CSS rules, declarations, values and order are preserved.
+  - Repeated rules/blocks are intentionally retained. Later CSS rules can
+    override earlier ones through the CSS cascade.
+  - Comments are explanatory only and do not change the page styling.
+*/
+
 
 /* =========================================
    EMOTICORE - ANALYTICS PAGE
 ========================================= */
 
+/* Main page wrapper and reusable Analytics theme variables. */
 .analytics-page {
   --accent: #a855f7;
   --pink: #ec4899;
@@ -43,6 +65,7 @@
 
 /* DARK THEME */
 
+/* Dark theme: replace shared colors and page background. */
 .analytics-page.theme-dark {
   --text: #f5f1ff;
   --muted: #b1accb;
@@ -59,6 +82,7 @@
    NAVBAR
 ========================================= */
 
+/* Main navigation container with translucent glass styling. */
 .analytics-navbar {
   width: 100%;
   max-width: 1600px;
@@ -78,6 +102,7 @@
   backdrop-filter: blur(18px);
 }
 
+/* Brand name and logo group in the navbar. */
 .analytics-brand {
   display: flex;
   align-items: center;
@@ -118,6 +143,7 @@
   color: #c026d3;
 }
 
+/* Horizontal navigation links and active-page indicator. */
 .analytics-nav-links {
   display: flex;
   align-items: center;
@@ -151,6 +177,7 @@
   background: #e52bb1;
 }
 
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   display: flex;
   align-items: center;
@@ -189,6 +216,7 @@
    HERO
 ========================================= */
 
+/* Introductory heading and description at the top of Analytics. */
 .analytics-hero {
   max-width: 900px;
   margin: 0 auto 30px;
@@ -233,8 +261,10 @@
    COMMON PANELS
 ========================================= */
 
+/* Shared glass panel styling and centered content width. */
 .analytics-overview,
 .analytics-panel,
+/* Container for insight cards and AI-related labels. */
 .analytics-insights {
   border: 1px solid var(--border);
   border-radius: 24px;
@@ -243,10 +273,12 @@
   backdrop-filter: blur(15px);
 }
 
+/* Shared glass panel styling and centered content width. */
 .analytics-overview,
 .analytics-trends-grid,
 .analytics-details-grid,
 .analytics-insights,
+/* Gradient call-to-action banner at the bottom of the page. */
 .analytics-bottom-cta {
   width: 100%;
   max-width: 1500px;
@@ -263,6 +295,7 @@
    SECTION HEADINGS
 ========================================= */
 
+/* Reusable heading layout for overview and chart panels. */
 .analytics-card-heading,
 .analytics-panel-heading {
   display: flex;
@@ -304,6 +337,7 @@
   line-height: 1.5;
 }
 
+/* Time-range selector for analytics data. */
 .analytics-periods {
   margin-left: auto;
   display: flex;
@@ -335,12 +369,14 @@
    OVERVIEW STAT CARDS
 ========================================= */
 
+/* Grid that holds the overview statistic cards. */
 .analytics-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 17px;
 }
 
+/* Individual statistic card layout and hover behavior. */
 .analytics-stat-card {
   min-width: 0;
   min-height: 120px;
@@ -375,7 +411,8 @@
   background: linear-gradient(135deg, rgba(213, 255, 240, .8), rgba(240, 255, 250, .65));
 }
 
-.theme-dark .analytics-stat-card {
+.theme-dark /* Individual statistic card layout and hover behavior. */
+.analytics-stat-card {
   background: rgba(255, 255, 255, .055);
 }
 
@@ -415,6 +452,7 @@
    TRENDS GRID
 ========================================= */
 
+/* Side-by-side chart layout for trend visualizations. */
 .analytics-trends-grid {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
@@ -446,6 +484,7 @@
 
 /* LINE CHART */
 
+/* Line chart frame, plot area and axis-label positioning. */
 .line-chart {
   position: relative;
   height: 245px;
@@ -513,6 +552,7 @@
 
 /* BAR CHART */
 
+/* Bar chart frame and vertical-axis labels. */
 .bar-chart {
   position: relative;
   height: 245px;
@@ -531,6 +571,7 @@
   font-size: 10px;
 }
 
+/* Bar plot area with grid lines and bottom alignment. */
 .bar-chart-content {
   height: 100%;
   display: flex;
@@ -590,6 +631,7 @@
    DETAILS GRID
 ========================================= */
 
+/* Layout for scatter plot, played games and best game panels. */
 .analytics-details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr .9fr;
@@ -603,12 +645,14 @@
 
 /* SCATTER CHART */
 
+/* Scatter chart frame and axis-label positioning. */
 .scatter-chart {
   position: relative;
   height: 190px;
   padding: 5px 12px 28px 36px;
 }
 
+/* Plot surface with horizontal and vertical grid lines. */
 .scatter-plot {
   position: relative;
   width: 100%;
@@ -695,12 +739,14 @@
 
 /* MOST PLAYED GAMES */
 
+/* Vertical list of most-played games. */
 .played-games-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+/* One row in the most-played games list. */
 .played-game-item {
   min-width: 0;
   padding: 9px;
@@ -712,7 +758,8 @@
   background: rgba(255, 255, 255, .3);
 }
 
-.theme-dark .played-game-item {
+.theme-dark /* One row in the most-played games list. */
+.played-game-item {
   background: rgba(255, 255, 255, .04);
 }
 
@@ -781,6 +828,7 @@
 
 /* BEST GAME */
 
+/* Heading row for the best-performing game panel. */
 .best-game-heading {
   display: flex;
   align-items: center;
@@ -809,6 +857,7 @@
   white-space: nowrap;
 }
 
+/* Main best-game illustration and description row. */
 .best-game-main {
   display: flex;
   align-items: center;
@@ -841,6 +890,7 @@
   line-height: 1.6;
 }
 
+/* Three compact statistics for the best game. */
 .best-game-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -877,6 +927,7 @@
    AI INSIGHTS
 ========================================= */
 
+/* Container for insight cards and AI-related labels. */
 .analytics-insights {
   padding: 21px;
   margin-bottom: 26px;
@@ -894,12 +945,14 @@
   white-space: nowrap;
 }
 
+/* Two-column layout for insight content. */
 .insights-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 17px;
 }
 
+/* Individual insight content panel. */
 .insight-box {
   padding: 17px;
   border: 1px solid var(--border);
@@ -907,7 +960,8 @@
   background: rgba(235, 222, 255, .25);
 }
 
-.theme-dark .insight-box {
+.theme-dark /* Individual insight content panel. */
+.insight-box {
   background: rgba(255, 255, 255, .04);
 }
 
@@ -950,6 +1004,7 @@
    BOTTOM CTA
 ========================================= */
 
+/* Gradient call-to-action banner at the bottom of the page. */
 .analytics-bottom-cta {
   min-height: 105px;
   padding: 22px 28px;
@@ -998,6 +1053,7 @@
   transform: translateY(-2px);
 }
 
+/* Small note displayed beneath the bottom CTA. */
 .analytics-demo-note {
   margin: 18px auto 0;
   color: var(--muted);
@@ -1009,18 +1065,22 @@
    RESPONSIVE DESIGN
 ========================================= */
 
+/* Responsive adjustments for medium desktop/tablet widths. */
 @media (max-width: 1200px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     flex-wrap: wrap;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     order: 3;
     flex: 1 0 100%;
     justify-content: center;
   }
 
-  .analytics-details-grid {
+  /* Layout for scatter plot, played games and best game panels. */
+.analytics-details-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1029,12 +1089,15 @@
   }
 }
 
+/* Tablet layout: stack trend panels and reduce grid columns. */
 @media (max-width: 850px) {
-  .analytics-trends-grid {
+  /* Side-by-side chart layout for trend visualizations. */
+.analytics-trends-grid {
     grid-template-columns: 1fr;
   }
 
-  .analytics-stats-grid {
+  /* Grid that holds the overview statistic cards. */
+.analytics-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1042,11 +1105,13 @@
     flex-wrap: wrap;
   }
 
-  .analytics-periods {
+  /* Time-range selector for analytics data. */
+.analytics-periods {
     margin-left: auto;
   }
 
-  .analytics-bottom-cta {
+  /* Gradient call-to-action banner at the bottom of the page. */
+.analytics-bottom-cta {
     flex-wrap: wrap;
   }
 
@@ -1055,12 +1120,15 @@
   }
 }
 
+/* Mobile layout: compact navbar, cards, charts and CTA. */
 @media (max-width: 600px) {
-  .analytics-page {
+  /* Main page wrapper and reusable Analytics theme variables. */
+.analytics-page {
     padding: 10px 12px 25px;
   }
 
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     padding: 12px;
     gap: 12px;
     border-radius: 17px;
@@ -1080,7 +1148,8 @@
     font-size: 8px;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     justify-content: flex-start;
     overflow-x: auto;
     gap: 19px;
@@ -1091,7 +1160,8 @@
     font-size: 11px;
   }
 
-  .analytics-nav-actions {
+  /* Right-side navbar controls such as settings and theme toggle. */
+.analytics-nav-actions {
     margin-left: auto;
   }
 
@@ -1099,7 +1169,8 @@
     display: none;
   }
 
-  .analytics-hero {
+  /* Introductory heading and description at the top of Analytics. */
+.analytics-hero {
     margin-bottom: 24px;
   }
 
@@ -1116,18 +1187,22 @@
     display: none;
   }
 
-  .analytics-overview,
+  /* Shared glass panel styling and centered content width. */
+.analytics-overview,
   .analytics-panel,
-  .analytics-insights {
+  /* Container for insight cards and AI-related labels. */
+.analytics-insights {
     padding: 15px;
     border-radius: 18px;
   }
 
-  .analytics-stats-grid {
+  /* Grid that holds the overview statistic cards. */
+.analytics-stats-grid {
     gap: 10px;
   }
 
-  .analytics-stat-card {
+  /* Individual statistic card layout and hover behavior. */
+.analytics-stat-card {
     min-height: 110px;
     padding: 11px;
   }
@@ -1160,7 +1235,8 @@
     font-size: 10px;
   }
 
-  .analytics-periods {
+  /* Time-range selector for analytics data. */
+.analytics-periods {
     width: 100%;
     justify-content: space-between;
     margin-left: 0;
@@ -1180,11 +1256,13 @@
   }
 
   .line-chart,
-  .bar-chart {
+  /* Bar chart frame and vertical-axis labels. */
+.bar-chart {
     height: 220px;
   }
 
-  .analytics-details-grid {
+  /* Layout for scatter plot, played games and best game panels. */
+.analytics-details-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1192,7 +1270,8 @@
     grid-column: auto;
   }
 
-  .insights-grid {
+  /* Two-column layout for insight content. */
+.insights-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1200,7 +1279,8 @@
     margin-left: 0;
   }
 
-  .analytics-bottom-cta {
+  /* Gradient call-to-action banner at the bottom of the page. */
+.analytics-bottom-cta {
     padding: 22px 17px;
     gap: 13px;
   }
@@ -1222,6 +1302,7 @@
 
 /* Analytics Navbar - Match Dashboard Navbar */
 
+/* Main navigation container with translucent glass styling. */
 .analytics-navbar {
   min-height: 95px;
   padding: 12px 30px;
@@ -1245,6 +1326,7 @@
   font-size: 12px;
 }
 
+/* Horizontal navigation links and active-page indicator. */
 .analytics-nav-links {
   flex: 1;
   gap: 8px;
@@ -1265,6 +1347,7 @@
   display: none;
 }
 
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   gap: 12px;
 }
@@ -1306,19 +1389,24 @@
   box-shadow: 0 2px 8px rgba(100, 50, 200, .3);
 }
 
+/* Responsive adjustments for medium desktop/tablet widths. */
 @media (max-width: 1200px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     flex-wrap: wrap;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     order: 3;
     flex: 1 0 100%;
   }
 }
 
+/* Mobile layout: compact navbar, cards, charts and CTA. */
 @media (max-width: 600px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     padding: 12px;
   }
 
@@ -1354,6 +1442,7 @@
 
 /* FIX: Analytics Navbar Alignment */
 
+/* Main navigation container with translucent glass styling. */
 .analytics-navbar {
   width: 100%;
   max-width: 1500px;
@@ -1368,6 +1457,7 @@
 }
 
 /* Brand */
+/* Brand name and logo group in the navbar. */
 .analytics-brand {
   flex: 0 0 auto;
   gap: 10px;
@@ -1379,6 +1469,7 @@
 }
 
 /* Navigation */
+/* Horizontal navigation links and active-page indicator. */
 .analytics-nav-links {
   flex: 1 1 auto;
   min-width: 0;
@@ -1396,6 +1487,7 @@
 }
 
 /* Right controls */
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   flex: 0 0 auto;
   display: flex;
@@ -1428,25 +1520,31 @@
 }
 
 /* Smaller screens */
+/* Navbar layout adjustment for narrower desktop/tablet screens. */
 @media (max-width: 1150px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     flex-wrap: wrap;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     order: 3;
     flex: 1 0 100%;
     justify-content: flex-start;
     overflow-x: auto;
   }
 
-  .analytics-nav-actions {
+  /* Right-side navbar controls such as settings and theme toggle. */
+.analytics-nav-actions {
     margin-left: auto;
   }
 }
 
+/* Mobile layout: compact navbar, cards, charts and CTA. */
 @media (max-width: 600px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     padding: 12px;
     gap: 10px;
   }
@@ -1462,6 +1560,7 @@
   }
 }
 
+/* Button used to reveal additional insight content. */
 .read-insights-btn {
   margin-top: 12px;
   padding: 8px 14px;
@@ -1477,10 +1576,12 @@
   opacity: 0.85;
 }
 
+/* Spacing for the extra insights area. */
 .extra-insights {
   margin-top: 10px;
 }
 
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   display: flex;
   align-items: center;
@@ -1501,10 +1602,13 @@
 }
 
 
+/* REPEATED ANALYTICS STYLESHEET BLOCK: retained as provided. */
+
 /* =========================================
    EMOTICORE - ANALYTICS PAGE
 ========================================= */
 
+/* Main page wrapper and reusable Analytics theme variables. */
 .analytics-page {
   --accent: #a855f7;
   --pink: #ec4899;
@@ -1545,6 +1649,7 @@
 
 /* DARK THEME */
 
+/* Dark theme: replace shared colors and page background. */
 .analytics-page.theme-dark {
   --text: #f5f1ff;
   --muted: #b1accb;
@@ -1561,6 +1666,7 @@
    NAVBAR
 ========================================= */
 
+/* Main navigation container with translucent glass styling. */
 .analytics-navbar {
   width: 100%;
   max-width: 1600px;
@@ -1580,6 +1686,7 @@
   backdrop-filter: blur(18px);
 }
 
+/* Brand name and logo group in the navbar. */
 .analytics-brand {
   display: flex;
   align-items: center;
@@ -1620,6 +1727,7 @@
   color: #c026d3;
 }
 
+/* Horizontal navigation links and active-page indicator. */
 .analytics-nav-links {
   display: flex;
   align-items: center;
@@ -1653,6 +1761,7 @@
   background: #e52bb1;
 }
 
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   display: flex;
   align-items: center;
@@ -1691,6 +1800,7 @@
    HERO
 ========================================= */
 
+/* Introductory heading and description at the top of Analytics. */
 .analytics-hero {
   max-width: 900px;
   margin: 0 auto 30px;
@@ -1735,8 +1845,10 @@
    COMMON PANELS
 ========================================= */
 
+/* Shared glass panel styling and centered content width. */
 .analytics-overview,
 .analytics-panel,
+/* Container for insight cards and AI-related labels. */
 .analytics-insights {
   border: 1px solid var(--border);
   border-radius: 24px;
@@ -1745,10 +1857,12 @@
   backdrop-filter: blur(15px);
 }
 
+/* Shared glass panel styling and centered content width. */
 .analytics-overview,
 .analytics-trends-grid,
 .analytics-details-grid,
 .analytics-insights,
+/* Gradient call-to-action banner at the bottom of the page. */
 .analytics-bottom-cta {
   width: 100%;
   max-width: 1500px;
@@ -1765,6 +1879,7 @@
    SECTION HEADINGS
 ========================================= */
 
+/* Reusable heading layout for overview and chart panels. */
 .analytics-card-heading,
 .analytics-panel-heading {
   display: flex;
@@ -1806,6 +1921,7 @@
   line-height: 1.5;
 }
 
+/* Time-range selector for analytics data. */
 .analytics-periods {
   margin-left: auto;
   display: flex;
@@ -1837,12 +1953,14 @@
    OVERVIEW STAT CARDS
 ========================================= */
 
+/* Grid that holds the overview statistic cards. */
 .analytics-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 17px;
 }
 
+/* Individual statistic card layout and hover behavior. */
 .analytics-stat-card {
   min-width: 0;
   min-height: 120px;
@@ -1877,7 +1995,8 @@
   background: linear-gradient(135deg, rgba(213, 255, 240, .8), rgba(240, 255, 250, .65));
 }
 
-.theme-dark .analytics-stat-card {
+.theme-dark /* Individual statistic card layout and hover behavior. */
+.analytics-stat-card {
   background: rgba(255, 255, 255, .055);
 }
 
@@ -1917,6 +2036,7 @@
    TRENDS GRID
 ========================================= */
 
+/* Side-by-side chart layout for trend visualizations. */
 .analytics-trends-grid {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
@@ -1948,6 +2068,7 @@
 
 /* LINE CHART */
 
+/* Line chart frame, plot area and axis-label positioning. */
 .line-chart {
   position: relative;
   height: 245px;
@@ -2015,6 +2136,7 @@
 
 /* BAR CHART */
 
+/* Bar chart frame and vertical-axis labels. */
 .bar-chart {
   position: relative;
   height: 245px;
@@ -2033,6 +2155,7 @@
   font-size: 10px;
 }
 
+/* Bar plot area with grid lines and bottom alignment. */
 .bar-chart-content {
   height: 100%;
   display: flex;
@@ -2092,6 +2215,7 @@
    DETAILS GRID
 ========================================= */
 
+/* Layout for scatter plot, played games and best game panels. */
 .analytics-details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr .9fr;
@@ -2105,12 +2229,14 @@
 
 /* SCATTER CHART */
 
+/* Scatter chart frame and axis-label positioning. */
 .scatter-chart {
   position: relative;
   height: 190px;
   padding: 5px 12px 28px 36px;
 }
 
+/* Plot surface with horizontal and vertical grid lines. */
 .scatter-plot {
   position: relative;
   width: 100%;
@@ -2197,12 +2323,14 @@
 
 /* MOST PLAYED GAMES */
 
+/* Vertical list of most-played games. */
 .played-games-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+/* One row in the most-played games list. */
 .played-game-item {
   min-width: 0;
   padding: 9px;
@@ -2214,7 +2342,8 @@
   background: rgba(255, 255, 255, .3);
 }
 
-.theme-dark .played-game-item {
+.theme-dark /* One row in the most-played games list. */
+.played-game-item {
   background: rgba(255, 255, 255, .04);
 }
 
@@ -2283,6 +2412,7 @@
 
 /* BEST GAME */
 
+/* Heading row for the best-performing game panel. */
 .best-game-heading {
   display: flex;
   align-items: center;
@@ -2311,6 +2441,7 @@
   white-space: nowrap;
 }
 
+/* Main best-game illustration and description row. */
 .best-game-main {
   display: flex;
   align-items: center;
@@ -2343,6 +2474,7 @@
   line-height: 1.6;
 }
 
+/* Three compact statistics for the best game. */
 .best-game-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2379,6 +2511,7 @@
    AI INSIGHTS
 ========================================= */
 
+/* Container for insight cards and AI-related labels. */
 .analytics-insights {
   padding: 21px;
   margin-bottom: 26px;
@@ -2396,12 +2529,14 @@
   white-space: nowrap;
 }
 
+/* Two-column layout for insight content. */
 .insights-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 17px;
 }
 
+/* Individual insight content panel. */
 .insight-box {
   padding: 17px;
   border: 1px solid var(--border);
@@ -2409,7 +2544,8 @@
   background: rgba(235, 222, 255, .25);
 }
 
-.theme-dark .insight-box {
+.theme-dark /* Individual insight content panel. */
+.insight-box {
   background: rgba(255, 255, 255, .04);
 }
 
@@ -2452,6 +2588,7 @@
    BOTTOM CTA
 ========================================= */
 
+/* Gradient call-to-action banner at the bottom of the page. */
 .analytics-bottom-cta {
   min-height: 105px;
   padding: 22px 28px;
@@ -2500,6 +2637,7 @@
   transform: translateY(-2px);
 }
 
+/* Small note displayed beneath the bottom CTA. */
 .analytics-demo-note {
   margin: 18px auto 0;
   color: var(--muted);
@@ -2511,18 +2649,22 @@
    RESPONSIVE DESIGN
 ========================================= */
 
+/* Responsive adjustments for medium desktop/tablet widths. */
 @media (max-width: 1200px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     flex-wrap: wrap;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     order: 3;
     flex: 1 0 100%;
     justify-content: center;
   }
 
-  .analytics-details-grid {
+  /* Layout for scatter plot, played games and best game panels. */
+.analytics-details-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2531,12 +2673,15 @@
   }
 }
 
+/* Tablet layout: stack trend panels and reduce grid columns. */
 @media (max-width: 850px) {
-  .analytics-trends-grid {
+  /* Side-by-side chart layout for trend visualizations. */
+.analytics-trends-grid {
     grid-template-columns: 1fr;
   }
 
-  .analytics-stats-grid {
+  /* Grid that holds the overview statistic cards. */
+.analytics-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2544,11 +2689,13 @@
     flex-wrap: wrap;
   }
 
-  .analytics-periods {
+  /* Time-range selector for analytics data. */
+.analytics-periods {
     margin-left: auto;
   }
 
-  .analytics-bottom-cta {
+  /* Gradient call-to-action banner at the bottom of the page. */
+.analytics-bottom-cta {
     flex-wrap: wrap;
   }
 
@@ -2557,12 +2704,15 @@
   }
 }
 
+/* Mobile layout: compact navbar, cards, charts and CTA. */
 @media (max-width: 600px) {
-  .analytics-page {
+  /* Main page wrapper and reusable Analytics theme variables. */
+.analytics-page {
     padding: 10px 12px 25px;
   }
 
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     padding: 12px;
     gap: 12px;
     border-radius: 17px;
@@ -2582,7 +2732,8 @@
     font-size: 8px;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     justify-content: flex-start;
     overflow-x: auto;
     gap: 19px;
@@ -2593,7 +2744,8 @@
     font-size: 11px;
   }
 
-  .analytics-nav-actions {
+  /* Right-side navbar controls such as settings and theme toggle. */
+.analytics-nav-actions {
     margin-left: auto;
   }
 
@@ -2601,7 +2753,8 @@
     display: none;
   }
 
-  .analytics-hero {
+  /* Introductory heading and description at the top of Analytics. */
+.analytics-hero {
     margin-bottom: 24px;
   }
 
@@ -2618,18 +2771,22 @@
     display: none;
   }
 
-  .analytics-overview,
+  /* Shared glass panel styling and centered content width. */
+.analytics-overview,
   .analytics-panel,
-  .analytics-insights {
+  /* Container for insight cards and AI-related labels. */
+.analytics-insights {
     padding: 15px;
     border-radius: 18px;
   }
 
-  .analytics-stats-grid {
+  /* Grid that holds the overview statistic cards. */
+.analytics-stats-grid {
     gap: 10px;
   }
 
-  .analytics-stat-card {
+  /* Individual statistic card layout and hover behavior. */
+.analytics-stat-card {
     min-height: 110px;
     padding: 11px;
   }
@@ -2662,7 +2819,8 @@
     font-size: 10px;
   }
 
-  .analytics-periods {
+  /* Time-range selector for analytics data. */
+.analytics-periods {
     width: 100%;
     justify-content: space-between;
     margin-left: 0;
@@ -2682,11 +2840,13 @@
   }
 
   .line-chart,
-  .bar-chart {
+  /* Bar chart frame and vertical-axis labels. */
+.bar-chart {
     height: 220px;
   }
 
-  .analytics-details-grid {
+  /* Layout for scatter plot, played games and best game panels. */
+.analytics-details-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2694,7 +2854,8 @@
     grid-column: auto;
   }
 
-  .insights-grid {
+  /* Two-column layout for insight content. */
+.insights-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2702,7 +2863,8 @@
     margin-left: 0;
   }
 
-  .analytics-bottom-cta {
+  /* Gradient call-to-action banner at the bottom of the page. */
+.analytics-bottom-cta {
     padding: 22px 17px;
     gap: 13px;
   }
@@ -2724,6 +2886,7 @@
 
 /* Analytics Navbar - Match Dashboard Navbar */
 
+/* Main navigation container with translucent glass styling. */
 .analytics-navbar {
   min-height: 95px;
   padding: 12px 30px;
@@ -2747,6 +2910,7 @@
   font-size: 12px;
 }
 
+/* Horizontal navigation links and active-page indicator. */
 .analytics-nav-links {
   flex: 1;
   gap: 8px;
@@ -2767,6 +2931,7 @@
   display: none;
 }
 
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   gap: 12px;
 }
@@ -2808,19 +2973,24 @@
   box-shadow: 0 2px 8px rgba(100, 50, 200, .3);
 }
 
+/* Responsive adjustments for medium desktop/tablet widths. */
 @media (max-width: 1200px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     flex-wrap: wrap;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     order: 3;
     flex: 1 0 100%;
   }
 }
 
+/* Mobile layout: compact navbar, cards, charts and CTA. */
 @media (max-width: 600px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     padding: 12px;
   }
 
@@ -2856,6 +3026,7 @@
 
 /* FIX: Analytics Navbar Alignment */
 
+/* Main navigation container with translucent glass styling. */
 .analytics-navbar {
   width: 100%;
   max-width: 1500px;
@@ -2870,6 +3041,7 @@
 }
 
 /* Brand */
+/* Brand name and logo group in the navbar. */
 .analytics-brand {
   flex: 0 0 auto;
   gap: 10px;
@@ -2881,6 +3053,7 @@
 }
 
 /* Navigation */
+/* Horizontal navigation links and active-page indicator. */
 .analytics-nav-links {
   flex: 1 1 auto;
   min-width: 0;
@@ -2898,6 +3071,7 @@
 }
 
 /* Right controls */
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   flex: 0 0 auto;
   display: flex;
@@ -2930,25 +3104,31 @@
 }
 
 /* Smaller screens */
+/* Navbar layout adjustment for narrower desktop/tablet screens. */
 @media (max-width: 1150px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     flex-wrap: wrap;
   }
 
-  .analytics-nav-links {
+  /* Horizontal navigation links and active-page indicator. */
+.analytics-nav-links {
     order: 3;
     flex: 1 0 100%;
     justify-content: flex-start;
     overflow-x: auto;
   }
 
-  .analytics-nav-actions {
+  /* Right-side navbar controls such as settings and theme toggle. */
+.analytics-nav-actions {
     margin-left: auto;
   }
 }
 
+/* Mobile layout: compact navbar, cards, charts and CTA. */
 @media (max-width: 600px) {
-  .analytics-navbar {
+  /* Main navigation container with translucent glass styling. */
+.analytics-navbar {
     padding: 12px;
     gap: 10px;
   }
@@ -2964,6 +3144,7 @@
   }
 }
 
+/* Button used to reveal additional insight content. */
 .read-insights-btn {
   margin-top: 12px;
   padding: 8px 14px;
@@ -2979,10 +3160,12 @@
   opacity: 0.85;
 }
 
+/* Spacing for the extra insights area. */
 .extra-insights {
   margin-top: 10px;
 }
 
+/* Right-side navbar controls such as settings and theme toggle. */
 .analytics-nav-actions {
   display: flex;
   align-items: center;

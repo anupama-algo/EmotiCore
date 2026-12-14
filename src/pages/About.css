@@ -1,5 +1,8 @@
 
-/* ABOUT PAGE */
+/* =========================================
+   ABOUT PAGE
+   Main wrapper and overall page appearance
+========================================= */
 
 .about-page {
   min-height: 100vh;
@@ -14,7 +17,11 @@
   color: #f4f5ff;
 }
 
-/* HERO SECTION */
+
+/* =========================================
+   HERO SECTION
+   Main introduction and heading of About page
+========================================= */
 
 .about-hero {
   min-height: 68vh;
@@ -25,11 +32,15 @@
   position: relative;
 }
 
+/* Keeps hero content above decorative backgrounds */
+
 .about-hero-content {
   max-width: 850px;
   position: relative;
   z-index: 1;
 }
+
+/* Small introductory label above the heading */
 
 .about-eyebrow {
   display: inline-block;
@@ -40,6 +51,8 @@
   letter-spacing: 3px;
 }
 
+/* Main About page heading */
+
 .about-hero h1 {
   max-width: 800px;
   margin: 0;
@@ -48,6 +61,8 @@
   line-height: 1.08;
   letter-spacing: -3px;
 }
+
+/* Gradient-colored text inside the hero heading */
 
 .about-hero h1 span {
   display: block;
@@ -62,6 +77,8 @@
   color: transparent;
 }
 
+/* Supporting introduction below the heading */
+
 .about-hero p {
   max-width: 560px;
   margin-top: 28px;
@@ -70,7 +87,11 @@
   line-height: 1.8;
 }
 
-/* RESPONSIVE */
+
+/* =========================================
+   HERO RESPONSIVE STYLES
+   Adjustments for mobile screens
+========================================= */
 
 @media (max-width: 600px) {
   .about-hero {
@@ -88,7 +109,10 @@
 }
 
 
-/* OUR STORY SECTION */
+/* =========================================
+   OUR STORY SECTION
+   Two-column layout with text and visual panel
+========================================= */
 
 .about-story {
   display: grid;
@@ -98,6 +122,8 @@
   padding: 70px 9%;
 }
 
+/* Story section heading */
+
 .story-content h2 {
   margin: 0 0 25px;
   font-size: clamp(38px, 5vw, 58px);
@@ -105,10 +131,14 @@
   letter-spacing: -2px;
 }
 
+/* Highlighted heading text */
+
 .story-content h2 span {
   display: block;
   color: #a78bfa;
 }
+
+/* Story description paragraphs */
 
 .story-content p {
   color: #aab5d2;
@@ -116,6 +146,8 @@
   line-height: 1.9;
   margin-bottom: 18px;
 }
+
+/* Visual panel on the right side of the story section */
 
 .story-visual {
   min-height: 340px;
@@ -133,6 +165,8 @@
   );
 }
 
+/* Blurred decorative glow behind story content */
+
 .story-visual-glow {
   position: absolute;
   width: 240px;
@@ -143,11 +177,15 @@
   opacity: 0.35;
 }
 
+/* Content placed above the decorative glow */
+
 .story-visual-content {
   position: relative;
   z-index: 1;
   text-align: center;
 }
+
+/* Small label inside the visual panel */
 
 .story-visual-content span {
   color: #a99aff;
@@ -155,11 +193,16 @@
   letter-spacing: 3px;
 }
 
+/* Main text inside the visual panel */
+
 .story-visual-content h3 {
   margin: 15px 0;
   font-size: 38px;
   color: #f4f5ff;
 }
+
+
+/* Story section responsive layout */
 
 @media (max-width: 750px) {
   .about-story {
@@ -174,18 +217,25 @@
 }
 
 
-/* OUR MISSION SECTION */
+/* =========================================
+   OUR MISSION SECTION
+   Mission introduction and three mission cards
+========================================= */
 
 .about-mission {
   padding: 100px 9%;
   background: rgba(18, 25, 49, 0.48);
 }
 
+/* Centered heading container */
+
 .mission-heading {
   max-width: 720px;
   margin: 0 auto 55px;
   text-align: center;
 }
+
+/* Main mission heading */
 
 .mission-heading h2 {
   margin: 0;
@@ -194,10 +244,14 @@
   letter-spacing: -2px;
 }
 
+/* Highlighted text in mission heading */
+
 .mission-heading h2 span {
   display: block;
   color: #a78bfa;
 }
+
+/* Mission introduction paragraph */
 
 .mission-heading p {
   margin-top: 20px;
@@ -205,11 +259,15 @@
   line-height: 1.8;
 }
 
+/* Three-column grid for mission cards */
+
 .mission-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
+
+/* Individual mission card styling */
 
 .mission-card {
   padding: 32px 26px;
@@ -219,10 +277,14 @@
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
+/* Lift card and highlight border on hover */
+
 .mission-card:hover {
   transform: translateY(-7px);
   border-color: rgba(167, 139, 250, 0.55);
 }
+
+/* Icon container inside mission cards */
 
 .mission-icon {
   display: inline-grid;
@@ -235,11 +297,15 @@
   font-size: 25px;
 }
 
+/* Mission card heading */
+
 .mission-card h3 {
   margin: 24px 0 12px;
   color: #f4f5ff;
   font-size: 19px;
 }
+
+/* Mission card description */
 
 .mission-card p {
   margin: 0;
@@ -247,6 +313,9 @@
   font-size: 13px;
   line-height: 1.8;
 }
+
+
+/* Mission section responsive layout */
 
 @media (max-width: 750px) {
   .mission-cards {
@@ -258,7 +327,11 @@
   }
 }
 
-/* OUR VISION SECTION */
+
+/* =========================================
+   OUR VISION SECTION
+   Centered vision statement with gradient background
+========================================= */
 
 .about-vision {
   position: relative;
@@ -280,6 +353,8 @@
   border-bottom: 1px solid rgba(167, 139, 250, 0.12);
 }
 
+/* Keeps vision content above background effects */
+
 .vision-content {
   max-width: 850px;
   margin: 0 auto;
@@ -287,12 +362,16 @@
   z-index: 1;
 }
 
+/* Main vision heading */
+
 .vision-content h2 {
   margin: 0;
   font-size: clamp(40px, 6vw, 70px);
   line-height: 1.15;
   letter-spacing: -2px;
 }
+
+/* Gradient-highlighted heading text */
 
 .vision-content h2 span {
   display: block;
@@ -307,6 +386,8 @@
   color: transparent;
 }
 
+/* Vision description */
+
 .vision-content p {
   max-width: 650px;
   margin: 25px auto 35px;
@@ -315,12 +396,16 @@
   line-height: 1.9;
 }
 
+/* Container for vision highlight labels */
+
 .vision-highlight {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 15px;
 }
+
+/* Individual vision highlight labels */
 
 .vision-highlight span {
   padding: 12px 18px;
@@ -333,6 +418,9 @@
   letter-spacing: 1.5px;
 }
 
+
+/* Vision section mobile adjustments */
+
 @media (max-width: 600px) {
   .about-vision {
     padding: 80px 7%;
@@ -340,7 +428,10 @@
 }
 
 
-/* FINAL CTA SECTION */
+/* =========================================
+   FINAL CTA SECTION
+   Encourages visitors to continue to the application
+========================================= */
 
 .about-cta {
   position: relative;
@@ -356,6 +447,8 @@
     #080d20;
 }
 
+/* Main CTA heading */
+
 .about-cta h2 {
   max-width: 850px;
   margin: 15px auto;
@@ -364,10 +457,14 @@
   letter-spacing: -2px;
 }
 
+/* Highlighted text in CTA heading */
+
 .about-cta h2 span {
   display: block;
   color: #a78bfa;
 }
+
+/* CTA supporting description */
 
 .about-cta p {
   max-width: 570px;
@@ -376,6 +473,8 @@
   font-size: 15px;
   line-height: 1.8;
 }
+
+/* CTA navigation link styled as a button */
 
 .about-cta-button {
   display: inline-flex;
@@ -391,10 +490,15 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* CTA button hover animation */
+
 .about-cta-button:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 30px rgba(139, 124, 255, 0.3);
 }
+
+
+/* CTA responsive spacing */
 
 @media (max-width: 600px) {
   .about-cta {
@@ -402,7 +506,13 @@
   }
 }
 
-/* LIGHT THEME */
+
+/* =========================================
+   LIGHT THEME
+   Overrides dark theme colors when light mode is active
+========================================= */
+
+/* Main About page background and text color */
 
 [data-theme="light"] .about-page {
   background:
@@ -411,6 +521,8 @@
   color: #20294e;
 }
 
+/* Text color for major About page sections */
+
 [data-theme="light"] .about-story,
 [data-theme="light"] .about-mission,
 [data-theme="light"] .about-intelligence,
@@ -418,6 +530,8 @@
 [data-theme="light"] .about-cta {
   color: #20294e;
 }
+
+/* Supporting paragraph colors in light theme */
 
 [data-theme="light"] .story-content p,
 [data-theme="light"] .mission-heading p,
@@ -429,11 +543,15 @@
   color: #687493;
 }
 
+/* Light card surfaces and borders */
+
 [data-theme="light"] .mission-card,
 [data-theme="light"] .intelligence-card {
   background: rgba(255, 255, 255, 0.75);
   border-color: rgba(139, 124, 255, 0.2);
 }
+
+/* Dark text colors for card headings and story visual */
 
 [data-theme="light"] .mission-card h3,
 [data-theme="light"] .intelligence-card h3,
@@ -441,11 +559,19 @@
   color: #20294e;
 }
 
-/* LIGHT MODE SECTION BACKGROUNDS */
+
+/* =========================================
+   LIGHT MODE SECTION BACKGROUNDS
+   Background refinements for individual sections
+========================================= */
+
+/* Mission section light background */
 
 [data-theme="light"] .about-mission {
   background: rgba(255, 255, 255, 0.55);
 }
+
+/* Vision section light gradient */
 
 [data-theme="light"] .about-vision {
   background:
@@ -454,11 +580,15 @@
   border-color: rgba(139, 124, 255, 0.15);
 }
 
+/* CTA section light background */
+
 [data-theme="light"] .about-cta {
   background:
     radial-gradient(ellipse at center, rgba(139, 124, 255, 0.13), transparent 65%),
     #f7f8ff;
 }
+
+/* Story visual panel light background */
 
 [data-theme="light"] .story-visual {
   background: linear-gradient(
@@ -468,6 +598,8 @@
   );
 }
 
+/* Main headings in light theme */
+
 [data-theme="light"] .about-hero h1,
 [data-theme="light"] .story-content h2,
 [data-theme="light"] .mission-heading h2,
@@ -475,4 +607,3 @@
 [data-theme="light"] .about-cta h2 {
   color: #20294e;
 }
-

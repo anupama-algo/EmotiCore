@@ -1,5 +1,24 @@
+/*
+ * AUTH.CSS â€” STYLES FOR THE EMOTICORE AUTHENTICATION PAGE
+ *
+ * File guide:
+ * 1. Font and theme variables
+ * 2. Base auth-page styles and navbar
+ * 3. Main two-column layout and intro illustration
+ * 4. Login/sign-up form and supporting cards
+ * 5. Testimonial and footer
+ * 6. Responsive layouts
+ * 7. Layout/visibility fixes and illustration image
+ * 8. Dark-theme styling
+ * 9. Password validation and field-level error states
+ *
+ * The original CSS rules are kept in their original order.
+ * Later rules intentionally remain later because CSS cascade order matters.
+ */
+
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* Shared color tokens used throughout the authentication page. */
 
 :root {
   --auth-pink: #f72585;
@@ -10,10 +29,12 @@
   --auth-border: #e5e2ff;
 }
 
+/* Apply predictable box sizing to every element on the page. */
 * {
   box-sizing: border-box;
 }
 
+/* Page wrapper: sets the minimum screen height, typography and soft gradient background. */
 .auth-page {
   min-height: 100vh;
   overflow: hidden;
@@ -40,6 +61,7 @@
   text-decoration: none;
 }
 
+/* NAVBAR: brand, navigation links and the back/create account actions. */
 /* NAVBAR */
 
 .auth-navbar {
@@ -136,6 +158,7 @@
   font-size: 20px;
 }
 
+/* MAIN LAYOUT: positions the intro, form, feature cards and testimonial areas. */
 /* MAIN LAYOUT */
 
 .auth-main {
@@ -202,6 +225,7 @@
   background: linear-gradient(100deg, #fff0f8, #f0edff);
 }
 
+/* GAMING ILLUSTRATION: CSS-built decorative brain, orbit and controller artwork. */
 /* GAMING ILLUSTRATION */
 
 .auth-illustration {
@@ -379,6 +403,7 @@
   transform: translateX(-50%);
 }
 
+/* LOGIN / SIGN-UP CARD: form surface, tabs, inputs, buttons and social sign-in buttons. */
 /* LOGIN / SIGN-UP CARD */
 
 .auth-form-column {
@@ -649,6 +674,7 @@
   color: #111827;
 }
 
+/* FEATURE CARD: small feature highlights shown below the intro/form row. */
 /* FEATURE CARD */
 
 .auth-journey-card {
@@ -716,6 +742,7 @@
   line-height: 1.7;
 }
 
+/* SECURITY CARD: security message, icon and supporting badges. */
 /* SECURITY CARD */
 
 .auth-security-card {
@@ -770,6 +797,7 @@
   background: #eef0ff;
 }
 
+/* TESTIMONIAL: testimonial banner, avatar, pagination dots and community avatars. */
 /* TESTIMONIAL */
 
 .auth-testimonial-wrap {
@@ -866,6 +894,7 @@
   line-height: 1.5;
 }
 
+/* FOOTER: brand details, navigation columns, newsletter and copyright row. */
 /* FOOTER */
 
 .auth-footer {
@@ -988,6 +1017,7 @@
   color: #f3318e;
 }
 
+/* RESPONSIVE LAYOUTS: progressively adapt the page for tablet and mobile widths. */
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {
@@ -1228,7 +1258,8 @@
   }
 }
 
-/* AUTH PAGE FIXES — append at the end of Auth.css */
+/* FOLLOW-UP FIXES: additional sizing, text visibility, focus and grid safeguards. */
+/* AUTH PAGE FIXES â€” append at the end of Auth.css */
 
 .auth-page {
   width: 100%;
@@ -1318,6 +1349,7 @@
   }
 }
 
+/* IMAGE-BASED ILLUSTRATION: styles for the replacement image version of the artwork. */
 /* Reference gaming illustration */
 
 .auth-page .auth-illustration-image {
@@ -1352,8 +1384,9 @@
 }
 
 
+/* DARK MODE: page background, navigation, cards, text and footer surfaces. */
 /* ==============================
-   AUTH PAGE — DARK MODE
+   AUTH PAGE â€” DARK MODE
 ============================== */
 
 [data-theme="dark"] .auth-page {
@@ -1408,7 +1441,7 @@
 }
 
 /* ==============================
-   AUTH — DARK INPUT FIELDS
+   AUTH â€” DARK INPUT FIELDS
 ============================== */
 
 [data-theme="dark"] .auth-input-wrap {
@@ -1440,7 +1473,7 @@
 }
 
 /* ==============================
-   AUTH — DARK SOCIAL BUTTONS
+   AUTH â€” DARK SOCIAL BUTTONS
 ============================== */
 
 [data-theme="dark"] .auth-social-buttons button {
@@ -1461,7 +1494,7 @@
 }
 
 /* ==============================
-   AUTH — DARK TESTIMONIAL
+   AUTH â€” DARK TESTIMONIAL
 ============================== */
 
 [data-theme="dark"] .auth-testimonial-banner {
@@ -1505,7 +1538,7 @@
 }
 
 /* ==============================
-   AUTH — DARK FEATURE ICONS
+   AUTH â€” DARK FEATURE ICONS
 ============================== */
 
 [data-theme="dark"] .auth-feature-icon.blue {
@@ -1539,7 +1572,7 @@
 }
 
 /* ==============================
-   AUTH — DARK SECURITY CARD
+   AUTH â€” DARK SECURITY CARD
 ============================== */
 
 [data-theme="dark"] .auth-security-card {
@@ -1563,7 +1596,7 @@
 }
 
 /* ==============================
-   AUTH — DARK ILLUSTRATION GLOW
+   AUTH â€” DARK ILLUSTRATION GLOW
 ============================== */
 
 [data-theme="dark"] .auth-illustration {
@@ -1590,7 +1623,7 @@
 }
 
 /* ==============================
-   AUTH — DARK FORM TABS & HEADINGS
+   AUTH â€” DARK FORM TABS & HEADINGS
 ============================== */
 
 [data-theme="dark"] .auth-tabs {
@@ -1623,7 +1656,7 @@
 
 
 /* ==============================
-   AUTH — DARK FORM SECONDARY TEXT
+   AUTH â€” DARK FORM SECONDARY TEXT
 ============================== */
 
 [data-theme="dark"] .auth-form-options {
@@ -1655,7 +1688,7 @@
 }
 
 /* ==============================
-   AUTH — DARK NAVIGATION & BADGE
+   AUTH â€” DARK NAVIGATION & BADGE
 ============================== */
 
 [data-theme="dark"] .auth-ai-badge {
@@ -1686,7 +1719,7 @@
 }
 
 /* ==============================
-   AUTH — DARK NEWSLETTER
+   AUTH â€” DARK NEWSLETTER
 ============================== */
 
 [data-theme="dark"] .auth-footer-newsletter input {
@@ -1711,7 +1744,7 @@
 }
 
 /* ==============================
-   AUTH — DARK FOOTER DETAILS
+   AUTH â€” DARK FOOTER DETAILS
 ============================== */
 
 [data-theme="dark"] .auth-footer-column h4 {
@@ -1752,7 +1785,7 @@
 }
 
 /* ==============================
-   AUTH — DARK BUTTON POLISH
+   AUTH â€” DARK BUTTON POLISH
 ============================== */
 
 [data-theme="dark"] .auth-submit-button {
@@ -1843,8 +1876,9 @@
 }
 
 
+/* PASSWORD VALIDATION: checklist, strength bar, match feedback and message states. */
 /* =========================================
-   SIGN UP — PASSWORD VALIDATION
+   SIGN UP â€” PASSWORD VALIDATION
 ========================================= */
 
 .auth-password-rules {
@@ -1986,7 +2020,8 @@
   }
 }
 
-/* AUTH PAGE — INPUT AND BUTTON VISIBILITY FIX */
+/* FINAL VISIBILITY OVERRIDES: input text, autofill, buttons and desktop layout. */
+/* AUTH PAGE â€” INPUT AND BUTTON VISIBILITY FIX */
 
 .auth-page {
   color-scheme: light;
@@ -2078,6 +2113,7 @@
 }
 
 
+/* FIELD VALIDATION: error labels, invalid input borders and success/error feedback. */
 /* Field-level validation styles */
 
 .auth-field-group {

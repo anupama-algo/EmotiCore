@@ -1,41 +1,63 @@
+
+/* =====================================================
+   1. GLOBAL DESIGN VARIABLES (LIGHT THEME)
+   -----------------------------------------------------
+   These variables store reusable colors, fonts and
+   shadows used throughout the EmotiCore application.
+===================================================== */
+
 :root {
+  /* Text colors */
   --text: #6b6375;
   --text-h: #08060d;
+
+  /* Background and border colors */
   --bg: #fff;
   --border: #e5e4e7;
+
+  /* Code and accent colors */
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
+  /* Social element background */
+  --social-bg: rgba(244, 243, 236, 0.5);
+
+  /* Default shadow effect */
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  /* Font families */
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
+  /* Default typography and browser rendering */
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  /* Reduce default font size on smaller screens */
   @media (max-width: 1024px) {
     font-size: 16px;
   }
 }
 
-[data-theme="dark"] {
-    --bg: #0b1020;
-  --text: #b8c2dc;
-  --text-h: #f4f6ff;
-  /* remaining variables */
-}
+
+/* =====================================================
+   2. GLOBAL BODY STYLES
+   -----------------------------------------------------
+   Defines the basic appearance of the webpage body.
+===================================================== */
 
 body {
   margin: 0;
@@ -44,18 +66,38 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+
+/* =====================================================
+   3. MAIN APPLICATION LAYOUT
+   -----------------------------------------------------
+   #root is the HTML element where the React application
+   is rendered. These styles control its overall layout.
+===================================================== */
+
 #root {
   width: 1126px;
   max-width: 100%;
+  min-height: 100svh;
+
   margin: 0 auto;
   text-align: center;
+
   border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
+
+/* =====================================================
+   4. GLOBAL TYPOGRAPHY
+   -----------------------------------------------------
+   Common heading, paragraph and code styles used
+   throughout the application.
+===================================================== */
+
+/* Shared heading styles */
 h1,
 h2 {
   font-family: var(--heading);
@@ -63,28 +105,36 @@ h2 {
   color: var(--text-h);
 }
 
+/* Main heading */
 h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
   margin: 32px 0;
+
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
   }
 }
+
+/* Secondary heading */
 h2 {
   font-size: 24px;
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
+
   @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
+
+/* Remove default paragraph margin */
 p {
   margin: 0;
 }
 
+/* Shared styles for inline code and counter elements */
 code,
 .counter {
   font-family: var(--mono);
@@ -93,6 +143,7 @@ code,
   color: var(--text-h);
 }
 
+/* Individual code element styling */
 code {
   font-size: 15px;
   line-height: 135%;
@@ -100,6 +151,15 @@ code {
   background: var(--code-bg);
 }
 
+
+/* =====================================================
+   5. HOME PAGE HERO ARTWORK
+   -----------------------------------------------------
+   Controls the hero illustration area and gamer image
+   displayed on the Home page.
+===================================================== */
+
+/* Main container for hero artwork */
 .hero-art {
   min-height: 350px;
   display: flex;
@@ -110,12 +170,14 @@ code {
   overflow: visible;
 }
 
+/* Decorative circular gradient behind the image */
 .hero-art::before {
   content: "";
   position: absolute;
   width: 85%;
   aspect-ratio: 1;
   border-radius: 50%;
+
   background: radial-gradient(
     circle,
     #dff5ff 0%,
@@ -123,12 +185,15 @@ code {
     #fce8ff 68%,
     transparent 74%
   );
+
   box-shadow:
     0 0 35px #8acfff55,
     inset 0 0 25px #ffffff;
+
   z-index: -1;
 }
 
+/* Gamer illustration displayed inside the hero section */
 .gamer-image {
   display: block;
   width: 100%;
@@ -141,6 +206,13 @@ code {
   mix-blend-mode: multiply;
 }
 
+
+/* =====================================================
+   6. RESPONSIVE HERO SECTION
+   -----------------------------------------------------
+   Adjusts hero artwork dimensions for mobile screens.
+===================================================== */
+
 @media (max-width: 650px) {
   .hero-art {
     min-height: 280px;
@@ -151,35 +223,54 @@ code {
   }
 }
 
-/* ==========================================
-   EMOTICORE - PREMIUM DARK THEME
-========================================== */
+
+/* =====================================================
+   7. DARK THEME DESIGN VARIABLES
+   -----------------------------------------------------
+   Overrides the default light theme variables when
+   data-theme="dark" is applied to the document.
+===================================================== */
 
 [data-theme="dark"] {
+  /* Dark theme text and background colors */
   --bg: #0b1020;
   --text: #b8c2dc;
   --text-h: #f4f6ff;
 
+  /* Dark theme borders and code background */
   --border: rgba(148, 163, 255, 0.16);
   --code-bg: #171e32;
 
+  /* Dark theme accent colors */
   --accent: #c45aff;
   --accent-bg: rgba(196, 90, 255, 0.14);
   --accent-border: rgba(196, 90, 255, 0.45);
 
+  /* Social element background */
   --social-bg: rgba(255, 255, 255, 0.04);
 
+  /* Surface colors for dark UI elements */
   --surface: rgba(24, 31, 52, 0.72);
   --surface-hover: rgba(34, 43, 68, 0.82);
 
+  /* Dark theme shadow */
   --shadow:
     0 10px 35px rgba(0, 0, 0, 0.28),
     0 0 30px rgba(100, 120, 255, 0.05);
 
+  /* Tell the browser to use dark native UI controls */
   color-scheme: dark;
 }
 
-/* Dark background glow */
+
+/* =====================================================
+   8. DARK THEME VISUAL STYLES
+   -----------------------------------------------------
+   Additional visual effects applied when dark mode
+   is active.
+===================================================== */
+
+/* Dark background with blue and purple gradient glows */
 [data-theme="dark"] body {
   background:
     radial-gradient(
@@ -198,13 +289,13 @@ code {
   transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* Main application container */
+/* Main application container in dark mode */
 [data-theme="dark"] #root {
   background: transparent;
   border-color: rgba(148, 163, 255, 0.08);
 }
 
-/* Headings */
+/* Heading colors in dark mode */
 [data-theme="dark"] h1,
 [data-theme="dark"] h2,
 [data-theme="dark"] h3,
@@ -212,12 +303,19 @@ code {
   color: var(--text-h);
 }
 
-/* Text */
+/* Paragraph text colors in dark mode */
 [data-theme="dark"] p {
   color: var(--text);
 }
 
-/* Smooth theme transitions */
+
+/* =====================================================
+   9. SMOOTH THEME TRANSITIONS
+   -----------------------------------------------------
+   Adds smooth visual transitions when switching
+   between light and dark themes.
+===================================================== */
+
 [data-theme="dark"] *,
 [data-theme="light"] * {
   transition:

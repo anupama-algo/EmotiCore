@@ -1,4 +1,8 @@
 
+ /* ==========================================
+    1. BASE SETTINGS PAGE
+ ========================================== */
+
 .settings-page {
   min-height: 100vh;
   padding: 0 6%;
@@ -7,7 +11,11 @@
   transition: background 0.3s, color 0.3s;
 }
 
-/* Navbar */
+
+/* ==========================================
+   2. NAVBAR
+========================================== */
+
 .settings-navbar {
   min-height: 85px;
   display: flex;
@@ -17,6 +25,7 @@
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
+/* Brand logo and text */
 .settings-brand {
   display: flex;
   align-items: center;
@@ -46,6 +55,7 @@
   color: #aaa7c5;
 }
 
+/* Navigation links */
 .settings-nav-links {
   display: flex;
   align-items: center;
@@ -64,6 +74,7 @@
   color: #a78bfa;
 }
 
+/* Theme toggle button */
 .settings-theme-toggle {
   border: 1px solid rgba(255,255,255,0.12);
   background: rgba(255,255,255,0.06);
@@ -74,7 +85,11 @@
   font-size: 17px;
 }
 
-/* Hero */
+
+/* ==========================================
+   3. HERO SECTION
+========================================== */
+
 .settings-hero {
   text-align: center;
   padding: 65px 15px 45px;
@@ -101,7 +116,11 @@
   font-size: 14px;
 }
 
-/* Main Layout */
+
+/* ==========================================
+   4. MAIN SETTINGS LAYOUT
+========================================== */
+
 .settings-content {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -111,7 +130,11 @@
   align-items: start;
 }
 
-/* Sidebar */
+
+/* ==========================================
+   5. SETTINGS SIDEBAR
+========================================== */
+
 .settings-sidebar {
   padding: 14px;
   border: 1px solid rgba(255,255,255,0.09);
@@ -140,7 +163,11 @@
   background: rgba(139,124,255,0.15);
 }
 
-/* Settings Panel */
+
+/* ==========================================
+   6. MAIN SETTINGS PANEL
+========================================== */
+
 .settings-main {
   padding: 30px;
   border: 1px solid rgba(255,255,255,0.09);
@@ -160,7 +187,11 @@
   margin-bottom: 28px;
 }
 
-/* Profile Card */
+
+/* ==========================================
+   7. PROFILE CARD
+========================================== */
+
 .settings-profile-card {
   display: flex;
   align-items: center;
@@ -172,6 +203,7 @@
   background: rgba(139,124,255,0.06);
 }
 
+/* Profile avatar */
 .settings-avatar {
   width: 65px;
   height: 65px;
@@ -202,7 +234,11 @@
   padding: 0;
 }
 
-/* Form */
+
+/* ==========================================
+   8. SETTINGS FORM
+========================================== */
+
 .settings-form {
   display: grid;
   gap: 20px;
@@ -216,6 +252,7 @@
   font-weight: 600;
 }
 
+/* Form input fields */
 .settings-form input {
   width: 100%;
   box-sizing: border-box;
@@ -228,6 +265,7 @@
   font-size: 13px;
 }
 
+/* Input focus effect */
 .settings-form input:focus {
   border-color: #8b7cff;
   box-shadow: 0 0 0 3px rgba(139,124,255,0.12);
@@ -237,6 +275,7 @@
   color: #77748f;
 }
 
+/* Save button */
 .settings-save-btn {
   justify-self: start;
   padding: 12px 24px;
@@ -252,7 +291,11 @@
   opacity: 0.88;
 }
 
-/* Light Theme */
+
+/* ==========================================
+   9. LIGHT THEME
+========================================== */
+
 .settings-page.theme-light {
   background: #f5f4ff;
   color: #24213a;
@@ -262,6 +305,7 @@
   border-color: rgba(30,25,70,0.12);
 }
 
+/* Muted text colors */
 .theme-light .settings-brand small,
 .theme-light .settings-hero p,
 .theme-light .settings-main > p,
@@ -269,6 +313,7 @@
   color: #77738f;
 }
 
+/* Navigation links */
 .theme-light .settings-nav-links a {
   color: #66617d;
 }
@@ -278,12 +323,14 @@
   color: #7655d9;
 }
 
+/* Sidebar and main panel */
 .theme-light .settings-sidebar,
 .theme-light .settings-main {
   background: rgba(255,255,255,0.75);
   border-color: rgba(50,40,100,0.1);
 }
 
+/* Sidebar buttons */
 .theme-light .settings-sidebar button {
   color: #66617d;
 }
@@ -294,29 +341,39 @@
   background: rgba(139,124,255,0.12);
 }
 
+/* Form labels */
 .theme-light .settings-form label {
   color: #393451;
 }
 
+/* Form inputs */
 .theme-light .settings-form input {
   background: white;
   color: #24213a;
   border-color: #dedbed;
 }
 
+/* Profile card */
 .theme-light .settings-profile-card {
   background: #f1edff;
   border-color: #e4def7;
 }
 
+/* Theme toggle */
 .theme-light .settings-theme-toggle {
   background: white;
   color: #24213a;
   border-color: #dedbed;
 }
 
-/* Responsive */
+
+/* ==========================================
+   10. RESPONSIVE DESIGN
+========================================== */
+
+/* Tablet and smaller screens */
 @media (max-width: 900px) {
+
   .settings-navbar {
     flex-wrap: wrap;
     padding: 15px 0;
@@ -330,10 +387,12 @@
     gap: 15px;
   }
 
+  /* Sidebar moves above the main panel */
   .settings-content {
     grid-template-columns: 1fr;
   }
 
+  /* Sidebar buttons appear in columns */
   .settings-sidebar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -341,7 +400,10 @@
   }
 }
 
+
+/* Mobile screens */
 @media (max-width: 550px) {
+
   .settings-page {
     padding: 0 4%;
   }
@@ -362,11 +424,22 @@
     align-items: flex-start;
   }
 }
+
+
+/* ==========================================
+   11. SUCCESS MESSAGE
+========================================== */
+
 .settings-success-message {
   color: #4de2c5 !important;
   font-size: 13px;
   margin-top: 5px;
 }
+
+
+/* ==========================================
+   12. SETTINGS OPTION CARDS
+========================================== */
 
 .settings-option-card {
   display: flex;
@@ -397,6 +470,11 @@
   text-decoration: none;
 }
 
+
+/* ==========================================
+   13. SETTINGS SELECT DROPDOWN
+========================================== */
+
 .settings-select {
   padding: 10px;
   border-radius: 8px;
@@ -405,11 +483,10 @@
   border: 1px solid #514879;
 }
 
-.settings-success-message {
-  color: #4de2c5 !important;
-  font-size: 13px;
-  margin-top: 5px;
-}
+
+/* ==========================================
+   14. ACCOUNT INFORMATION
+========================================== */
 
 .account-info-card {
   display: block;
@@ -439,6 +516,12 @@
   overflow-wrap: anywhere;
 }
 
+
+/* ==========================================
+   15. LOGOUT CONFIRMATION MODAL
+========================================== */
+
+/* Dark overlay behind the modal */
 .logout-modal-overlay {
   position: fixed;
   inset: 0;
@@ -450,6 +533,7 @@
   z-index: 9999;
 }
 
+/* Modal container */
 .logout-modal {
   width: 90%;
   max-width: 420px;
@@ -470,6 +554,7 @@
   margin-bottom: 25px;
 }
 
+/* Modal action buttons */
 .logout-modal-actions {
   display: flex;
   justify-content: center;
@@ -483,19 +568,25 @@
   font-weight: 600;
 }
 
+/* Cancel logout */
 .logout-cancel-btn {
   background: transparent;
   color: #c4b5fd;
   border: 1px solid #8b7cff;
 }
 
+/* Confirm logout */
 .logout-confirm-btn {
   background: linear-gradient(135deg, #8b7cff, #b04cff);
   color: white;
   border: none;
 }
 
-/* Game Preferences Save Button */
+
+/* ==========================================
+   16. GAME PREFERENCES SAVE BUTTON
+========================================== */
+
 .game-preferences-save-btn {
   display: block;
   min-width: 150px;
@@ -503,31 +594,43 @@
   padding: 12px 24px;
 }
 
-/* Success message */
+
+/* ==========================================
+   17. SUCCESS MESSAGE - ADDITIONAL STYLING
+========================================== */
+
 .settings-success-message {
   text-align: right;
   margin-top: 12px;
   color: #4de2c5;
 }
 
+
+/* Additional positioning for game preferences button */
 .game-preferences-save-btn {
   margin-top: 15px !important;
   position: relative;
   top: 10px;
 }
 
-/* Compact Camera Preview */
+
+/* ==========================================
+   18. COMPACT CAMERA PREVIEW
+========================================== */
+
 .settings-camera-preview {
   max-width: 520px;
   margin: 20px auto;
   padding: 16px;
 }
 
+/* EmotionMonitor container inside settings */
 .settings-camera-preview .emotion-monitor {
   max-width: 100%;
   padding: 14px;
 }
 
+/* Camera video dimensions */
 .settings-camera-preview .emotion-monitor video,
 .settings-camera-preview .emotion-monitor .camera-preview {
   height: 200px;
@@ -545,9 +648,9 @@
 }
 
 
-/* =================================
-   THEME-BASED FORM TEXT VISIBILITY
-================================= */
+/* ==========================================
+   19. THEME-BASED FORM TEXT VISIBILITY
+========================================== */
 
 /* Dark mode */
 .settings-page:not(.theme-light) .settings-form input {
@@ -576,6 +679,7 @@
   border-color: #514879;
 }
 
+
 /* Light mode */
 .settings-page.theme-light .settings-form input {
   color: #24213a;
@@ -603,11 +707,13 @@
   border-color: #dedbed;
 }
 
+
 /* Focus state */
 .settings-page .settings-form input:focus {
   border-color: #8b7cff;
   box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.15);
 }
+
 
 /* Browser autofill text visibility */
 .settings-page:not(.theme-light) .settings-form input:-webkit-autofill {

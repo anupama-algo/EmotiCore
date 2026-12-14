@@ -1,6 +1,26 @@
+/*
+  EMOTICORE - HOME PAGE STYLESHEET
+
+  Reading guide:
+  1. Global foundation: fonts, CSS variables, page defaults and app shell.
+  2. Main landing page: navbar, hero content, illustration and emotion feed.
+  3. Content sections: features, emotion engine, statistics, CTA and footer.
+  4. Responsive layouts: tablet, mobile and small-mobile adjustments.
+  5. Theme refinements: dark glass surfaces, dark-mode widgets and controls.
+  6. Final overrides: feature colors, process layout, stats alignment and
+     hero demo button refinements.
+
+  Important:
+  - Existing selectors, declarations, values, ordering and repeated blocks
+    are intentionally preserved.
+  - Repeated CSS blocks can override earlier rules because of the cascade.
+  - Comments explain the purpose of sections; they do not change rendering.
+*/
+
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* Global typography, rendering defaults and reusable theme variables. */
 :root {
   font-family: 'Inter', sans-serif;
   font-synthesis: none;
@@ -21,15 +41,18 @@
   --home-bg: #f8f9ff;
 }
 
+/* Apply border-box sizing so width and height include padding and borders. */
 * {
   box-sizing: border-box;
 }
 
+/* Document-level scrolling behavior. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
 }
 
+/* Base page background, text defaults and global visual atmosphere. */
 body {
   margin: 0;
   min-width: 320px;
@@ -71,10 +94,12 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+/* Root element where the React application is mounted. */
 #root {
   min-height: 100vh;
 }
 
+/* Main wrapper for the Home page content. */
 .app-shell {
   width: min(100% - 32px, 1440px);
   margin: 0 auto;
@@ -86,6 +111,7 @@ a:focus-visible {
 /* NAVBAR */
 
 
+/* Sticky glass-style navigation bar. */
 .navbar {
   min-height: 88px;
   display: flex;
@@ -106,6 +132,7 @@ a:focus-visible {
 
 
 
+/* Brand/logo group in the navigation and footer. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -151,6 +178,7 @@ a:focus-visible {
   font-weight: 700;
 }
 
+/* Navigation link group and its layout. */
 .nav-links {
   display: flex;
   align-items: center;
@@ -185,6 +213,7 @@ a:focus-visible {
   background: linear-gradient(90deg, var(--pink), var(--purple));
 }
 
+/* Shared base style for buttons used across the Home page. */
 .button {
   min-height: 43px;
   display: inline-flex;
@@ -222,6 +251,7 @@ a:focus-visible {
 
 /* HERO */
 
+/* Three-column hero layout: text, illustration and emotion widgets. */
 .hero {
   min-height: 475px;
   display: grid;
@@ -232,6 +262,7 @@ a:focus-visible {
   position: relative;
 }
 
+/* Text content column inside the hero section. */
 .hero-copy {
   min-width: 0;
   position: relative;
@@ -254,6 +285,7 @@ a:focus-visible {
   letter-spacing: 0.15px;
 }
 
+/* Main hero heading typography and responsive sizing. */
 .hero h1 {
   margin: 22px 0 20px;
   font-size: clamp(37px, 4.2vw, 56px);
@@ -283,6 +315,7 @@ a:focus-visible {
   line-height: 1.95;
 }
 
+/* Row of primary and secondary hero actions. */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -359,6 +392,7 @@ a:focus-visible {
 
 /* HERO IMAGE */
 
+/* Center area containing the hero illustration. */
 .hero-art {
   min-width: 0;
   height: 360px;
@@ -368,6 +402,7 @@ a:focus-visible {
   position: relative;
 }
 
+/* Image sizing, fitting and visual shadow. */
 .gamer-image {
   display: block;
   width: 100%;
@@ -380,6 +415,7 @@ a:focus-visible {
   z-index: 1;
 }
 
+/* Shared appearance for decorative floating icons. */
 .floating-icon {
   width: 44px;
   height: 44px;
@@ -417,6 +453,7 @@ a:focus-visible {
 
 /* EMOTION FEED */
 
+/* Right-side stack of emotion feed cards. */
 .hero-widgets {
   min-width: 0;
   display: flex;
@@ -424,6 +461,7 @@ a:focus-visible {
   gap: 16px;
 }
 
+/* Shared translucent glass surface used by hero widgets. */
 .glass-card {
   background: rgba(255, 255, 255, 0.79);
   border: 1px solid rgba(255, 255, 255, 0.98);
@@ -465,6 +503,7 @@ a:focus-visible {
   box-shadow: 0 0 0 3px rgba(195, 66, 164, 0.09);
 }
 
+/* One emotion label, progress track and value row. */
 .emotion-row {
   min-height: 42px;
   display: grid;
@@ -491,6 +530,7 @@ a:focus-visible {
   font-weight: 800;
 }
 
+/* Background track for the emotion percentage bar. */
 .mini-track {
   height: 5px;
   overflow: hidden;
@@ -521,6 +561,7 @@ a:focus-visible {
   background: linear-gradient(90deg, #78ebce, #16c99a);
 }
 
+/* Summary card for the currently highlighted state. */
 .current-state {
   min-height: 110px;
   display: flex;
@@ -568,7 +609,9 @@ a:focus-visible {
 
 /* SECTION HEADINGS */
 
+/* Shared positioning and spacing for feature and engine sections. */
 .features-section,
+/* Emotion engine process section spacing. */
 .engine-section {
   position: relative;
   padding: 26px 42px 20px;
@@ -579,6 +622,7 @@ a:focus-visible {
   border-radius: 48% 48% 0 0 / 5% 5% 0 0;
 }
 
+/* Common centered heading layout for content sections. */
 .section-heading {
   display: flex;
   flex-direction: column;
@@ -605,12 +649,14 @@ a:focus-visible {
 
 /* FEATURE CARDS */
 
+/* Responsive grid containing the feature cards. */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
+/* Surface, spacing and hover transition for each feature card. */
 .feature-card {
   min-width: 0;
   padding: 20px 18px 21px;
@@ -677,6 +723,7 @@ a:focus-visible {
 
 /* EMOTION ENGINE */
 
+/* Emotion engine process section spacing. */
 .engine-section {
   padding-top: 8px;
   padding-bottom: 25px;
@@ -686,12 +733,14 @@ a:focus-visible {
   margin-bottom: 24px;
 }
 
+/* Grid containing the five process steps. */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 15px;
 }
 
+/* Layout for one individual process step. */
 .engine-step {
   min-width: 0;
   display: flex;
@@ -702,6 +751,7 @@ a:focus-visible {
   padding: 0 7px;
 }
 
+/* Circular icon container for an engine step. */
 .step-icon {
   width: 76px;
   height: 76px;
@@ -764,6 +814,7 @@ a:focus-visible {
 
 /* STATS */
 
+/* Horizontal container for the four statistics. */
 .stats-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -777,6 +828,7 @@ a:focus-visible {
   box-shadow: 0 10px 26px rgba(83, 91, 147, 0.045);
 }
 
+/* Layout for one statistic icon and its text. */
 .stat-item {
   min-width: 0;
   display: flex;
@@ -839,6 +891,7 @@ a:focus-visible {
 
 /* CALL TO ACTION */
 
+/* Call-to-action banner layout and gradient surface. */
 .cta-banner {
   min-height: 112px;
   display: grid;
@@ -889,6 +942,7 @@ a:focus-visible {
 
 /* FOOTER */
 
+/* Footer columns, spacing and top divider. */
 .footer {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
@@ -969,12 +1023,15 @@ a:focus-visible {
 
 /* TABLET */
 
+/* Tablet breakpoint: adapt layout for narrower screens. */
 @media (max-width: 1050px) {
+/* Sticky glass-style navigation bar. */
   .navbar {
     gap: 15px;
     padding: 14px 16px;
   }
 
+/* Brand/logo group in the navigation and footer. */
   .brand {
     gap: 8px;
   }
@@ -993,6 +1050,7 @@ a:focus-visible {
     font-size: 8px;
   }
 
+/* Navigation link group and its layout. */
   .nav-links {
     gap: 14px;
   }
@@ -1006,46 +1064,56 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Three-column hero layout: text, illustration and emotion widgets. */
   .hero {
     grid-template-columns: 1fr 0.9fr;
     padding: 38px 25px;
   }
 
+/* Text content column inside the hero section. */
   .hero-copy {
     grid-row: 1;
   }
 
+/* Center area containing the hero illustration. */
   .hero-art {
     grid-column: 2;
     grid-row: 1;
     height: 320px;
   }
 
+/* Right-side stack of emotion feed cards. */
   .hero-widgets {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
+/* Responsive grid containing the feature cards. */
   .feature-grid {
     gap: 12px;
   }
 
+/* Surface, spacing and hover transition for each feature card. */
   .feature-card {
     padding: 17px 14px;
   }
 
+/* Shared positioning and spacing for feature and engine sections. */
   .features-section,
+/* Emotion engine process section spacing. */
   .engine-section {
     padding-right: 25px;
     padding-left: 25px;
   }
 
+/* Horizontal container for the four statistics. */
   .stats-bar {
     margin-right: 25px;
     margin-left: 25px;
   }
 
+/* Layout for one statistic icon and its text. */
   .stat-item {
     gap: 8px;
     padding: 5px 8px;
@@ -1056,6 +1124,7 @@ a:focus-visible {
     height: 42px;
   }
 
+/* Footer columns, spacing and top divider. */
   .footer {
     gap: 20px;
     padding-right: 20px;
@@ -1065,12 +1134,15 @@ a:focus-visible {
 
 /* MOBILE */
 
+/* Mobile breakpoint: stack and resize page sections. */
 @media (max-width: 700px) {
+/* Main wrapper for the Home page content. */
   .app-shell {
     width: min(100% - 20px, 540px);
     padding-top: 8px;
   }
 
+/* Sticky glass-style navigation bar. */
   .navbar {
     min-height: auto;
     flex-wrap: wrap;
@@ -1094,6 +1166,7 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Navigation link group and its layout. */
   .nav-links {
     order: 3;
     width: 100%;
@@ -1113,16 +1186,19 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Three-column hero layout: text, illustration and emotion widgets. */
   .hero {
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 35px 12px 30px;
   }
 
+/* Text content column inside the hero section. */
   .hero-copy {
     grid-row: auto;
   }
 
+/* Main hero heading typography and responsive sizing. */
   .hero h1 {
     margin: 20px 0 15px;
     font-size: clamp(39px, 10vw, 54px);
@@ -1134,6 +1210,7 @@ a:focus-visible {
     font-size: 13px;
   }
 
+/* Row of primary and secondary hero actions. */
   .hero-actions {
     gap: 10px;
     margin-top: 20px;
@@ -1152,6 +1229,7 @@ a:focus-visible {
     font-size: 20px;
   }
 
+/* Center area containing the hero illustration. */
   .hero-art {
     grid-column: auto;
     grid-row: auto;
@@ -1160,6 +1238,7 @@ a:focus-visible {
     max-height: 360px;
   }
 
+/* Image sizing, fitting and visual shadow. */
   .gamer-image {
     width: min(100%, 360px);
     max-height: 330px;
@@ -1173,6 +1252,7 @@ a:focus-visible {
     right: 10%;
   }
 
+/* Right-side stack of emotion feed cards. */
   .hero-widgets {
     grid-column: auto;
     display: flex;
@@ -1183,11 +1263,14 @@ a:focus-visible {
     padding: 17px;
   }
 
+/* One emotion label, progress track and value row. */
   .emotion-row {
     grid-template-columns: 75px minmax(30px, 1fr) 40px;
   }
 
+/* Shared positioning and spacing for feature and engine sections. */
   .features-section,
+/* Emotion engine process section spacing. */
   .engine-section {
     padding: 28px 8px 20px;
   }
@@ -1196,6 +1279,7 @@ a:focus-visible {
     border-radius: 30px;
   }
 
+/* Common centered heading layout for content sections. */
   .section-heading {
     margin-bottom: 22px;
   }
@@ -1204,11 +1288,13 @@ a:focus-visible {
     font-size: 23px;
   }
 
+/* Responsive grid containing the feature cards. */
   .feature-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
+/* Surface, spacing and hover transition for each feature card. */
   .feature-card {
     padding: 16px 13px;
     border-radius: 17px;
@@ -1229,15 +1315,18 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Grid containing the five process steps. */
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 10px;
   }
 
+/* Layout for one individual process step. */
   .engine-step {
     padding: 0 5px;
   }
 
+/* Circular icon container for an engine step. */
   .step-icon {
     width: 65px;
     height: 65px;
@@ -1252,6 +1341,7 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Horizontal container for the four statistics. */
   .stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 0;
@@ -1260,6 +1350,7 @@ a:focus-visible {
     border-radius: 19px;
   }
 
+/* Layout for one statistic icon and its text. */
   .stat-item {
     justify-content: flex-start;
     gap: 9px;
@@ -1288,6 +1379,7 @@ a:focus-visible {
     font-size: 9px;
   }
 
+/* Call-to-action banner layout and gradient surface. */
   .cta-banner {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -1316,6 +1408,7 @@ a:focus-visible {
     max-width: 260px;
   }
 
+/* Footer columns, spacing and top divider. */
   .footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 18px;
@@ -1347,12 +1440,14 @@ a:focus-visible {
 
 /* SMALL MOBILE */
 
+/* Small-mobile breakpoint for compact screens. */
 @media (max-width: 380px) {
   .nav-cta {
     padding: 0 10px;
     font-size: 9px;
   }
 
+/* Main hero heading typography and responsive sizing. */
   .hero h1 {
     font-size: 37px;
   }
@@ -1376,15 +1471,18 @@ a:focus-visible {
     font-size: 8px;
   }
 
+/* One emotion label, progress track and value row. */
   .emotion-row {
     grid-template-columns: 65px minmax(20px, 1fr) 35px;
     gap: 6px;
   }
 
+/* Surface, spacing and hover transition for each feature card. */
   .feature-card {
     padding: 14px 10px;
   }
 
+/* Layout for one statistic icon and its text. */
   .stat-item {
     gap: 6px;
     padding: 5px;
@@ -1400,6 +1498,7 @@ a:focus-visible {
   }
 }
 
+/* Respect the user's reduced-motion accessibility preference. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1442,6 +1541,7 @@ a:focus-visible {
 }
 
 
+/* Global typography, rendering defaults and reusable theme variables. */
 :root {
   font-family: 'Inter', sans-serif;
   font-synthesis: none;
@@ -1462,15 +1562,18 @@ a:focus-visible {
   --home-bg: #f8f9ff;
 }
 
+/* Apply border-box sizing so width and height include padding and borders. */
 * {
   box-sizing: border-box;
 }
 
+/* Document-level scrolling behavior. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
 }
 
+/* Base page background, text defaults and global visual atmosphere. */
 body {
   margin: 0;
   min-width: 320px;
@@ -1501,10 +1604,12 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+/* Root element where the React application is mounted. */
 #root {
   min-height: 100vh;
 }
 
+/* Main wrapper for the Home page content. */
 .app-shell {
   width: min(100% - 32px, 1440px);
   margin: 0 auto;
@@ -1515,6 +1620,7 @@ a:focus-visible {
 
 /* NAVBAR */
 
+/* Sticky glass-style navigation bar. */
 .navbar {
   min-height: 88px;
   display: flex;
@@ -1532,6 +1638,7 @@ a:focus-visible {
   z-index: 5;
 }
 
+/* Brand/logo group in the navigation and footer. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1577,6 +1684,7 @@ a:focus-visible {
   font-weight: 700;
 }
 
+/* Navigation link group and its layout. */
 .nav-links {
   display: flex;
   align-items: center;
@@ -1611,6 +1719,7 @@ a:focus-visible {
   background: linear-gradient(90deg, var(--pink), var(--purple));
 }
 
+/* Shared base style for buttons used across the Home page. */
 .button {
   min-height: 43px;
   display: inline-flex;
@@ -1648,6 +1757,7 @@ a:focus-visible {
 
 /* HERO */
 
+/* Three-column hero layout: text, illustration and emotion widgets. */
 .hero {
   min-height: 475px;
   display: grid;
@@ -1658,6 +1768,7 @@ a:focus-visible {
   position: relative;
 }
 
+/* Text content column inside the hero section. */
 .hero-copy {
   min-width: 0;
   position: relative;
@@ -1680,6 +1791,7 @@ a:focus-visible {
   letter-spacing: 0.15px;
 }
 
+/* Main hero heading typography and responsive sizing. */
 .hero h1 {
   margin: 22px 0 20px;
   font-size: clamp(37px, 4.2vw, 56px);
@@ -1709,6 +1821,7 @@ a:focus-visible {
   line-height: 1.95;
 }
 
+/* Row of primary and secondary hero actions. */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1785,6 +1898,7 @@ a:focus-visible {
 
 /* HERO IMAGE */
 
+/* Center area containing the hero illustration. */
 .hero-art {
   min-width: 0;
   height: 360px;
@@ -1794,6 +1908,7 @@ a:focus-visible {
   position: relative;
 }
 
+/* Image sizing, fitting and visual shadow. */
 .gamer-image {
   display: block;
   width: 100%;
@@ -1806,6 +1921,7 @@ a:focus-visible {
   z-index: 1;
 }
 
+/* Shared appearance for decorative floating icons. */
 .floating-icon {
   width: 44px;
   height: 44px;
@@ -1843,6 +1959,7 @@ a:focus-visible {
 
 /* EMOTION FEED */
 
+/* Right-side stack of emotion feed cards. */
 .hero-widgets {
   min-width: 0;
   display: flex;
@@ -1850,6 +1967,7 @@ a:focus-visible {
   gap: 16px;
 }
 
+/* Shared translucent glass surface used by hero widgets. */
 .glass-card {
   background: rgba(255, 255, 255, 0.79);
   border: 1px solid rgba(255, 255, 255, 0.98);
@@ -1891,6 +2009,7 @@ a:focus-visible {
   box-shadow: 0 0 0 3px rgba(195, 66, 164, 0.09);
 }
 
+/* One emotion label, progress track and value row. */
 .emotion-row {
   min-height: 42px;
   display: grid;
@@ -1917,6 +2036,7 @@ a:focus-visible {
   font-weight: 800;
 }
 
+/* Background track for the emotion percentage bar. */
 .mini-track {
   height: 5px;
   overflow: hidden;
@@ -1947,6 +2067,7 @@ a:focus-visible {
   background: linear-gradient(90deg, #78ebce, #16c99a);
 }
 
+/* Summary card for the currently highlighted state. */
 .current-state {
   min-height: 110px;
   display: flex;
@@ -1994,7 +2115,9 @@ a:focus-visible {
 
 /* SECTION HEADINGS */
 
+/* Shared positioning and spacing for feature and engine sections. */
 .features-section,
+/* Emotion engine process section spacing. */
 .engine-section {
   position: relative;
   padding: 26px 42px 20px;
@@ -2005,6 +2128,7 @@ a:focus-visible {
   border-radius: 48% 48% 0 0 / 5% 5% 0 0;
 }
 
+/* Common centered heading layout for content sections. */
 .section-heading {
   display: flex;
   flex-direction: column;
@@ -2031,12 +2155,14 @@ a:focus-visible {
 
 /* FEATURE CARDS */
 
+/* Responsive grid containing the feature cards. */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
+/* Surface, spacing and hover transition for each feature card. */
 .feature-card {
   min-width: 0;
   padding: 20px 18px 21px;
@@ -2103,6 +2229,7 @@ a:focus-visible {
 
 /* EMOTION ENGINE */
 
+/* Emotion engine process section spacing. */
 .engine-section {
   padding-top: 8px;
   padding-bottom: 25px;
@@ -2112,12 +2239,14 @@ a:focus-visible {
   margin-bottom: 24px;
 }
 
+/* Grid containing the five process steps. */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 15px;
 }
 
+/* Layout for one individual process step. */
 .engine-step {
   min-width: 0;
   display: flex;
@@ -2128,6 +2257,7 @@ a:focus-visible {
   padding: 0 7px;
 }
 
+/* Circular icon container for an engine step. */
 .step-icon {
   width: 76px;
   height: 76px;
@@ -2190,6 +2320,7 @@ a:focus-visible {
 
 /* STATS */
 
+/* Horizontal container for the four statistics. */
 .stats-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2203,6 +2334,7 @@ a:focus-visible {
   box-shadow: 0 10px 26px rgba(83, 91, 147, 0.045);
 }
 
+/* Layout for one statistic icon and its text. */
 .stat-item {
   min-width: 0;
   display: flex;
@@ -2265,6 +2397,7 @@ a:focus-visible {
 
 /* CALL TO ACTION */
 
+/* Call-to-action banner layout and gradient surface. */
 .cta-banner {
   min-height: 112px;
   display: grid;
@@ -2315,6 +2448,7 @@ a:focus-visible {
 
 /* FOOTER */
 
+/* Footer columns, spacing and top divider. */
 .footer {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
@@ -2395,12 +2529,15 @@ a:focus-visible {
 
 /* TABLET */
 
+/* Tablet breakpoint: adapt layout for narrower screens. */
 @media (max-width: 1050px) {
+/* Sticky glass-style navigation bar. */
   .navbar {
     gap: 15px;
     padding: 14px 16px;
   }
 
+/* Brand/logo group in the navigation and footer. */
   .brand {
     gap: 8px;
   }
@@ -2419,6 +2556,7 @@ a:focus-visible {
     font-size: 8px;
   }
 
+/* Navigation link group and its layout. */
   .nav-links {
     gap: 14px;
   }
@@ -2432,46 +2570,56 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Three-column hero layout: text, illustration and emotion widgets. */
   .hero {
     grid-template-columns: 1fr 0.9fr;
     padding: 38px 25px;
   }
 
+/* Text content column inside the hero section. */
   .hero-copy {
     grid-row: 1;
   }
 
+/* Center area containing the hero illustration. */
   .hero-art {
     grid-column: 2;
     grid-row: 1;
     height: 320px;
   }
 
+/* Right-side stack of emotion feed cards. */
   .hero-widgets {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
+/* Responsive grid containing the feature cards. */
   .feature-grid {
     gap: 12px;
   }
 
+/* Surface, spacing and hover transition for each feature card. */
   .feature-card {
     padding: 17px 14px;
   }
 
+/* Shared positioning and spacing for feature and engine sections. */
   .features-section,
+/* Emotion engine process section spacing. */
   .engine-section {
     padding-right: 25px;
     padding-left: 25px;
   }
 
+/* Horizontal container for the four statistics. */
   .stats-bar {
     margin-right: 25px;
     margin-left: 25px;
   }
 
+/* Layout for one statistic icon and its text. */
   .stat-item {
     gap: 8px;
     padding: 5px 8px;
@@ -2482,6 +2630,7 @@ a:focus-visible {
     height: 42px;
   }
 
+/* Footer columns, spacing and top divider. */
   .footer {
     gap: 20px;
     padding-right: 20px;
@@ -2491,12 +2640,15 @@ a:focus-visible {
 
 /* MOBILE */
 
+/* Mobile breakpoint: stack and resize page sections. */
 @media (max-width: 700px) {
+/* Main wrapper for the Home page content. */
   .app-shell {
     width: min(100% - 20px, 540px);
     padding-top: 8px;
   }
 
+/* Sticky glass-style navigation bar. */
   .navbar {
     min-height: auto;
     flex-wrap: wrap;
@@ -2520,6 +2672,7 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Navigation link group and its layout. */
   .nav-links {
     order: 3;
     width: 100%;
@@ -2539,16 +2692,19 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Three-column hero layout: text, illustration and emotion widgets. */
   .hero {
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 35px 12px 30px;
   }
 
+/* Text content column inside the hero section. */
   .hero-copy {
     grid-row: auto;
   }
 
+/* Main hero heading typography and responsive sizing. */
   .hero h1 {
     margin: 20px 0 15px;
     font-size: clamp(39px, 10vw, 54px);
@@ -2560,6 +2716,7 @@ a:focus-visible {
     font-size: 13px;
   }
 
+/* Row of primary and secondary hero actions. */
   .hero-actions {
     gap: 10px;
     margin-top: 20px;
@@ -2578,6 +2735,7 @@ a:focus-visible {
     font-size: 20px;
   }
 
+/* Center area containing the hero illustration. */
   .hero-art {
     grid-column: auto;
     grid-row: auto;
@@ -2586,6 +2744,7 @@ a:focus-visible {
     max-height: 360px;
   }
 
+/* Image sizing, fitting and visual shadow. */
   .gamer-image {
     width: min(100%, 360px);
     max-height: 330px;
@@ -2599,6 +2758,7 @@ a:focus-visible {
     right: 10%;
   }
 
+/* Right-side stack of emotion feed cards. */
   .hero-widgets {
     grid-column: auto;
     display: flex;
@@ -2609,11 +2769,14 @@ a:focus-visible {
     padding: 17px;
   }
 
+/* One emotion label, progress track and value row. */
   .emotion-row {
     grid-template-columns: 75px minmax(30px, 1fr) 40px;
   }
 
+/* Shared positioning and spacing for feature and engine sections. */
   .features-section,
+/* Emotion engine process section spacing. */
   .engine-section {
     padding: 28px 8px 20px;
   }
@@ -2622,6 +2785,7 @@ a:focus-visible {
     border-radius: 30px;
   }
 
+/* Common centered heading layout for content sections. */
   .section-heading {
     margin-bottom: 22px;
   }
@@ -2630,11 +2794,13 @@ a:focus-visible {
     font-size: 23px;
   }
 
+/* Responsive grid containing the feature cards. */
   .feature-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
+/* Surface, spacing and hover transition for each feature card. */
   .feature-card {
     padding: 16px 13px;
     border-radius: 17px;
@@ -2655,15 +2821,18 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Grid containing the five process steps. */
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 10px;
   }
 
+/* Layout for one individual process step. */
   .engine-step {
     padding: 0 5px;
   }
 
+/* Circular icon container for an engine step. */
   .step-icon {
     width: 65px;
     height: 65px;
@@ -2678,6 +2847,7 @@ a:focus-visible {
     font-size: 10px;
   }
 
+/* Horizontal container for the four statistics. */
   .stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 0;
@@ -2686,6 +2856,7 @@ a:focus-visible {
     border-radius: 19px;
   }
 
+/* Layout for one statistic icon and its text. */
   .stat-item {
     justify-content: flex-start;
     gap: 9px;
@@ -2714,6 +2885,7 @@ a:focus-visible {
     font-size: 9px;
   }
 
+/* Call-to-action banner layout and gradient surface. */
   .cta-banner {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -2742,6 +2914,7 @@ a:focus-visible {
     max-width: 260px;
   }
 
+/* Footer columns, spacing and top divider. */
   .footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 18px;
@@ -2773,12 +2946,14 @@ a:focus-visible {
 
 /* SMALL MOBILE */
 
+/* Small-mobile breakpoint for compact screens. */
 @media (max-width: 380px) {
   .nav-cta {
     padding: 0 10px;
     font-size: 9px;
   }
 
+/* Main hero heading typography and responsive sizing. */
   .hero h1 {
     font-size: 37px;
   }
@@ -2802,15 +2977,18 @@ a:focus-visible {
     font-size: 8px;
   }
 
+/* One emotion label, progress track and value row. */
   .emotion-row {
     grid-template-columns: 65px minmax(20px, 1fr) 35px;
     gap: 6px;
   }
 
+/* Surface, spacing and hover transition for each feature card. */
   .feature-card {
     padding: 14px 10px;
   }
 
+/* Layout for one statistic icon and its text. */
   .stat-item {
     gap: 6px;
     padding: 5px;
@@ -2826,6 +3004,7 @@ a:focus-visible {
   }
 }
 
+/* Respect the user's reduced-motion accessibility preference. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -3802,12 +3981,14 @@ a:focus-visible {
 
 /* RESPONSIVE */
 
+/* Tablet breakpoint: adapt layout for narrower screens. */
 @media (max-width: 1050px) {
   .features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
+/* Smaller mobile adjustments for selected components. */
 @media (max-width: 600px) {
   .features-section {
     padding: 40px 16px !important;
@@ -3829,11 +4010,13 @@ a:focus-visible {
 
 /* HOW IT WORKS - IMPROVED LAYOUT */
 
+/* Grid containing the five process steps. */
 .steps-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
+/* Layout for one individual process step. */
 .engine-step {
   min-height: 190px;
   padding: 20px 16px;
@@ -3868,19 +4051,24 @@ a:focus-visible {
 
 /* Responsive layout */
 
+/* Mobile breakpoint: stack and resize page sections. */
 @media (max-width: 700px) {
+/* Grid containing the five process steps. */
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 12px;
   }
 
+/* Layout for one individual process step. */
   .engine-step {
     min-height: 180px;
     padding: 18px 12px;
   }
 }
 
+/* Small-mobile breakpoint for compact screens. */
 @media (max-width: 380px) {
+/* Grid containing the five process steps. */
   .steps-grid {
     grid-template-columns: 1fr;
   }
@@ -3889,6 +4077,7 @@ a:focus-visible {
 
 /* STATS SECTION - ALIGNMENT FIX */
 
+/* Horizontal container for the four statistics. */
 .stats-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3944,13 +4133,17 @@ a:focus-visible {
 
 /* Responsive */
 
+/* Mobile breakpoint: stack and resize page sections. */
 @media (max-width: 700px) {
+/* Horizontal container for the four statistics. */
   .stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Extra-small phone adjustments. */
 @media (max-width: 420px) {
+/* Horizontal container for the four statistics. */
   .stats-bar {
     grid-template-columns: 1fr;
   }
@@ -3964,6 +4157,7 @@ a:focus-visible {
 
 /* HERO WATCH DEMO BUTTON */
 
+/* Row of primary and secondary hero actions. */
 .hero-actions {
   justify-content: center;
 }
