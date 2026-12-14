@@ -83,7 +83,7 @@ my-react-app/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Rishika-star/EmotiCore.git
+git clone https://github.com/anupama-algo/EmotiCore.git
 ```
 
 2. Navigate to the project directory:
